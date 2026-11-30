@@ -51,7 +51,7 @@
   做法是先找形如 $X(x)T(t)$ 的乘积解，再把它们叠起来。入手时先核对一个已经写好的解。
 \end{frame}
 
-\begin{frame}{例：核对一个特解}
+\begin{frame}{一个特解}
   取 $\omega=\pi a/\ell$，看
   \begin{equation*}
     u(x,t)=\sin\Bigl(\frac{\pi x}{\ell}\Bigr)\cos(\omega t).
@@ -292,8 +292,27 @@
   换到极坐标，这条边界就是 $r=a$，一个变量被固定住了。
 \end{frame}
 
+\begin{frame}{曲线坐标中的拉普拉斯算子}
+  正交曲线坐标 $(q_1,q_2,q_3)$ 的尺度因子是 $h_i$。拉普拉斯算子是
+  \begin{equation*}
+    \nabla^2 u
+    =\frac{1}{h_1 h_2 h_3}
+      \sum_{i=1}^{3}
+      \frac{\partial}{\partial q_i}
+      \Biggl(\frac{h_1 h_2 h_3}{h_i^2}
+        \frac{\partial u}{\partial q_i}\Biggr).
+  \end{equation*}
+  柱坐标里 $h_r=1$，$h_{\phi}=r$，$h_z=1$。势与 $z$ 无关，只留下
+  \[
+    \nabla^2 V
+    =\frac{1}{r}\partial_r\bigl(r\partial_r V\bigr)
+     +\frac{1}{r^2}\partial_{\phi\phi} V
+    =V_{rr}+\frac{1}{r}V_r+\frac{1}{r^2}V_{\phi\phi}.
+  \]
+\end{frame}
+
 \begin{frame}{极坐标中的拉普拉斯方程}
-  在 $r>a$，
+  导体以外没有电荷，所以在 $r>a$，
   \begin{equation*}
     V_{rr}+\frac{1}{r}V_r+\frac{1}{r^2}V_{\phi\phi}=0.
   \end{equation*}
@@ -438,7 +457,7 @@
     E_x=-\frac{\partial V}{\partial x}\to E_0,
     \qquad E_y\to 0.
   \end{equation*}
-  柱子附近的场被扭曲了；走远以后，电场回到原来的均匀场。方程、柱面和远场这三处都核对过了。
+  柱子附近的场被扭曲了；走远以后，电场回到原来的均匀场。%方程、柱面和远场这三处都核对过了。
 \end{frame}
 
 \begin{frame}{带电圆柱}
@@ -473,16 +492,20 @@
 \end{frame}
 
 \begin{frame}{赤道上势等于导体}
-  在 $y$ 轴上，$\phi=\pm\pi/2$，$\cos\phi=0$。均匀场和感应修正的势都是零。
+  在 $y$ 轴上，也就是直线 $x=0$。这里 $\phi=\pm\pi/2$，$\cos\phi=0$。均匀场和感应修正的势都是零。
   \vspace{0.3em}
   中性圆柱在这两条射线上的势等于导体的势。若圆柱带电，赤道上只留下对数项，也就是线电荷的势。
 \end{frame}
 
-\begin{frame}{这个例子说明什么}
-  回头看这个例子，坐标是顺着边界选的。
-  圆边界在极坐标里变成 $r=a$。角向转一圈必须回到原处，$m$ 因此取整数。柱面把 $r^{m}$ 和 $r^{-m}$ 配成对，远场再决定留下哪些项。
-  \vspace{0.35em}
-  步骤和固定弦相同：分离变量，求本征值，叠加，最后用边界和远场定系数。
+\begin{frame}{分离变量法的求解步骤}
+  \begin{enumerate}
+    \item \textbf{分离变量。}设 $V=R(r)\Phi(\phi)$，代进拉普拉斯方程。两边各含一个变量，等于同一个常数 $m^2$。
+    \item \textbf{求本征值。}$\phi$ 增加 $2\pi$ 必须回到原处，所以 $m=0,1,2,\ldots$，角向函数是 $\cos(m\phi)$ 和 $\sin(m\phi)$。
+    \item \textbf{求解微分方程。}径向是欧拉方程。$m\geq 1$ 给出 $r^{m}$ 和 $r^{-m}$，$m=0$ 给出常数和 $\ln r$。
+    \item \textbf{解的线性叠加。}外部区域 $r>a$ 把这些特解都加进去，$r^{-m}$ 和 $\ln r$ 都保留。
+    \item \textbf{根据定解条件确定系数。}柱面 $V(a,\phi)=0$ 把 $r^{m}$ 和 $r^{-m}$ 配成对。远场丢掉 $m>1$，并定下均匀场与电荷的系数。
+    \item \textbf{讨论物理意义。} 结合实际问题，讨论解的物理意义。
+  \end{enumerate}
 \end{frame}
 
 % % =============================================================

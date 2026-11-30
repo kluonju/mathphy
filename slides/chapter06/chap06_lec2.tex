@@ -17,7 +17,7 @@
     \item 复习微分方程：阶、常微分与偏微分、线性与非线性；
     \item 由物理规律导出波动、热传导、拉普拉斯与泊松方程；
     \item 泛定方程、定解条件，以及二者合成的定解问题；
-    \item 用判别式 $\Delta=b^2-ac$ 给二阶线性方程分类。
+    \item 用判别式 $\Delta=a_{12}^2-a_{11}a_{22}$ 给二阶线性方程分类。
   \end{enumerate}
 \end{frame}
 
@@ -629,7 +629,7 @@
   以后只讨论适定的定解问题：泛定方程配上与类型相称的定解条件。%分类之后会说明，波动、热传导和拉普拉斯通常各该给哪些数据。
 \end{frame}
 
-\subsection{写到三类方程上}
+% \subsection{写到三类方程上}
 
 \begin{frame}{弦的初始条件与边界条件}
   波动方程对时间是二阶，所以初始条件要给两项：
@@ -721,9 +721,9 @@
 
 
 
-\section{方程分类}
+\section{方程分类和标准形式}
 
-\subsection{一般二阶线性方程}
+% \subsection{一般二阶线性方程}
 
 \begin{frame}{三个典型方程}
   前面得到的三条是
@@ -753,18 +753,18 @@
 \begin{frame}{两个自变量}
   把两个自变量叫做 $x$ 和 $y$，一般形式是
   \begin{equation*}
-    a u_{xx}+2b u_{xy}+c u_{yy}
-    +d u_x+e u_y+fu=g.
+    a_{11} u_{xx}+2a_{12} u_{xy}+a_{22} u_{yy}
+    +b_1 u_x+b_2 u_y+c u+f=0.
   \end{equation*}
-  系数 $a,b,c,d,e,f,g$ 是 $x,y$ 的已知实函数，不依赖未知函数 $u$。$x$ 和 $y$ 可以都是空间坐标，也可以一个是时间。
+  系数 $a_{11},a_{12},a_{22},b_1,b_2,c,f$ 是 $x,y$ 的已知实函数，不依赖未知函数 $u$。$x$ 和 $y$ 可以都是空间坐标，也可以一个是时间。
   \vspace{0.3em}
-  主部是 $a u_{xx}+2b u_{xy}+c u_{yy}$。后面的分类只用于这种线性写法。
+  主部是 $a_{11} u_{xx}+2a_{12} u_{xy}+a_{22} u_{yy}$。后面的分类只用于这种线性写法。
 \end{frame}
 
 \begin{frame}{判别式与三种类型}
   下面只讨论二阶线性方程。用主部的三个系数定义\textbf{判别式}
   \begin{equation*}
-    \Delta=b^2-ac.
+    \Delta=a_{12}^2-a_{11}a_{22}.
   \end{equation*}
   按 $\Delta$ 的符号分成三类：
   \begin{center}
@@ -783,7 +783,7 @@
   \begin{equation*}
     y\,u_{xx}+u_{yy}=0.
   \end{equation*}
-  主部系数是 $a=y$，$b=0$，$c=1$，所以 $\Delta=b^2-ac=-y$。
+  主部系数是 $a_{11}=y$，$a_{12}=0$，$a_{22}=1$，所以 $\Delta=a_{12}^2-a_{11}a_{22}=-y$。
   \begin{itemize}
     \item $y>0$：$\Delta<0$，椭圆型；
     \item $y=0$：$\Delta=0$，抛物型；
@@ -796,11 +796,11 @@
   先说好一般形式里哪个变量叫 $x$、哪个叫 $y$。波速仍记为 $a$。
   \begin{itemize}
     \item $u_{tt}-a^2u_{xx}=0$：取 $(x,y)=(t,x)$，
-      主部系数 $1,0,-a^2$，$\Delta=a^2>0$，双曲型。
+      $a_{11}=1$，$a_{12}=0$，$a_{22}=-a^2$，$\Delta=a^2>0$，双曲型。
     \item $u_t-\kappa u_{xx}=0$：取 $(x,y)=(x,t)$，
-      主部系数 $-\kappa,0,0$，$\Delta=0$，抛物型。
+      $a_{11}=-\kappa$，$a_{12}=0$，$a_{22}=0$，$\Delta=0$，抛物型。
     \item $u_{xx}+u_{yy}=0$：
-      主部系数 $1,0,1$，$\Delta=-1<0$，椭圆型。
+      $a_{11}=1$，$a_{12}=0$，$a_{22}=1$，$\Delta=-1<0$，椭圆型。
   \end{itemize}
   三种符号正好对上前面看到的三种行为。
 \end{frame}
@@ -820,157 +820,248 @@
 
 \begin{frame}{判断}
   \begin{enumerate}
-    \item 电报方程取 $(x,y)=(t,x)$，主部系数 $1,0,-a^2$，$\Delta=a^2>0$，双曲型。$2\gamma u_t$ 是低阶项，不进 $\Delta$。
-    \item Helmholtz 的主部系数 $1,0,1$，$\Delta=-1<0$，椭圆型。$k^2 u$ 不进主部。
-    \item 主部系数 $a=1$，$2b=-2$ 故 $b=-1$，$c=1$。$\Delta=1-1=0$，抛物型。$u_x$ 是低阶项。
+    \item 电报方程取 $(x,y)=(t,x)$，$a_{11}=1$，$a_{12}=0$，$a_{22}=-a^2$，$\Delta=a^2>0$，双曲型。$2\gamma u_t$ 是低阶项，不进 $\Delta$。
+    \item Helmholtz 方程 $a_{11}=1$，$a_{12}=0$，$a_{22}=1$，$\Delta=-1<0$，椭圆型。$k^2 u$ 不进主部。
+    \item $a_{11}=1$，交叉项是 $-2u_{xy}$，故 $a_{12}=-1$，$a_{22}=1$。$\Delta=1-1=0$，抛物型。$u_x$ 是低阶项。
   \end{enumerate}
 \end{frame}
 
-\section{三类方程的标准形式}
+% \section{三类方程的标准形式}
 
-\begin{frame}{换坐标是为了把方程写简单}
-  类型已经由 $\Delta$ 定下来了。下一步是换自变量，把主部写成三种标准样子之一：
-  \begin{equation*}
-    u_{\xi\eta},\qquad
-    u_{\eta\eta},\qquad
-    u_{\xi\xi}+u_{\eta\eta}.
-  \end{equation*}
-  分别对应双曲、抛物、椭圆。写成这样以后，积分或分离变量都更容易下手。
-  \vspace{0.35em}
-  % 先用波动方程走一遍：选对坐标之后，方程会变成 $u_{\xi\eta}=0$。
+\begin{frame}{坐标变换}
+  类型由 $\Delta=a_{12}^2-a_{11}a_{22}$ 决定。换自变量 $\xi=\xi(x,y)$、$\eta=\eta(x,y)$，并要求雅可比
+  \[
+    J=\xi_x\eta_y-\xi_y\eta_x\neq 0,
+  \]
+  变换才局部可逆。$u$ 改写成 $u(\xi,\eta)$ 之后，先把 $u_x,u_y,u_{xx},u_{xy},u_{yy}$ 用新自变量表示，再代回主部。
 \end{frame}
 
-\begin{frame}{例：给波动方程换坐标}
-  取
-  \begin{equation*}
-    \xi=x-at,\qquad \eta=x+at.
-  \end{equation*}
-  把 $u$ 看成 $u(\xi,\eta)$。链式法则给出
-  \begin{equation*}
-    u_x=u_\xi+u_\eta,
-    \qquad
-    u_t=-a u_\xi+a u_\eta.
-  \end{equation*}
-  再求一次：
+\begin{frame}{一阶导数}
+  $u_{\xi}$、$u_{\eta}$ 是 $\xi,\eta$ 的函数，$\xi,\eta$ 又是 $x,y$ 的函数。对 $x$ 和 $y$ 用链式法则，
   \begin{align*}
-    u_{xx}&=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta},\\
-    u_{tt}&=a^2\bigl(u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\bigr).
+    u_x&=u_{\xi}\xi_x+u_{\eta}\eta_x,\\
+    u_y&=u_{\xi}\xi_y+u_{\eta}\eta_y.
   \end{align*}
-  因此
-  \begin{equation*}
-    u_{tt}-a^2 u_{xx}=-4a^2 u_{\xi\eta}.
-  \end{equation*}
-  原方程变成 $u_{\xi\eta}=0$。
+  下面再求一次。每一项都是两个函数的乘积，第二项对坐标的导数会单独留下。
 \end{frame}
 
-\begin{frame}{从 $u_{\xi\eta}=0$ 读出解}
-  $u_{\xi\eta}=0$ 对 $\eta$ 积分一次：$u_\xi$ 不再依赖 $\eta$，只是 $\xi$ 的函数。再对 $\xi$ 积分，
-  \begin{equation*}
-    u=f(\xi)+g(\eta)=f(x-at)+g(x+at).
-  \end{equation*}
-  $f(x-at)$ 向右跑，$g(x+at)$ 向左跑，波速都是 $a$。
-  \vspace{0.35em}
-  问题变成：一般的二阶线性方程，怎样找到像 $x\pm at$ 这样的新坐标？
+\begin{frame}{$u_{xx}$}
+  对 $u_x$ 的两项分别求导。$u_{\xi}$ 再对 $x$ 求导是 $u_{\xi\xi}\xi_x+u_{\xi\eta}\eta_x$，乘上原来的 $\xi_x$，再加上 $u_{\xi}\xi_{xx}$。$u_{\eta}$ 那一项同样，
+  \begin{align*}
+    u_{xx}
+    &=\bigl(u_{\xi\xi}\xi_x^2+u_{\xi\eta}\xi_x\eta_x+u_{\xi}\xi_{xx}\bigr)\\
+    &\quad+\bigl(u_{\eta\xi}\eta_x\xi_x+u_{\eta\eta}\eta_x^2+u_{\eta}\eta_{xx}\bigr).
+  \end{align*}
+  $u_{\xi\eta}=u_{\eta\xi}$，合并后
+  \[
+    u_{xx}
+    =u_{\xi\xi}\xi_x^2+2u_{\xi\eta}\xi_x\eta_x+u_{\eta\eta}\eta_x^2
+     +u_{\xi}\xi_{xx}+u_{\eta}\eta_{xx}.
+  \]
 \end{frame}
 
-\begin{frame}{特征曲线是什么}
-  我们要找平面上的曲线，让未知函数沿着它的变化满足一个更简单的关系。这样的曲线叫做\textbf{特征曲线}。
-  \vspace{0.4em}
-  波动方程里，右行波 $u=f(x-at)$ 在直线 $x-at=\mathrm{const}$ 上取常值。这条直线就是一条特征线。
-  \vspace{0.35em}
-  几何上：若新坐标 $\xi(x,y)$ 沿着某族曲线为常数，就取这族曲线为坐标线。
+\begin{frame}{$u_{xy}$}
+  对 $u_x$ 改对 $y$ 求导。$\xi_x$ 的导数换成 $\xi_{xy}$，$u_{\xi}$ 对 $y$ 的链式法则换成 $\xi_y,\eta_y$，
+  \begin{align*}
+    u_{xy}
+    &=\bigl(u_{\xi\xi}\xi_x\xi_y+u_{\xi\eta}\xi_x\eta_y+u_{\xi}\xi_{xy}\bigr)\\
+    &\quad+\bigl(u_{\eta\xi}\eta_x\xi_y+u_{\eta\eta}\eta_x\eta_y+u_{\eta}\eta_{xy}\bigr).
+  \end{align*}
+  交叉项的两个系数不一样，合并成
+  \begin{align*}
+    u_{xy}
+    &=u_{\xi\xi}\xi_x\xi_y
+      +u_{\xi\eta}(\xi_x\eta_y+\xi_y\eta_x)
+      +u_{\eta\eta}\eta_x\eta_y\\
+    &\quad+u_{\xi}\xi_{xy}+u_{\eta}\eta_{xy}.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{$u_{yy}$}
+  对 $u_y$ 再对 $y$ 求导，把 $u_{xx}$ 里的 $x$ 全部换成 $y$，
+  \begin{align*}
+    u_{yy}
+    &=\bigl(u_{\xi\xi}\xi_y^2+u_{\xi\eta}\xi_y\eta_y+u_{\xi}\xi_{yy}\bigr)\\
+    &\quad+\bigl(u_{\eta\xi}\eta_y\xi_y+u_{\eta\eta}\eta_y^2+u_{\eta}\eta_{yy}\bigr)\\
+    &=u_{\xi\xi}\xi_y^2+2u_{\xi\eta}\xi_y\eta_y+u_{\eta\eta}\eta_y^2
+      +u_{\xi}\xi_{yy}+u_{\eta}\eta_{yy}.
+  \end{align*}
+  含 $\xi_{xx},\xi_{xy},\xi_{yy}$ 和 $\eta$ 的二阶导数的项都乘在 $u_{\xi}$、$u_{\eta}$ 上，属于低阶项。
+\end{frame}
+
+\begin{frame}{代回主部}
+  把上面三式代入 $a_{11} u_{xx}+2a_{12} u_{xy}+a_{22} u_{yy}$。$u_{\xi\xi}$ 的系数是
+  \[
+    A_{11}=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2,
+  \]
+  $u_{\eta\eta}$ 的系数是
+  \[
+    A_{22}=a_{11}\eta_x^2+2a_{12}\eta_x\eta_y+a_{22}\eta_y^2.
+  \]
+  $u_{\xi\eta}$ 在 $u_{xx}$ 里有 $2a_{11}\xi_x\eta_x$，在 $2a_{12} u_{xy}$ 里有 $2a_{12}(\xi_x\eta_y+\xi_y\eta_x)$，在 $u_{yy}$ 里有 $2a_{22}\xi_y\eta_y$。除以 $2$ 之后，
+  \[
+    A_{12}=a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y.
+  \]
+  新主部是 $A_{11}u_{\xi\xi}+2A_{12}u_{\xi\eta}+A_{22}u_{\eta\eta}$。
+\end{frame}
+
+\begin{frame}{写成梯度}
+  主部 $a_{11} u_{xx}+2a_{12} u_{xy}+a_{22} u_{yy}$ 对应对称矩阵
+  \[
+    M=\begin{pmatrix} a_{11} & a_{12} \\ a_{12} & a_{22} \end{pmatrix},
+    \qquad
+    \det M=a_{11}a_{22}-a_{12}^2=-\Delta.
+  \]
+  上一页的三个系数可以写成这个二次型在梯度上的取值：
+  \begin{align*}
+    A_{11}&=(\nabla\xi)^{\mathrm{T}} M\,\nabla\xi,\\
+    A_{12}&=(\nabla\xi)^{\mathrm{T}} M\,\nabla\eta,\\
+    A_{22}&=(\nabla\eta)^{\mathrm{T}} M\,\nabla\eta.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{把矩阵乘开}
+  \[
+    M\nabla\xi
+    =\begin{pmatrix} a_{11}\xi_x+a_{12}\xi_y \\ a_{12}\xi_x+a_{22}\xi_y \end{pmatrix}.
+  \]
+  再左乘 $(\nabla\xi)^{\mathrm{T}}=(\xi_x,\xi_y)$，
+  \begin{align*}
+    (\nabla\xi)^{\mathrm{T}} M\nabla\xi
+    &=\xi_x(a_{11}\xi_x+a_{12}\xi_y)+\xi_y(a_{12}\xi_x+a_{22}\xi_y)\\
+    &=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2.
+  \end{align*}
+  这就是 $A_{11}$。把右边的 $\nabla\xi$ 换成 $\nabla\eta$，
+  \begin{align*}
+    (\nabla\xi)^{\mathrm{T}} M\nabla\eta
+    &=a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y,
+  \end{align*}
+  这就是 $A_{12}$。$A_{22}$ 是把 $\xi$ 全部换成 $\eta$。
+\end{frame}
+
+\begin{frame}{判别式差一个平方}
+  把两列梯度拼成矩阵 $P=(\nabla\xi\ \nabla\eta)$，则 $\det P=J$，并且
+  \[
+    P^{\mathrm{T}} M P
+    =\begin{pmatrix} A_{11} & A_{12} \\ A_{12} & A_{22} \end{pmatrix}.
+  \]
+  行列式相乘，
+  \[
+    \det(P^{\mathrm{T}} M P)
+    =\det(P^{\mathrm{T}})\det(M)\det(P)
+    =J^2\det M
+    =-J^2\Delta.
+  \]
+  左边是 $A_{11}A_{22}-A_{12}^2$，所以
+  \begin{equation*}
+    \boxed{\displaystyle
+      A_{12}^{2}-A_{11}A_{22}=\Delta\, J^{2}.}
+  \end{equation*}
+  可逆变换下 $J^2>0$，新判别式与 $\Delta$ 同号。双曲、抛物、椭圆在换自变量之后保持不变。
+\end{frame}
+
+\begin{frame}{特征曲线}
+  新主部是 $A_{11}u_{\xi\xi}+2A_{12}u_{\xi\eta}+A_{22}u_{\eta\eta}$，三个系数是
+  \begin{align*}
+    A_{11}&=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2,\\
+    A_{12}&=a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y,\\
+    A_{22}&=a_{11}\eta_x^2+2a_{12}\eta_x\eta_y+a_{22}\eta_y^2.
+  \end{align*}
+  如果选取一阶偏微分方程
+  $$
+   a_{11} z_x^2 + 2 a_{12} z_x z_y + a_{22} z_y^2 = 0
+  $$
+  的一个特解作为新的自变数$\xi$, 则有$A_{11}=0$，主部里就没有 $u_{\xi\xi}$。
+  同理， 选取另一条特解作为新的自变数$\eta$, 则有$A_{22}=0$。
+  这样选出的坐标线叫做\textbf{特征曲线}, 原方程可以化简。
 \end{frame}
 
 \begin{frame}{等值线的斜率}
-  设 $\xi(x,y)=\mathrm{const}$。沿这条曲线微分，
+  $\xi(x,y)=C$ 是平面上的一条曲线。在 $\xi_y\neq 0$ 的点，它能解成函数 $y=y(x)$：横坐标走一步，纵坐标跟着这条曲线走。
+  \vspace{0.35em}
+  沿着曲线，$\xi$ 始终等于同一个常数。把 $\xi\bigl(x,y(x)\bigr)=C$ 对 $x$ 求导，链式法则给出
+  \[
+    \xi_x\cdot 1+\xi_y\cdot\frac{\mathrm{d}y}{\mathrm{d}x}=0.
+  \]
+  $\xi_y\neq 0$，可以解出切线斜率
   \begin{equation*}
-    \xi_x\,\mathrm{d}x+\xi_y\,\mathrm{d}y=0,
-    \qquad
     p=\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{\xi_x}{\xi_y}.
   \end{equation*}
-  $p$ 就是这条等值线的斜率。后面只需要 $p$，不必先写出 $\xi$ 的表达式。
+  写成微分就是 $\xi_x\,\mathrm{d}x+\xi_y\,\mathrm{d}y=0 .$%：位移 $(\mathrm{d}x,\mathrm{d}y)$ 贴着等值线时，$\xi$ 的方向导数是零。
+  %$A_{11}=0$ 里出现的是比值 $\xi_x/\xi_y$，也就是 $-p$。
 \end{frame}
 
-\begin{frame}{换坐标之后主部变成什么}
-  令 $\xi=\xi(x,y)$，$\eta=\eta(x,y)$，并且雅可比
-  $J=\xi_x\eta_y-\xi_y\eta_x\neq 0$，这样变换局部可逆。
-  \vspace{0.3em}
-  代入链式法则，方程仍是线性二阶的。新的主部系数是
-  \begin{align*}
-    A_{11}&=a\xi_x^2+2b\xi_x\xi_y+c\xi_y^2,\\
-    A_{12}&=a\xi_x\eta_x+b(\xi_x\eta_y+\xi_y\eta_x)+c\xi_y\eta_y,\\
-    A_{22}&=a\eta_x^2+2b\eta_x\eta_y+c\eta_y^2.
-  \end{align*}
-  $A_{11}$ 是 $u_{\xi\xi}$ 前面的系数。若能选到 $\xi$ 使 $A_{11}=0$，主部里就没有 $u_{\xi\xi}$。
-\end{frame}
-
-\begin{frame}{特征方程}
-  $A_{11}=0$ 就是
+\begin{frame}{从 $A_{11}=0$ 到特征方程}
+  \[
+    A_{11}=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2=0.
+  \]
+  $\xi_y\neq 0$ 时，全式除以 $\xi_y^2$，
+  \[
+    a_{11}\Bigl(\frac{\xi_x}{\xi_y}\Bigr)^2
+    +2a_{12}\Bigl(\frac{\xi_x}{\xi_y}\Bigr)+a_{22}=0.
+  \]
+  代入 $\xi_x/\xi_y=-p$，
   \begin{equation*}
-    a\xi_x^2+2b\xi_x\xi_y+c\xi_y^2=0.
+    \boxed{\displaystyle a_{11} p^2-2a_{12} p+a_{22}=0.}
   \end{equation*}
-  用上一页的 $p=-\xi_x/\xi_y$ 除以 $\xi_y^2$（$\xi_y\neq 0$），得到关于斜率的二次方程
-  \begin{equation*}
-    \boxed{a p^2-2b p+c=0.}
-  \end{equation*}
-  这叫做\textbf{特征方程}。解出 $p$，再积分 $\mathrm{d}y/\mathrm{d}x=p$，就得到特征曲线。
+  这就是\textbf{特征方程}。解出 $p$，再积分 $\mathrm{d}y/\mathrm{d}x=p$，得到 $\xi=\mathrm{const}$。$\xi_y=0$ 时 $A_{11}=a_{11}\xi_x^2$，要 $a_{11}=0$ 才可能，那时把 $x$ 和 $y$ 对调。
 \end{frame}
 
 \begin{frame}{根的个数由 $\Delta$ 决定}
-  设 $a\neq 0$。特征方程的根是
+  设 $a_{11}\neq 0$。特征方程的根是
   \begin{equation*}
-    p=\frac{b\pm\sqrt{\Delta}}{a},\qquad \Delta=b^2-ac.
+    p=\frac{a_{12}\pm\sqrt{\Delta}}{a_{11}},\qquad \Delta=a_{12}^2-a_{11}a_{22}.
   \end{equation*}
-  （若 $a=0$ 而 $c\neq 0$，把 $x$ 和 $y$ 对调。）
+  （若 $a_{11}=0$ 而 $a_{22}\neq 0$，把 $x$ 和 $y$ 对调。）
   \begin{itemize}
     \item $\Delta>0$：两个不同实根，两族实特征曲线；
     \item $\Delta=0$：一个实重根，一族实特征曲线；
-    \item $\Delta<0$：没有实根，没有实特征曲线。
+    \item $\Delta<0$：没有实根，两族复特征曲线。
   \end{itemize}
   这和用 $\Delta$ 分出的三种类型是同一件事。
 \end{frame}
 
-\begin{frame}{三类方程的特征线}
-  \begin{columns}[c]
-    \begin{column}{0.33\textwidth}
-      \centering
-      双曲\\
-      \begin{tikzpicture}[scale=0.42]
-        \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
-        \draw[->] (0,0) -- (0,3.4) node[above] {$t$};
-        \draw[blue] (0,0.2) -- (2.8,3.0);
-        \draw[blue] (0,3.0) -- (2.8,0.2);
-      \end{tikzpicture}\\
-      {\small $x\pm at=\mathrm{const}$}
-    \end{column}
-    \begin{column}{0.33\textwidth}
-      \centering
-      抛物\\
-      \begin{tikzpicture}[scale=0.42]
-        \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
-        \draw[->] (0,0) -- (0,3.4) node[above] {$t$};
-        \draw[blue] (0,0.8) -- (3.0,0.8);
-        \draw[blue] (0,1.8) -- (3.0,1.8);
-        \draw[blue] (0,2.8) -- (3.0,2.8);
-      \end{tikzpicture}\\
-      {\small 热方程：$t=\mathrm{const}$}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \centering
-      椭圆\\
-      \begin{tikzpicture}[scale=0.42]
-        \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
-        \draw[->] (0,0) -- (0,3.4) node[above] {$y$};
-        \draw[gray] (1.6,1.6) circle (1.05);
-        \node at (1.6,1.6) {\small 无实特征};
-      \end{tikzpicture}\\
-      {\small 数据落在边界上}
-    \end{column}
-  \end{columns}
-\end{frame}
+% \begin{frame}{三类方程的特征线}
+%   \begin{columns}[c]
+%     \begin{column}{0.33\textwidth}
+%       \centering
+%       双曲\\
+%       \begin{tikzpicture}[scale=0.42]
+%         \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
+%         \draw[->] (0,0) -- (0,3.4) node[above] {$t$};
+%         \draw[blue] (0,0.2) -- (2.8,3.0);
+%         \draw[blue] (0,3.0) -- (2.8,0.2);
+%       \end{tikzpicture}\\
+%       {\small $x\pm at=\mathrm{const}$}
+%     \end{column}
+%     \begin{column}{0.33\textwidth}
+%       \centering
+%       抛物\\
+%       \begin{tikzpicture}[scale=0.42]
+%         \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
+%         \draw[->] (0,0) -- (0,3.4) node[above] {$t$};
+%         \draw[blue] (0,0.8) -- (3.0,0.8);
+%         \draw[blue] (0,1.8) -- (3.0,1.8);
+%         \draw[blue] (0,2.8) -- (3.0,2.8);
+%       \end{tikzpicture}\\
+%       {\small 热方程：$t=\mathrm{const}$}
+%     \end{column}
+%     \begin{column}{0.32\textwidth}
+%       \centering
+%       椭圆\\
+%       \begin{tikzpicture}[scale=0.42]
+%         \draw[->] (0,0) -- (3.4,0) node[right] {$x$};
+%         \draw[->] (0,0) -- (0,3.4) node[above] {$y$};
+%         \draw[gray] (1.6,1.6) circle (1.05);
+%         \node at (1.6,1.6) {\small 无实特征};
+%       \end{tikzpicture}\\
+%       {\small 数据落在边界上}
+%     \end{column}
+%   \end{columns}
+% \end{frame}
 
-\begin{frame}{例：波动方程的特征线}
-  $u_{tt}-a^2 u_{xx}=0$。取自变量为 $(t,x)$，主部系数 $1,0,-a^2$。特征方程是
+\begin{frame}{例：自由振动方程的特征线}
+  $u_{tt}-a^2 u_{xx}=0$。取自变量为 $(t,x)$，$a_{11}=1$，$a_{12}=0$，$a_{22}=-a^2$。特征方程是
   \begin{equation*}
     p^2-a^2=0,\qquad p=\frac{\mathrm{d}x}{\mathrm{d}t}=\pm a.
   \end{equation*}
@@ -980,11 +1071,11 @@
     \qquad
     x+at=\mathrm{const}.
   \end{equation*}
-  这正是前面换坐标时用的 $\xi$、$\eta$。扰动沿着这两族直线走，速度是 $a$。
+  这两族直线就是右行波和左行波保持常值的地方。%扰动沿着它们走，速度是 $a$。
 \end{frame}
 
-\begin{frame}{例：热方程的特征线}
-  $u_t-\kappa u_{xx}=0$。取自变量为 $(x,t)$，主部系数 $-\kappa,0,0$。特征方程是
+\begin{frame}{例：热传导方程的特征线}
+  $u_t-\kappa u_{xx}=0$。取自变量为 $(x,t)$，$a_{11}=-\kappa$，$a_{12}=a_{22}=0$。特征方程是
   \begin{equation*}
     -\kappa\, p^2=0,\qquad p=\frac{\mathrm{d}t}{\mathrm{d}x}=0.
   \end{equation*}
@@ -993,15 +1084,13 @@
   拉普拉斯方程 $u_{xx}+u_{yy}=0$ 的 $\Delta=-1<0$，特征方程没有实根，平面上画不出实的特征线。
 \end{frame}
 
-\begin{frame}{类型换坐标不会变}
-  变换非奇异时，$J\neq 0$。新判别式满足
-  \begin{equation*}
-    A_{12}^2-A_{11}A_{22}=\Delta\, J^2.
-  \end{equation*}
-  $J^2>0$，所以新、旧 $\Delta$ 同号：双曲还是双曲，椭圆还是椭圆。
-  \vspace{0.35em}
-  标准形只是把主部写成更干净的样子，并不改变类型。
-\end{frame}
+% \begin{frame}{标准形不改变类型}
+%   化成标准形用的是上面这种非奇异变换。已经得到
+%   \[
+%     A_{12}^2-A_{11}A_{22}=\Delta\, J^2,
+%   \]
+%   而 $J^2>0$。标准形只把主部写成更干净的样子，双曲、抛物、椭圆保持原样。
+% \end{frame}
 
 % \begin{frame}{三类方程的特征线示意}
 %   \begin{columns}[c]
@@ -1042,52 +1131,106 @@
 %   \end{columns}
 % \end{frame}
 
-\subsection{三种标准形}
+\subsection{三种方程的标准形}
 
 \begin{frame}{双曲型标准形}
-  $\Delta>0$ 时有两族实特征曲线。取它们为 $\xi=\mathrm{const}$ 和 $\eta=\mathrm{const}$，就有 $A_{11}=A_{22}=0$，方程化成
+  $\Delta>0$ 时有两族实特征曲线。取它们为 $\xi=\mathrm{const}$ 和 $\eta=\mathrm{const}$，就有 $A_{11}=A_{22}=0$。这是双曲型方程的标准形式：
   \begin{equation*}
-    2A_{12}u_{\xi\eta}+B_1u_\xi+B_2u_\eta+Cu=G.
+    \boxed{\displaystyle
+      u_{\xi\eta}
+      =-\frac{1}{2A_{12}}
+        \bigl[B_1 u_{\xi}+B_2 u_{\eta}+C u+F\bigr].}
   \end{equation*}
-  再令 $\alpha=(\xi+\eta)/2$，$\beta=(\xi-\eta)/2$，主部可以写成
+  再令 $\alpha=(\xi+\eta)/2$，$\beta=(\xi-\eta)/2$，得到另一种标准形式
   \begin{equation*}
-    u_{\alpha\alpha}-u_{\beta\beta}.
+    \boxed{\displaystyle
+      u_{\alpha\alpha}-u_{\beta\beta}
+      =-\frac{1}{A_{12}}
+        \bigl[(B_1+B_2)u_{\alpha}+(B_1-B_2)u_{\beta}+2Cu+2F\bigr].}
   \end{equation*}
-  一维波动方程 $u_{tt}-a^2u_{xx}=0$ 已经是这种差的形式。取 $\xi=x-at$、$\eta=x+at$，它化为 $u_{\xi\eta}=0$。
+  一维波动方程已经是后一种形式。%下面用 $\xi=x-at$、$\eta=x+at$ 把主部算出来。
+\end{frame}
+
+\begin{frame}{给波动方程换坐标}
+  取 $\xi=x-at$，$\eta=x+at$。链式法则给出
+  \begin{equation*}
+    u_x=u_\xi+u_\eta,
+    \qquad
+    u_t=-a u_\xi+a u_\eta.
+  \end{equation*}
+  再求一次：
+  \begin{align*}
+    u_{xx}&=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta},\\
+    u_{tt}&=a^2\bigl(u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\bigr).
+  \end{align*}
+  因此
+  \begin{equation*}
+    \boxed{\displaystyle u_{tt}-a^2 u_{xx}=-4a^2 u_{\xi\eta}.}
+  \end{equation*}
+  原方程变成 $u_{\xi\eta}=0$。
 \end{frame}
 
 \begin{frame}{行波法}
-  前面已经得到 $u_{\xi\eta}=0$ 的通解
+  $u_{\xi\eta}=0$ 是说 $\partial u_{\xi}/\partial\eta=0$，所以 $u_{\xi}$ 不随 $\eta$ 变，只是 $\xi$ 的函数：
+  \[
+    u_{\xi}=\int u_{\xi\eta}\,\mathrm{d}\eta=A(\xi).
+  \]
+  再对 $\xi$ 积分。$A(\xi)$ 的原函数记作 $f(\xi)$，积分“常数”可以依赖剩下的自变量 $\eta$，记作 $g(\eta)$，
+  \[
+    u=\int A(\xi)\,\mathrm{d}\xi+g(\eta)=f(\xi)+g(\eta).
+  \]
+  代回 $\xi=x-at$、$\eta=x+at$，
   \begin{equation*}
-    u=f(x-at)+g(x+at).
+    \boxed{\displaystyle u=f(x-at)+g(x+at).}
   \end{equation*}
   $f$ 和 $g$ 是任意可微函数。无限长弦没有边界，这两列行波就是通解。下一步用初值把它们定出来。
 \end{frame}
 
+\begin{frame}{用初值定 $f$ 和 $g$}
+  无限长弦上 $u=f(x-at)+g(x+at)$，初值是 $u(x,0)=\varphi(x)$，$u_t(x,0)=\psi(x)$。
+  \vspace{0.3em}
+  $t=0$ 时 $f(x)+g(x)=\varphi(x)$。对 $t$ 求导，
+  \[
+    u_t=-a f'(x-at)+a g'(x+at),
+  \]
+  再令 $t=0$，得到 $-a f'(x)+a g'(x)=\psi(x)$。从 $0$ 积到 $x$，
+  \[
+    -f(x)+g(x)=\frac{1}{a}\int_0^{x}\psi(s)\,\mathrm{d}s+C,
+  \]
+  其中 $C=-f(0)+g(0)$。
+\end{frame}
+
 \begin{frame}{达朗贝尔公式}
-  对无限长弦，$u_{tt}-a^2u_{xx}=0$，再给上初值
-  $u(x,0)=\varphi(x)$，$u_t(x,0)=\psi(x)$。
-  代进行波通解，积分常数会消掉，得到\textbf{达朗贝尔公式}
+  与 $f+g=\varphi$ 相加、相减，
+  \begin{align*}
+    f(x)&=\frac12\varphi(x)-\frac{1}{2a}\int_0^{x}\psi(s)\,\mathrm{d}s-\frac{C}{2},\\
+    g(x)&=\frac12\varphi(x)+\frac{1}{2a}\int_0^{x}\psi(s)\,\mathrm{d}s+\frac{C}{2}.
+  \end{align*}
+  代回 $u=f(x-at)+g(x+at)$。常数 $\pm C/2$ 相消，两段积分接成一段，
   \begin{equation*}
-    u(x,t)
-    =\frac{\varphi(x-at)+\varphi(x+at)}{2}
-    +\frac{1}{2a}\int_{x-at}^{x+at}\psi(s)\,\mathrm{d}s.
+    \boxed{\displaystyle
+      u(x,t)
+      =\frac{\varphi(x-at)+\varphi(x+at)}{2}
+      +\frac{1}{2a}\int_{x-at}^{x+at}\psi(s)\,\mathrm{d}s.}
   \end{equation*}
-  点 $(x,t)$ 的位移只依赖区间 $[x-at,x+at]$ 上的初值。%过该点的两条特征线在 $t=0$ 上切出的这段，叫做依赖区间。扰动的传播速度不超过 $a$。
+  这是达朗贝尔公式。点 $(x,t)$ 的位移只依赖区间 $[x-at,x+at]$ 上的初值。
 \end{frame}
 
 \begin{frame}{抛物型标准形}
-  $\Delta=0$ 时只有一族实特征曲线。把它取成 $\xi=\mathrm{const}$，再另取一个与它独立的 $\eta$，保证 $J\neq 0$。这时 $A_{11}=A_{12}=0$，方程化成
+  $\Delta=0$ 时只有一族实特征曲线。把它取成 $\xi=\mathrm{const}$，再另取一个与它独立的 $\eta$，保证 $J\neq 0$。这时 $A_{11}=A_{12}=0$。这是抛物型方程的标准形式：
   \begin{equation*}
-    A_{22}u_{\eta\eta}+B_1u_\xi+B_2u_\eta+Cu=G.
+    \boxed{\displaystyle
+      u_{\eta\eta}
+      =-\frac{1}{A_{22}}
+        \bigl[B_1 u_{\xi}+B_2 u_{\eta}+C u+F\bigr].}
   \end{equation*}
-  主部只剩下一个二阶导数。热传导方程就是这样：时间方向是一阶，空间方向是二阶。
+  主部只剩下对 $\eta$ 的二阶导数。%热传导方程就是这样：时间方向是一阶，空间方向是二阶。
 \end{frame}
 
 \begin{frame}{椭圆型：特征根是共轭复数}
-  $\Delta<0$ 时特征方程没有实根。设 $a\neq 0$，两个根是共轭的：
+  $\Delta<0$ 时特征方程没有实根。设 $a_{11}\neq 0$，两个根是共轭的：
   \begin{equation*}
-    p=\frac{b\pm\mathrm{i}\sqrt{-\Delta}}{a}.
+    p=\frac{a_{12}\pm\mathrm{i}\sqrt{-\Delta}}{a_{11}}.
   \end{equation*}
   形式上仍可积分 $\mathrm{d}y/\mathrm{d}x=p$，得到一对共轭的复特征
   \begin{equation*}
@@ -1124,14 +1267,19 @@
     u_{\xi\eta}
     =\frac14\bigl(u_{\alpha\alpha}+u_{\beta\beta}\bigr).
   \end{equation*}
-  因此主部 $2A_{12}u_{\xi\eta}$ 化成 $u_{\alpha\alpha}+u_{\beta\beta}$ 的常数倍。椭圆型的标准形就是
+  因此主部 $2A_{12}u_{\xi\eta}$ 化成 $u_{\alpha\alpha}+u_{\beta\beta}$ 的常数倍。这是椭圆型方程的标准形式：
   \begin{equation*}
-    \boxed{u_{\alpha\alpha}+u_{\beta\beta}+\text{低阶项}=0.}
+    \boxed{\displaystyle
+      u_{\alpha\alpha}+u_{\beta\beta}
+      =-\frac{1}{A_{12}}
+        \bigl[(B_1+B_2)u_{\alpha}
+          +\mathrm{i}(B_2-B_1)u_{\beta}
+          +2Cu+2F\bigr].}
   \end{equation*}
 \end{frame}
 
 \begin{frame}{例：拉普拉斯方程已经是标准形}
-  $u_{xx}+u_{yy}=0$。主部系数 $a=1$，$b=0$，$c=1$，$\Delta=-1$。特征方程 $p^2+1=0$，故 $p=\pm\mathrm{i}$。
+  $u_{xx}+u_{yy}=0$。主部系数 $a_{11}=1$，$a_{12}=0$，$a_{22}=1$，$\Delta=-1$。特征方程 $p^2+1=0$，故 $p=\pm\mathrm{i}$。
   \vspace{0.3em}
   积分 $\mathrm{d}y/\mathrm{d}x=\mathrm{i}$ 得到 $y-\mathrm{i}x=\mathrm{const}$。取
   \begin{equation*}
@@ -1147,7 +1295,7 @@
 \end{frame}
 
 \begin{frame}{例：主部带交叉项}
-  看 $u_{xx}+u_{xy}+u_{yy}=0$。这里 $a=1$，$b=1/2$，$c=1$，$\Delta=1/4-1=-3/4<0$。
+  看 $u_{xx}+u_{xy}+u_{yy}=0$。这里 $a_{11}=1$，$a_{12}=1/2$，$a_{22}=1$，$\Delta=1/4-1=-3/4<0$。
   特征根 $p=(1\pm\mathrm{i}\sqrt{3})/2$。积分后可取
   \begin{equation*}
     \xi=y-\frac12 x-\mathrm{i}\frac{\sqrt{3}}{2}x.
@@ -1187,7 +1335,7 @@
 %     \item 弦：冲量 $=$ 动量变化 $\to$ 波动方程；
 %     \item 热：傅里叶定律 $+$ 能量守恒 $\to$ 热方程；
 %     \item 稳态：膜／温度／电势 $\to$ 拉普拉斯或泊松；
-%     \item 类型由主部判别式 $\Delta=b^2-ac$ 决定。
+%     \item 类型由主部判别式 $\Delta=a_{12}^2-a_{11}a_{22}$ 决定。
 %   \end{itemize}
 % \end{frame}
 
