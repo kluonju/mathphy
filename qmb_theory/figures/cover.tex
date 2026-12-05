@@ -1,19 +1,13 @@
 % Standalone cover art for 《量子多体理论》— original TikZ, not from any textbook jacket.
-% Theme: Fermi sphere + particle–hole pair + RPA bubble with dashed Coulomb (−v_q convention).
+% Single motif: Fermi sphere with a particle–hole pair. No text or labels on the graphic.
 \documentclass[border=0pt]{standalone}
 \usepackage{xcolor}
-\usepackage{fontspec}
-\usepackage{xeCJK}
-\setCJKmainfont{Noto Serif CJK SC}
 \usepackage{tikz}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
-\usetikzlibrary{arrows.meta,calc,decorations.markings,decorations.pathmorphing,patterns,shadows.blur}
+\usetikzlibrary{arrows.meta}
 
 % elegantbook blue palette
 \definecolor{ebstructure}{RGB}{60,113,183}
 \definecolor{ebsecond}{RGB}{255,134,24}
-\definecolor{ebthird}{RGB}{0,174,247}
 \definecolor{ebmain}{RGB}{0,166,82}
 \definecolor{ink}{RGB}{35,45,65}
 \definecolor{paper}{RGB}{248,250,253}
@@ -24,110 +18,40 @@
   \def\W{210}
   \def\H{118}
 
-  % Background wash
-  \shade[top color=ebstructure!18, bottom color=paper]
+  % Quiet wash only — no lattice, no second motif
+  \shade[top color=ebstructure!14, bottom color=paper]
     (0,0) rectangle (\W,\H);
-  % Soft side vignette
-  \fill[ebstructure!6] (0,0) rectangle (28,\H);
-  \fill[ebstructure!6] (\W-28,0) rectangle (\W,\H);
 
-  % Subtle square-lattice watermark (jellium / crystal motif)
-  \begin{scope}[opacity=0.07]
-    \foreach \x in {8,18,...,202} {
-      \foreach \y in {8,18,...,110} {
-        \fill[ebstructure] (\x,\y) circle (0.55);
-      }
-    }
-    \foreach \x in {8,18,...,202} {
-      \draw[ebstructure, line width=0.2pt] (\x,4) -- (\x,\H-4);
-    }
-    \foreach \y in {8,18,...,110} {
-      \draw[ebstructure, line width=0.2pt] (4,\y) -- (\W-4,\y);
-    }
-  \end{scope}
-
-  % ========== Left: Fermi sphere with particle–hole pair ==========
-  \begin{scope}[shift={(52,58)}]
+  % Centered Fermi sphere
+  \begin{scope}[shift={(\W/2, \H/2+2)}]
+    \def\R{36}
     % Sphere body
-    \shade[ball color=ebstructure!55, opacity=0.92] (0,0) circle (28);
-    % Equator / Fermi circle edge
-    \draw[ink!80, line width=0.7pt] (0,0) circle (28);
-    % Latitude ellipse (3D cue)
-    \draw[ink!45, line width=0.45pt] (0,0) ellipse (28 and 9.5);
-    % Longitude hint
-    \draw[ink!30, line width=0.35pt] (0,-28) arc[start angle=-90, end angle=90, x radius=9.5, y radius=28];
-    % Occupied region hatch (lower hemisphere suggestion)
-    \clip (0,0) circle (28);
-    \foreach \a in {-24,-18,...,24} {
-      \draw[ebstructure!35, line width=0.25pt] (-30,\a) -- (30,\a);
-    }
-    % Fermi wavevector
-    \draw[ink, line width=0.9pt, -{Stealth[length=2.2mm]}] (0,0) -- (22,14);
-    \node[font=\footnotesize\bfseries, text=ink] at (14,19) {$k_F$};
-    % Particle outside (excited)
-    \fill[ebsecond] (34,16) circle (2.1);
-    \node[font=\scriptsize, text=ink, anchor=west] at (37,16) {$e^{-}$};
-    \draw[ebsecond!80!black, line width=0.7pt, -{Stealth[length=1.8mm]}]
-      (24,10) -- (31.5,14.5);
-    % Hole inside (open circle)
-    \fill[paper] (-10,-8) circle (2.0);
-    \draw[ebmain!80!black, line width=0.85pt] (-10,-8) circle (2.0);
-    \node[font=\scriptsize, text=ebmain!70!black, anchor=north] at (-10,-11.2) {$h$};
-    \draw[ebmain!70!black, line width=0.55pt, densely dashed, -{Stealth[length=1.5mm]}]
-      (-4,-4) -- (-8.2,-7);
-    % Label
-    \node[font=\small\bfseries, text=ebstructure!80!black] at (0,-36) {费米球 / 粒子--空穴};
-  \end{scope}
-
-  % ========== Center connector: screened wavy interaction ==========
-  \begin{scope}[shift={(105,58)}]
-    \draw[ebthird!80!black, line width=1.15pt,
-          decorate, decoration={snake, amplitude=1.6, segment length=5.5}]
-      (-16,0) -- (16,0);
-    \node[font=\scriptsize, text=ink!70] at (0,7) {$-v_q$};
-    \node[font=\scriptsize, text=ink!55] at (0,-7) {屏蔽相互作用};
-  \end{scope}
-
-  % ========== Right: RPA / polarization bubble ==========
-  \begin{scope}[shift={(158,58)}, >=Stealth]
-    % Incoming / outgoing dashed Coulomb
-    \draw[line width=1.05pt, densely dashed, ebstructure!85!black]
-      (-28,0) -- (-12,0);
-    \draw[line width=1.05pt, densely dashed, ebstructure!85!black]
-      (12,0) -- (28,0);
-    % Bubble
-    \draw[line width=1.15pt, ink,
-          decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}},
-          postaction={decorate}]
-      (-12,0) arc[start angle=180, end angle=0, radius=12];
-    \draw[line width=1.15pt, ink,
-          decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}},
-          postaction={decorate}]
-      (12,0) arc[start angle=0, end angle=-180, radius=12];
-    \fill[ink] (-12,0) circle (1.15);
-    \fill[ink] (12,0) circle (1.15);
-    \node[font=\scriptsize, text=ink] at (0,15.5) {$k{+}q$};
-    \node[font=\scriptsize, text=ink] at (0,-15.5) {$k$};
-    \node[font=\scriptsize, text=ebstructure!80!black] at (-30,5) {$q$};
-    \node[font=\scriptsize, text=ebstructure!80!black] at (30,5) {$q$};
-    % Small ring hint (RPA series)
-    \begin{scope}[shift={(0,-28)}, scale=0.55]
-      \draw[line width=0.7pt, densely dashed, ebstructure] (-6,4) -- (-6,-4);
-      \draw[line width=0.7pt, ink] (-2.2,0) circle (2.6);
-      \draw[line width=0.7pt, densely dashed, ebstructure] (1.6,4) -- (1.6,-4);
-      \draw[line width=0.7pt, ink] (5.4,0) circle (2.6);
-      \draw[line width=0.7pt, densely dashed, ebstructure] (9.2,4) -- (9.2,-4);
-      \node[font=\scriptsize, text=ink!70, anchor=west] at (11,0) {RPA};
+    \shade[ball color=ebstructure!58] (0,0) circle (\R);
+    \draw[ink!70, line width=0.75pt] (0,0) circle (\R);
+    % 3D cues: equator and one meridian
+    \draw[ink!40, line width=0.5pt] (0,0) ellipse ({\R} and 12.2);
+    \draw[ink!28, line width=0.4pt]
+      (0,-\R) arc[start angle=-90, end angle=90, x radius=12.2, y radius=\R];
+    % Soft occupied-sea hatching (clipped to sphere)
+    \begin{scope}
+      \clip (0,0) circle (\R);
+      \foreach \a in {-34,-28,...,34} {
+        \draw[ebstructure!28, line width=0.28pt] (-40,\a) -- (40,\a);
+      }
     \end{scope}
-    \node[font=\small\bfseries, text=ebstructure!80!black] at (0,32) {极化泡 / RPA};
+    % Particle outside the sphere (excited electron)
+    \fill[ebsecond] (46,18) circle (3.0);
+    \draw[ebsecond!70!black, line width=0.55pt] (46,18) circle (3.0);
+    \draw[ebsecond!80!black, line width=0.75pt, -{Stealth[length=2.0mm]}]
+      (28,11) -- (42.2,16.4);
+    % Hole inside the sphere
+    \fill[paper] (-12,-10) circle (2.9);
+    \draw[ebmain!75!black, line width=0.95pt] (-12,-10) circle (2.9);
+    \draw[ebmain!65!black, line width=0.6pt, densely dashed, -{Stealth[length=1.6mm]}]
+      (-4,-4) -- (-9.4,-8.4);
   \end{scope}
 
-  % Bottom accent line (ties to elegantbook cover bar)
-  \fill[ebstructure] (0,0) rectangle (\W,2.2);
-  \fill[ebsecond] (0,2.2) rectangle (\W,3.2);
-
-  % Quiet corner mark (course motif, not a publisher logo)
-  \node[font=\tiny, text=ebstructure!50!black, anchor=north east]
-    at (\W-4,\H-3) {QMB $\cdot$ $G$--$\chi$--DFT};
+  % Thin base accent (sits above elegantbook orange bar)
+  \fill[ebstructure] (0,0) rectangle (\W,1.8);
 \end{tikzpicture}
 \end{document}
