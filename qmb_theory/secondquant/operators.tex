@@ -1,0 +1,32 @@
+\section{量子力学和算符}
+\idx{算符}{suanfu}
+
+\subsection{态空间与可观测量}
+
+量子力学的基本对象是 Hilbert 空间中的态矢量 $|\psi\rangle$ 与线性算符.可观测量对应厄米算符 $A=A\Fd$,期望值为 $\langle A\rangle=\langle\psi|A|\psi\rangle$.时间演化由哈密顿量 $H$ 生成：
+\begin{equation}
+  \ii\hbar\partial_t|\psi\rangle=H|\psi\rangle,
+  \qquad
+  A_H(t)=e^{\ii Ht/\hbar}A\,e^{-\ii Ht/\hbar}.
+\end{equation}
+后一式为海森堡绘景.多体理论大量使用海森堡算符与对易子/反对易子代数.
+
+\subsection{绘景}
+
+\begin{itemize}
+  \item \textbf{薛定谔绘景}：态演化,算符通常不含时（除非外场显含时）；
+  \item \textbf{海森堡绘景}：态固定,算符按 $H$ 演化；
+  \item \textbf{相互作用绘景}：把 $H=H_0+V$ 中的 $H_0$ 并入算符演化,态只由 $V_I(t)$ 推动.这是微扰与图技术的出发点.
+\end{itemize}
+
+\subsection{单体与少体算符的记号}
+
+$N$ 粒子一阶量子化中,单体算符写为 $A=\sum_{i=1}^N a(i)$,二体算符写为
+\begin{equation}
+  V=\frac12\sum_{i\neq j}v(\br_i-\br_j).
+\end{equation}
+当 $N$ 可变或需要明确交换对称性时,这种写法变得笨重.二次量子化正是为了用一套与 $N$ 无关的算符语言重写它们.
+
+\begin{note}
+本课程默认读者已熟悉量子力学中的 Dirac 记号、自旋 $1/2$、谐振子升降算符,以及统计物理中的巨正则系综.固体物理中的布洛赫定理与声子概念会在电子–声子一节用到.
+\end{note}

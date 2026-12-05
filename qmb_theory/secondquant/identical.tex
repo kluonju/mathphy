@@ -1,0 +1,35 @@
+\section{全同粒子}
+\idx{全同粒子}{quantonglizi}
+
+\subsection{交换对称性}
+
+全同粒子不可区分.交换任意两粒子,物理态最多差一个相位.对自旋为整数的粒子（玻色子）,波函数对称；对半奇数自旋（费米子）,波函数反对称：
+\begin{equation}
+  P_{ij}\Psi=\Psi\quad\text{（玻色）},
+  \qquad
+  P_{ij}\Psi=-\Psi\quad\text{（费米）}.
+\end{equation}
+费米子的反对称性导致\term{泡利不相容原理}{paoli}：同一单粒子态至多被一个费米子占据.
+
+\subsection{Slater 行列式与永久式}
+
+$N$ 个正交单粒子轨道 $\{\phi_{\alpha_i}\}$ 构成的费米态可写成 Slater 行列式
+\begin{equation}
+  \Psi(\bx_1,\ldots,\bx_N)
+  =\frac{1}{\sqrt{N!}}
+  \det\bigl[\phi_{\alpha_i}(\bx_j)\bigr],
+\end{equation}
+其中 $\bx=(\br,\sigma)$.玻色情形则对应对称化的永久式.占据数表象 $\{n_\alpha\}$ 比坐标表象更适合二次量子化：玻色子 $n_\alpha=0,1,2,\ldots$,费米子 $n_\alpha=0,1$.
+
+\subsection{Fock 空间}
+
+把不同粒子数的 Hilbert 空间直和起来,得到\term{Fock 空间}{Fock}:
+\begin{equation}
+  \mathcal{F}
+  =\bigoplus_{N=0}^\infty \mathcal{H}_N,
+\end{equation}
+其中 $\mathcal{H}_0=\mathbb{C}|\vac\rangle$ 为真空.产生算符把 $\mathcal{H}_N$ 映到 $\mathcal{H}_{N+1}$,湮灭算符反之.粒子数算符 $\hat N$ 的本征值标记扇区；巨正则系综自然地在整个 Fock 空间上求迹.
+
+\begin{example}[两电子自旋单态与三重态]
+两电子总自旋单态空间波函数对称、自旋反对称；三重态则相反.库仑排斥在单态（空间对称、电子更靠近）中平均更大——这是交换能的直观来源之一.
+\end{example}

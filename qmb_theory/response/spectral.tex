@@ -1,0 +1,67 @@
+\section{谱函数表示}
+\idx{求和规则}{qiuheguize}
+\idx{动态结构因子}{dongtaijiegou}
+
+\subsection{Lehmann 表示与耗散}
+
+对厄米算符 $A$、$B$,
+\begin{equation}
+  \chie_{AB}(\omega)
+  =\sum_{nm}
+  \frac{e^{-\beta E_n}}{Z}
+  \left(
+  \frac{A_{nm}B_{mn}}{\hbar\omega-E_m+E_n+\ii0^+}
+  -\frac{B_{nm}A_{mn}}{\hbar\omega+E_m-E_n+\ii0^+}
+  \right).
+\end{equation}
+$\Im\,\chie$ 由 $\delta(\hbar\omega-E_m+E_n)$ 给出,对应吸收.因果性蕴含 Kramers--Kronig 关系.
+
+\subsection{涨落耗散（密度通道）}
+
+动态结构因子
+\begin{equation}
+  S(\bq,\omega)
+  =\frac{1}{2\pi N}
+  \int_{-\infty}^{\infty}\mathrm{d}t\,
+  e^{\ii\omega t}
+  \bigl\langle
+  \hat n_{\bq}(t)\hat n_{-\bq}(0)
+  \bigr\rangle
+\end{equation}
+满足
+\begin{equation}
+  -\frac{\hbar}{n\pi}\Im\,\chie_{nn}(\bq,\omega)
+  =\bigl(1-e^{-\beta\hbar\omega}\bigr)S(\bq,\omega).
+\label{eq:FDT_chi}
+\end{equation}
+零温 $\omega>0$ 时 $-\Im\,\chie_{nn}/(n\pi)=S/\hbar$.静态结构因子
+\begin{equation}
+  S(\bq)
+  =\int_0^{\infty}\mathrm{d}\omega\,S(\bq,\omega).
+\end{equation}
+
+\subsection{f-sum rule 与压缩率求和规则}
+
+双对易子 $[[n_{\bq},T], n_{-\bq}]=N\hbar^2 q^2/m$ 给出
+\begin{equation}
+  \int_0^{\infty}\mathrm{d}\omega\,
+  \omega\bigl(-\Im\,\chie_{nn}(\bq,\omega)\bigr)
+  =\pi n\frac{q^2}{m}.
+\label{eq:fsum}
+\end{equation}
+长波静态
+\begin{equation}
+  \lim_{q\to0}\chie_{nn}(q,0)
+  =-n^2 K
+  \quad\text{（需注意 proper / improper 通道；见下一节）}.
+\label{eq:compr_sum}
+\end{equation}
+
+\subsection{电流响应与电导}
+
+电流--电流响应 $\chie_{jj}$ 在 $q\to0$ 给出电导率.规范不变性要求纵向 $\chie_{jj}$ 与 $\chie_{nn}$ 由连续性方程相联系：
+\begin{equation}
+  \omega^2\chie_{nn}(q,\omega)
+  =q^2\chie_{jj}^{L}(q,\omega)
+  +\frac{n q^2}{m}.
+\end{equation}

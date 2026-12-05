@@ -1,0 +1,42 @@
+\section{Wick 定理}
+\idx{Wick定理}{Wick}
+
+\subsection{自由理论中的配对}
+
+\term{Wick 定理}{Wick}说：对自由（二次型）哈密顿量,编序算符乘积的期望值等于全部两两收缩之和.对费米真空（或自由热平均）,
+\begin{equation}
+  \langle\Tord\,c_1\cdots c_m c_{m+1}\Fd\cdots c_{2m}\Fd\rangle_0
+  =\sum_{\text{完全配对}}
+  (-1)^P
+  \prod_{\text{对}}
+  \overline{c\,c\Fd},
+\label{eq:wick_vev}
+\end{equation}
+奇数个算符的真空期望为零.收缩与自由传播子相联系：
+\begin{equation}
+  \overline{c_\alpha(t)c_\beta\Fd(t')}
+  =\ii G^{(0)}_{\alpha\beta}(t,t')
+\end{equation}
+（符号约定随教材；关键是收缩为 $c$-数且由 $G_0$ 完全决定）.
+
+\subsection{四点函数示例}
+
+\begin{equation}
+\begin{aligned}
+  &\langle\Phi_0|
+  \Tord\,c_1 c_2 c_3\Fd c_4\Fd
+  |\Phi_0\rangle\\
+  &\quad=
+  \overline{c_1 c_4\Fd}\,\overline{c_2 c_3\Fd}
+  -\overline{c_1 c_3\Fd}\,\overline{c_2 c_4\Fd}.
+\end{aligned}
+\end{equation}
+第一项为直接收缩,第二项为交换收缩（多一次费米交换）.这正是图技术中“直接 + 交换”的代数来源.
+
+\subsection{有限温度：生成函数概要}
+
+巨正则自由理论中,源耦合的生成函数是高斯的.对 Grassmann 源求导并令源为零,左边给出 $\langle T_\tau c\cdots c\Fd\rangle_0$,右边给出全部两两配对 $\mathcal{G}^{(0)}$ 的求和（含费米符号）.这与 \eqref{eq:wick_vev} 同构,只是真空换为自由热平均.
+
+\begin{note}
+Wick 定理依赖自由（二次型）动力学：只有此时高阶矩由二阶矩决定.有相互作用的热力学平均一般不能直接 Wick 分解；相互作用绘景微扰展开中,对 $H_0$ 演化下的编序平均,本定理仍然适用.
+\end{note}

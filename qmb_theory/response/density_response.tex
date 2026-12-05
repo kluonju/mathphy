@@ -1,0 +1,62 @@
+\section{密度响应函数}
+\idx{密度响应}{miduxiangying}
+\idx{介电函数}{jiedianhanshu}
+
+\subsection{密度--密度响应}
+
+定义
+\begin{equation}
+  \chie(\bq,\omega)
+  \equiv\chie_{nn}(\bq,\omega)
+  =-\frac{\ii}{\hbar}
+  \int_0^{\infty}\mathrm{d}t\,
+  e^{\ii\omega t}
+  \bigl\langle
+  \bigl[\hat n_{\bq}(t),\hat n_{-\bq}(0)\bigr]
+  \bigr\rangle.
+\label{eq:chinndef}
+\end{equation}
+若外加标势使
+\begin{equation}
+  H'(t)
+  =\frac{1}{V}\sum_{\bq}
+  \hat n_{-\bq}\,
+  v_{\mathrm{ext}}(\bq,t),
+\end{equation}
+则诱导密度
+\begin{equation}
+  \delta n(\bq,\omega)
+  =\chie(\bq,\omega)\,
+  v_{\mathrm{ext}}(\bq,\omega).
+\end{equation}
+
+\subsection{Proper / improper 极化与介电函数}
+
+电子气中总势 $=$ 外势 $+$ Hartree 诱导势.定义\textbf{不可约}（proper）密度响应 $\chie_{\mathrm{irr}}$ 为对\textit{总}势的响应：
+\begin{equation}
+  \delta n=\chie_{\mathrm{irr}}\,v_{\mathrm{tot}},
+  \qquad
+  v_{\mathrm{tot}}=v_{\mathrm{ext}}+v_{\bq}\delta n.
+\end{equation}
+从而
+\begin{equation}
+  \chie
+  =\frac{\chie_{\mathrm{irr}}}
+  {1-v_{\bq}\chie_{\mathrm{irr}}}.
+\end{equation}
+\term{介电函数}{jiedianhanshu}定义为
+\begin{equation}
+  \varepsilon(\bq,\omega)
+  =\frac{v_{\mathrm{ext}}}{v_{\mathrm{tot}}}
+  =1-v_{\bq}\chie_{\mathrm{irr}}(\bq,\omega).
+\end{equation}
+屏蔽相互作用
+\begin{equation}
+  W(\bq,\omega)
+  =\frac{v_{\bq}}{\varepsilon(\bq,\omega)}.
+\end{equation}
+集体模式（等离激元）满足 $\varepsilon(\bq,\omega)=0$.
+
+\begin{note}
+因 $v_q$ 在 $q\to0$ 发散,全响应 $\chie_{nn}(q\to0,0)\to0$,压缩率求和规则必须作用于不可约响应（或 $\varepsilon(q,0)$ 的适当组合）.混淆 proper / improper 是常见概念错误.
+\end{note}

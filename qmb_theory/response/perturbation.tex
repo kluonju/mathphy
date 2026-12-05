@@ -1,0 +1,73 @@
+\section{微扰论和线性响应}
+\idx{Kubo公式}{Kubo}
+
+\subsection{含时微扰}
+
+无扰哈密顿量为 $H_0$,外场通过算符 $\hat A$ 耦合：
+\begin{equation}
+  H(t)=H_0+H'(t),
+  \qquad
+  H'(t)=-\hat A\,F(t).
+\end{equation}
+更一般地,可写
+\begin{equation}
+  H'(t)
+  =\int\dr\,
+  \hat A(\br)\,F(\br,t).
+\end{equation}
+对密度响应,取 $\hat A(\br)=\hat n(\br)$,$F$ 为外加势（符号约定随文献）.
+
+令 $|\psi(t)\rangle=e^{-\ii H_0 t/\hbar}|\tilde\psi(t)\rangle$,则相互作用绘景中
+\begin{equation}
+  \ii\hbar\partial_t|\tilde\psi\rangle
+  =H'_I(t)|\tilde\psi\rangle,
+  \qquad
+  H'_I(t)=e^{\ii H_0 t/\hbar}H'(t)e^{-\ii H_0 t/\hbar}.
+\end{equation}
+
+\subsection{一阶演化与 Kubo 公式}
+
+设 $t\to-\infty$ 时体系处于 $H_0$ 的热平衡,密度矩阵为 $\rho_0$.一阶演化给出可观测量 $\hat B$ 的期望值相对无扰值的改变
+\begin{equation}
+  \delta\langle\hat B(t)\rangle
+  =-\frac{\ii}{\hbar}
+  \int_{-\infty}^{t}\mathrm{d}t'\,
+  \bigl\langle
+  \bigl[\hat B_I(t),\hat A_I(t')\bigr]
+  \bigr\rangle_0
+  F(t').
+\end{equation}
+定义 \term{retard 响应函数}{xiangyinghanshu}
+\begin{equation}
+  \chie_{BA}(t-t')
+  =-\frac{\ii}{\hbar}
+  \theta(t-t')
+  \bigl\langle
+  \bigl[\hat B_I(t),\hat A_I(t')\bigr]
+  \bigr\rangle_0,
+\label{eq:kubo}
+\end{equation}
+则
+\begin{equation}
+  \delta\langle B(t)\rangle
+  =\int_{-\infty}^{\infty}\mathrm{d}t'\,
+  \chie_{BA}(t-t')F(t').
+\end{equation}
+式 \eqref{eq:kubo} 即 \term{Kubo 公式}{Kubo}：线性响应完全由平衡态推迟对易子决定.
+
+\subsection{频率空间}
+
+\begin{equation}
+  \chie_{BA}(\omega)
+  =\int_0^{\infty}\mathrm{d}t\,
+  e^{\ii\omega t}
+  \Bigl(
+  -\frac{\ii}{\hbar}
+  \Bigr)
+  \bigl\langle[\hat B(t),\hat A(0)]\bigr\rangle_0,
+\end{equation}
+其中已令 $\omega\to\omega+\ii0^+$ 以保证收敛.平移不变体系下为 $\chie_{BA}(\bq,\omega)$.
+
+\begin{note}
+Kubo 公式对任意多体 $H_0$ 成立,不要求无相互作用.近似出现在如何计算平衡对易子关联——例如用自由粒子（Lindhard）或 RPA 屏蔽等.
+\end{note}

@@ -1,0 +1,49 @@
+\section{密度泛函理论基本定理}
+\idx{Hohenberg-Kohn定理}{HohenbergKohn}
+\idx{密度泛函理论}{DFT}
+
+\subsection{Hohenberg--Kohn 定理}
+
+\begin{theorem}[HK-1]
+在非简并基态下,外势 $v_{\mathrm{ext}}(\br)$（至多相差一个常数）由基态粒子密度 $n(\br)$ 唯一决定.因而所有基态可观测量都是 $n$ 的泛函~\cite{hohenberg1964}.
+\end{theorem}
+
+\begin{theorem}[HK-2]
+存在能量泛函 $E[n]$,对给定粒子数,其最小值在真实基态密度处取得,且最小值为基态能.
+\end{theorem}
+
+\textbf{HK-1 证明提纲}（反证）：若两个相差非常数的势 $v$、$v'$ 给出同一密度 $n$,则对应基态 $|\Psi\rangle$、$|\Psi'\rangle$ 不同.由变分
+\begin{equation}
+  E<E'+\int(v-v')n,
+  \qquad
+  E'<E+\int(v'-v)n,
+\end{equation}
+相加得 $E+E'<E+E'$,矛盾.故势由密度唯一确定,波函数从而一切可观测量都是 $n$ 的泛函.
+
+于是可写
+\begin{equation}
+  E[n]
+  =T[n]+E_{\mathrm{H}}[n]+E_{\mathrm{xc}}[n]
+  +\int v_{\mathrm{ext}}(\br)n(\br)\,\dr.
+\end{equation}
+
+\subsection{绝热连接}
+
+将相互作用标为 $\lambda v$（$0\le\lambda\le1$）,同时调节外势使密度 $n(\br)$ 保持不变.Hellmann--Feynman 给出
+\begin{equation}
+  E_{\mathrm{xc}}[n]
+  =\frac12
+  \int_0^1\mathrm{d}\lambda
+  \int\dr\,\drp\,
+  \frac{e^2 n(\br)n(\brp)}{|\br-\brp|}
+  \bigl[g_\lambda(\br,\brp)-1\bigr].
+\end{equation}
+定义耦合常数平均孔后,$E_{\mathrm{xc}}$ 可理解为交换关联孔的静电能,并满足
+\begin{equation}
+  \int\drp\,\bar n_{\mathrm{xc}}(\br,\brp)=-1.
+\end{equation}
+LDA 相当于用均匀气的 $\bar n_{\mathrm{xc}}$ 就地移植.
+
+\subsection{意义与局限}
+
+HK 保证密度是合法变量,但不给出 $E_{\mathrm{xc}}$ 的显式.激发态需含时 DFT 等扩展.实际精度完全取决于对孔的近似.Kohn 的诺贝尔演讲~\cite{kohn1999}对此有深刻阐述,为本课程必读.

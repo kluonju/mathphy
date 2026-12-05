@@ -1,45 +1,43 @@
 # 量子多体理论讲义
 
-本目录为研究生课程 **B113C004 量子多体理论** 的讲义，结构仿照 `lecture_new`。
+研究生课程 **B113C004 量子多体理论** 的自编讲义（LaTeX / elegantbook）。
+体例对齐 `数学物理方法` 讲义（`lecture/`）：中文章、内容提要、题辞脚注、术语索引、章末习题与 biblatex 文献表。
 
-## 目录结构
+## 编译
 
-- `main.tex`：主文件
-- `frontmatter/`：前言等前置内容
-- `chapters/`：各章独立目录与子节
-- `refs/Shi_Junren_QTMPS.pdf`：施均仁《多体系统的量子理论》讲义副本（参考）
-
-## 编译全书
+在本目录执行：
 
 ```bash
 latexmk -xelatex main.tex
 ```
 
-或：
+需要：TeX Live（或等价发行版）、`xelatex`、`biber`、中文字体（ctex 默认即可）。
+产物为 `main.pdf`。
+
+清理辅助文件：
 
 ```bash
-xelatex main.tex
+latexmk -C
 ```
 
-## 只编译部分章节
+## 目录结构
 
-在 `main.tex` 中取消注释并修改：
+| 路径 | 内容 |
+|------|------|
+| `main.tex` | 主文件 |
+| `macro.tex` | 通用与多体宏、习题环境 |
+| `references.bib` | 文献（教材与大纲指定读物） |
+| `intro/` | 第 1 章 绪论（2 学时） |
+| `secondquant/` | 第 2 章 二次量子化（4 学时） |
+| `green/` | 第 3 章 格林函数（6 学时） |
+| `hf_dft/` | 第 4 章 Hartree–Fock 与 DFT（10 学时） |
+| `response/` | 第 5 章 线性响应（10 学时） |
+| `appendix/` | 选读：泛函积分、有效作用量、相变与 SSB |
 
-```tex
-\includeonly{chapters/ch01/ch01,chapters/ch02/ch02}
-```
+## 教材与参考
 
-## 章节与来源
+- 教材：Fabrizio, *A Course in Quantum Many-Body Theory*, Springer, 2022
+- 参考：Giuliani & Vignale (2005)；Gross, Runge & Heinonen (1991)；Mahan (2008)
+- 必读：Kohn, Nobel Lecture, Rev. Mod. Phys. **71**, 1253 (1999)
 
-| 章 | 内容 | 主要依据 |
-|----|------|----------|
-| 1 绪论 | 多体问题概述、理论发展 | 课程大纲 |
-| 2 二次量子化 | 全同粒子、平移不变 $H$、密度算符、声子、Fröhlich | GV + Gross Ch1–6,12 |
-| 3 格林函数 | GML、Goldstone、$W$/顶点、GMB、骨架、有限温 | Gross Ch14–29 + Mahan |
-| 4 HF 与 DFT | RHF/UHF 困境、交换自能、Slater/OEP、KS/LDA | Gross Ch7–10 + GV |
-| 5 线性响应 | 经典/量子等离、Lindhard/RPA/STLS、Kubo 电导 | Gross Ch11 + GV + Mahan |
-| 6 泛函积分 | 路径积分、虚时、相干态泛函积分 | 施均仁 Ch3 |
-| 7 有效作用量 | Landau 平衡/输运、微观极限、Kondo | Gross Ch30–34 + GV Ch8 |
-| 8 相变与 SSB | Landau、BEC、声子 $V_{\mathrm{eff}}$、Cooper/BCS | Gross Ch13 + 施均仁 + Mahan |
-
-教材：Fabrizio, *A course in quantum many-body theory*, Springer, 2022.
+作者 / 大纲撰写人：罗凯。

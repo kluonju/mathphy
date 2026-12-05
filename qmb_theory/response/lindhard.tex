@@ -1,0 +1,57 @@
+\section{Lindhard 函数}
+\idx{Lindhard函数}{Lindhard}
+
+Lindhard 函数是非相互作用电子气的密度响应 $\chie_0$,也是 RPA 的输入~\cite{lindhard1954,giuliani2005}.
+
+\subsection{从自由粒子 Kubo 公式出发}
+
+$\hat n_{\bq}=\sum_{\bk\sigma}c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}$.Wick 收缩后
+\begin{equation}
+  \chie_0(\bq,\omega)
+  =\frac{1}{V}
+  \sum_{\bk\sigma}
+  \frac{f_{\bk\sigma}-f_{\bk+\bq,\sigma}}
+  {\hbar\omega+\varepsilon_{\bk}-\varepsilon_{\bk+\bq}+\ii0^+},
+\label{eq:lindhard_def}
+\end{equation}
+$\varepsilon_{\bk}=\hbar^2k^2/(2m)$.能量差
+\begin{equation}
+  \varepsilon_{\bk+\bq}-\varepsilon_{\bk}
+  =\frac{\hbar^2}{m}
+  \bigl(\bk\cdot\bq+q^2/2\bigr).
+\end{equation}
+
+\subsection{静态闭式}
+
+零温静态为实.顺磁三维常用无量纲 Lindhard 函数 $F(x)$（$x=q/k_F$）:
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{m k_F}{\pi^2\hbar^2}F(x),
+  \qquad
+  F(x)
+  =\frac12+\frac{4-x^2}{8x}\ln\left|\frac{2+x}{2-x}\right|,
+\end{equation}
+满足 $F(0)=1$,且
+\begin{equation}
+  \lim_{q\to0}\chie_0(q,0)
+  =-\frac{\partial n}{\partial\mu}.
+\end{equation}
+
+\subsection{\texorpdfstring{$2k_F$}{2kF} 奇异性}
+
+$F'(x)\sim\ln|x-2|$（三维）.几何起源是费米面直径弦.后果包括 CDW 倾向、声子 Kohn 反常、Friedel/RKKY 振荡.
+
+\subsection{粒子--空穴连续区}
+
+$\Im\,\chie_0\neq0$ 当且仅当存在满足
+$\hbar\omega=\varepsilon_{\bk+\bq}-\varepsilon_{\bk}$、$|\bk|<k_F<|\bk+\bq|$
+的对.边界
+\begin{equation}
+  \omega_{\pm}(q)
+  =\frac{\hbar}{m}\Bigl(qk_F\pm\frac{q^2}{2}\Bigr).
+\end{equation}
+连续区内集体模式被朗道阻尼.
+
+\begin{note}
+Lindhard 函数是“自由费米海如何响应密度扰动”的精确答案.一切更复杂的屏蔽理论（RPA、局域场等）都在它之上叠加相互作用反馈.
+\end{note}

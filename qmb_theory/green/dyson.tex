@@ -1,0 +1,70 @@
+\section{Dyson 方程}
+\idx{Dyson方程}{Dyson}
+\idx{自能}{zineng}
+
+\subsection{单粒子不可约与自能}
+
+在 $G$ 的微扰展开中,一个带两条外腿的连通图若\textbf{不能}通过切断一条 $G_0$ 线分成两块,则称为单粒子不可约（1PI）.\term{自能}{zineng} $\Sig$ 定义为全部 1PI 图之和（外腿 $G_0$ 已去掉）：
+\begin{equation}
+  \Sig
+  =\text{全部 1PI 自能图}.
+\end{equation}
+一阶即 Hartree 泡与 Fock 交换；更高阶含极化插入、顶点修正等.
+
+\subsection{从几何级数到积分方程}
+
+任意连通 $G$ 图可唯一地写成：一条外 $G_0$,接一段 $\Sig$,再接全 $G$.因而
+\begin{equation}
+  G
+  =G_0+G_0\Sig G_0+G_0\Sig G_0\Sig G_0+\cdots
+  =G_0+G_0\Sig G,
+\label{eq:Dyson}
+\end{equation}
+即 \term{Dyson 方程}{Dyson}.在平移不变体系的频率--动量空间,
+\begin{equation}
+  G(k)=G_0(k)+G_0(k)\Sig(k)G(k)
+  \quad\Rightarrow\quad
+  G(k)=\bigl[G_0(k)^{-1}-\Sig(k)\bigr]^{-1}.
+\end{equation}
+对自由色散 $\varepsilon_{\bk}$（取 $\hbar=1$）,
+\begin{equation}
+  \Gret(\bk,\omega)
+  =\frac{1}{\omega-\varepsilon_{\bk}-\Sig^{\mathrm{R}}(\bk,\omega)+\ii0^+}.
+\end{equation}
+自能实部重整化准粒子能量,虚部给出衰宽：
+\begin{equation}
+  \varepsilon_{\bk}^{\mathrm{qp}}
+  =\varepsilon_{\bk}+\Re\Sig^{\mathrm{R}}(\bk,\varepsilon_{\bk}^{\mathrm{qp}}),
+  \qquad
+  \Gamma_{\bk}
+  =-2\Im\Sig^{\mathrm{R}}(\bk,\varepsilon_{\bk}^{\mathrm{qp}}).
+\end{equation}
+
+\subsection{坐标空间形式}
+
+一般地 $\Sig$ 与 $G$ 是积分核,
+\begin{equation}
+  \int\mathrm{d}2\,
+  \bigl[
+  G_0^{-1}(1,2)-\Sig(1,2)
+  \bigr]
+  G(2,1')
+  =\delta(1,1'),
+\end{equation}
+其中 $G_0^{-1}(1,2)=\bigl(\ii\partial_{t_1}-h_0(\br_1)\bigr)\delta(1,2)$.
+
+\subsection{骨架展开与自洽}
+
+\begin{itemize}
+  \item \textbf{非自洽}：$\Sig=\Sig[G_0]$,计算简单但守恒律可能破坏；
+  \item \textbf{自洽}：$\Sig=\Sig[G]$（骨架图穿衣）,需迭代；
+  \item \textbf{守恒近似}（Baym--Kadanoff）：$\Sig=\delta\Phi/\delta G$,保证粒子数、动量、能量等守恒.
+\end{itemize}
+
+\begin{theorem}[形式结构]
+在平移不变、平衡体系中,单粒子传播子完全由自能通过 Dyson 方程确定；近似的核心在于如何截断 $\Sig$ 的图内容,而非改变该形式结构本身.
+\end{theorem}
+
+\begin{note}
+Dyson 只管单粒子通道.密度/自旋响应需要顶点与 Bethe--Salpeter 方程；把集体模式（如等离激元）误认为 $G$ 的极点,是概念错误——集体极点在屏蔽相互作用 $W$ 或密度响应 $\chie$ 上.
+\end{note}

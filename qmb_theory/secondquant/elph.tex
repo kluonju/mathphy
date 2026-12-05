@@ -1,0 +1,41 @@
+\section{电子声子耦合}
+\idx{电子声子耦合}{dianzishengzi}
+
+\subsection{谐振子与声子}
+
+离子位移的简正模量子化后成为\term{声子}{shengzi}.对波矢 $\bq$、支指标 $\lambda$,玻色算符 $b_{\bq\lambda}$ 满足
+\begin{equation}
+  [b_{\bq\lambda},b_{\bq'\lambda'}\Fd]=\delta_{\bq\bq'}\delta_{\lambda\lambda'},
+\end{equation}
+自由声子哈密顿量为
+\begin{equation}
+  H_{\mathrm{ph}}
+  =\sum_{\bq\lambda}\hbar\omega_{\bq\lambda}
+  \bigl(b_{\bq\lambda}\Fd b_{\bq\lambda}+\tfrac12\bigr).
+\end{equation}
+声学支在长波 $\omega_{\bq}\approx c_s|\bq|$;光学支有有限频率间隙.
+
+\subsection{Fröhlich / 形变势型耦合}
+
+电子感到离子位移引起的势扰动.在连续极限、纵声学支的简化模型中,常写
+\begin{equation}
+  H_{\mathrm{ep}}
+  =\frac{1}{\sqrt{V}}\sum_{\bk\bq\sigma}
+  M_{\bq}\,
+  c_{\bk+\bq,\sigma}\Fd c_{\bk\sigma}
+  \bigl(b_{\bq}+b_{-\bq}\Fd\bigr),
+\end{equation}
+其中矩阵元 $M_{\bq}$ 取决于耦合机制：
+\begin{itemize}
+  \item \textbf{形变势}：长波 $|M_{\bq}|\propto\sqrt{|\bq|}$;
+  \item \textbf{Fröhlich 极化耦合}（极性晶体）：$|M_{\bq}|\propto 1/|\bq|$.
+\end{itemize}
+物理上,$H_{\mathrm{ep}}$ 描述电子发射或吸收一个声子并转移动量 $\bq$.
+
+\subsection{有效相互作用与极化子}
+
+二阶微扰（或积分掉声子）可产生电子之间的推迟吸引相互作用,这是传统 BCS 图像中声子媒介配对的微观来源之一.单个电子被声子云裹挟则形成\term{极化子}{jihazi}：有效质量增大,谱中出现声子边带.严格处理需格林函数与自能（见第~\ref{ch:green}~章选读）.
+
+\begin{note}
+电子–声子耦合是“费米子 + 玻色子”混合体系的原型.二次量子化语言使两类算符可以写在同一哈密顿量里,后续图技术只需增加玻色传播子线.
+\end{note}

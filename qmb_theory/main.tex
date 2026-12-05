@@ -1,57 +1,68 @@
-\documentclass[11pt,a4paper]{book}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{ctex}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{graphicx}
-\usepackage{float}
-\usepackage[dvipsnames,hyperref]{xcolor}
-\usepackage{tikz}
-\usetikzlibrary{angles,quotes,arrows.meta}
+\documentclass[
+  lang=cn,
+  10pt,
+  mode=simple,
+  color=blue,
+  ]{elegantbook}
+
+\usepackage{wrapfig}
 \usepackage{import}
-\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,urlcolor=RoyalBlue]{hyperref}
-\usepackage[margin=1in]{geometry}
-\usepackage{setspace}
-\setstretch{1.05}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{braket}
+\usepackage{txfonts}
+\usepackage{fourier-orns}
 
-% 保留中文支持，浮动体名称用英文以便与 lecture_new 一致；也可改为图/表。
-\ctexset{figurename=Figure, tablename=Table}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
 
-\newtheorem{definition}{定义}[chapter]
-\newtheorem{example}{例}[chapter]
-\newtheorem{note}{注}[chapter]
-\newtheorem{theorem}{定理}[chapter]
-\newtheorem{lemma}{引理}[chapter]
+\usetikzlibrary{quotes,angles}
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{decorations.markings}
 
-% 各章设置一次路径；子节通过 \chapterinput 局部导入。
-\newcommand{\currentchapterpath}{}
-\newcommand{\chapterinput}[1]{\subimport{\currentchapterpath}{#1.tex}}
+\title{量子多体理论}
+\subtitle{从二次量子化到线性响应}
 
-\title{量子多体理论\\[0.4em]\large Quantum Many-body Theory}
 \author{罗凯}
-\date{更新于 \today}
+
+\extrainfo{博学之，审问之，慎思之，明辨之，笃行之.——《中庸》}
+
+\setcounter{tocdepth}{2}
+
+% 不使用数学物理方法的封面图；elegantbook 在无 \cover 时使用默认排版封面。
+\usepackage{array}
+\usepackage{imakeidx}
+\makeindex[noautomatic,columns=2,title={索引},intoc]
+\addbibresource{references.bib}
+\newcommand{\ccr}[1]{\makecell{{\color{#1}\rule{1cm}{1cm}}}}
+
+\renewcommand{\headrule}{%
+\vspace{-8pt}\hrulefill
+\raisebox{-2.1pt}{\quad\decofourleft\decotwo\decofourright\quad}\hrulefill}
 
 \begin{document}
+\include{macro}
 
-\frontmatter
 \maketitle
-\include{frontmatter/foreword}
+\frontmatter
+
 \tableofcontents
 
 \mainmatter
 
-% 若只需编译部分章节，取消下一行注释并列出文件。
-% \includeonly{chapters/ch01/ch01,chapters/ch02/ch02}
+\subimport{intro/}{intro.tex}
+\subimport{secondquant/}{secondquant.tex}
+\subimport{green/}{green.tex}
+\subimport{hf_dft/}{hf_dft.tex}
+\subimport{response/}{response.tex}
 
-\include{chapters/ch01/ch01}
-\include{chapters/ch02/ch02}
-\include{chapters/ch03/ch03}
-\include{chapters/ch04/ch04}
-\include{chapters/ch05/ch05}
-\include{chapters/ch06/ch06}
-\include{chapters/ch07/ch07}
-\include{chapters/ch08/ch08}
+\part*{选读与附录}
+\addcontentsline{toc}{part}{选读与附录}
+\subimport{appendix/}{appendix.tex}
 
 \backmatter
+\printbibliography[heading=bibintoc, title=\ebibname]
+\printindex
 
 \end{document}

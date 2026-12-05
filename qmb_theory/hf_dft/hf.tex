@@ -1,0 +1,88 @@
+\section{Hartree--Fock 方程}
+\idx{Hartree-Fock}{HartreeFock}
+
+\subsection{能量泛函}
+
+试探态为单一 Slater 行列式 $|\Phi\rangle$,由正交自旋轨道 $\{\phi_i\}_{i=1}^N$ 构成.能量
+\begin{equation}
+\begin{aligned}
+  E[\{\phi_i\}]
+  &=\sum_i \int\phi_i^*(\bx)
+  \Bigl(-\tfrac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}(\br)\Bigr)
+  \phi_i(\bx)\,\dd\bx\\
+  &\quad+\frac12\sum_{ij}\bigl(J_{ij}-K_{ij}\bigr),
+\end{aligned}
+\end{equation}
+其中
+\begin{equation}
+\begin{aligned}
+  J_{ij}
+  &=\int\dd\bx\,\dd\bxp\,
+  |\phi_i(\bx)|^2
+  v(|\br-\brp|)
+  |\phi_j(\bxp)|^2,\\
+  K_{ij}
+  &=\int\dd\bx\,\dd\bxp\,
+  \phi_i^*(\bx)\phi_j^*(\bxp)
+  v(|\br-\brp|)
+  \phi_j(\bx)\phi_i(\bxp).
+\end{aligned}
+\end{equation}
+$K_{ij}$ 仅在同自旋时非零.一体密度矩阵 $\rho(\bx,\bxp)=\sum_i^{\mathrm{occ}}\phi_i(\bx)\phi_i^*(\bxp)$ 满足 $\rho^2=\rho$（幂等）.
+
+\subsection{约束变分与 HF 方程}
+
+在 $\langle\phi_i|\phi_j\rangle=\delta_{ij}$ 下引入 Lagrange 乘子,驻点条件给出 \term{Hartree--Fock 方程}{HF}:
+\begin{equation}
+  \Bigl(
+  -\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}+v_{\mathrm{H}}
+  \Bigr)\phi_i(\bx)
+  -\int\dd\bxp\,
+  v_{\mathrm{x}}(\bx,\bxp)\phi_i(\bxp)
+  =\varepsilon_i\phi_i(\bx),
+\end{equation}
+其中
+\begin{equation}
+  v_{\mathrm{H}}(\br)
+  =\int v(|\br-\brp|)n(\brp)\,\drp,
+  \qquad
+  n=\sum_i^{\mathrm{occ}}|\phi_i|^2,
+\end{equation}
+\begin{equation}
+  v_{\mathrm{x}}(\bx,\bxp)
+  =\sum_j^{\mathrm{occ}}
+  \phi_j(\bx)v(|\br-\brp|)\phi_j^*(\bxp).
+\end{equation}
+$v_{\mathrm{H}}$、$v_{\mathrm{x}}$ 依赖被占轨道,故需自洽迭代.
+
+\subsection{二次量子化语言中的分解}
+
+在二次量子化中,对相互作用做平均场分解
+\begin{equation}
+  c\Fd c\Fd c\,c
+  \;\to\;
+  \langle c\Fd c\rangle c\Fd c
+  -\langle c\Fd c\rangle c\Fd c
+  +\cdots
+\end{equation}
+（直接项减交换项）即得 HF 单粒子哈密顿量.均匀电子气中,Hartree 项与均匀背景抵消,只剩交换自能
+\begin{equation}
+  \Sig^{\mathrm{x}}_\sigma(k)
+  =-\int_{|\bq|<k_{F\sigma}}
+  \frac{\mathrm{d}^d q}{(2\pi)^d}\,
+  v_{\bk-\bq}.
+\end{equation}
+三维库仑气可得闭式
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2 k_F}{\pi}
+  \left[
+  1+\frac{k_F^2-k^2}{2kk_F}
+  \ln\left|\frac{k_F+k}{k_F-k}\right|
+  \right]
+\end{equation}
+（顺磁）.费米面上 $\Sig^{\mathrm{x}}(k_F)=-e^2 k_F/\pi$.裸 HF 在费米面处有效质量趋于零（对数奇异）,是已知缺陷；屏蔽（如 RPA）消除该奇异.
+
+\begin{note}
+HF 是变分上界：$E_{\mathrm{HF}}\ge E_{\mathrm{exact}}$.它是理解交换的基准,但金属带宽、有效质量与绝缘体能隙等问题往往需要关联.
+\end{note}

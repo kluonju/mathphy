@@ -1,0 +1,106 @@
+\section{格林函数}
+\idx{推迟格林函数}{tuichigelin}
+\idx{谱函数}{puhanshu}
+
+\subsection{零温 retarded / advanced 格林函数}
+
+对费米算符,零温 retarded、advanced 格林函数定义为
+\begin{equation}
+\begin{aligned}
+  \Gret_{\alpha\beta}(t,t')
+  &=-\ii\theta(t-t')
+  \bigl\langle\bigl\{c_\alpha(t),c_\beta\Fd(t')\bigr\}\bigr\rangle,\\
+  \Gadv_{\alpha\beta}(t,t')
+  &=\ii\theta(t'-t)
+  \bigl\langle\bigl\{c_\alpha(t),c_\beta\Fd(t')\bigr\}\bigr\rangle.
+\end{aligned}
+\end{equation}
+平衡且时间平移不变时,$G=G(t-t')$.Fourier 变换
+\begin{equation}
+  \Gret(\omega)
+  =\int_{-\infty}^{\infty}\dd t\,e^{\ii\omega t}\Gret(t)
+\end{equation}
+在上半平面解析.
+
+平面波、自旋对角时写 $G_\sigma(\bk,t)$.密度均匀体系中
+\begin{equation}
+  G_\sigma(\bk,\omega)
+  =\bigl[
+  \omega-\varepsilon_{\bk}/\hbar
+  -\Sig_\sigma(\bk,\omega)/\hbar
+  \bigr]^{-1}
+\end{equation}
+（Dyson 形式；$\Sig$ 为自能）.
+
+\subsection{时序格林函数}
+
+零温时序（Feynman）格林函数
+\begin{equation}
+  G_{\alpha\beta}(t,t')
+  =-\ii\bigl\langle\Tord\,c_\alpha(t)c_\beta\Fd(t')\bigr\rangle
+\end{equation}
+在微扰展开中最方便：Wick 定理直接作用于编序乘积.它与 $\Gret$/$\Gadv$ 在频率空间通过谱函数相联系,但解析性质不同,不可混用.
+
+\subsection{Lehmann 表示}
+
+设 $H$ 的本征态为 $|N,n\rangle$,能量 $E_{N,n}$.零温、粒子数 $N$ 的基态记为 $\ketN$.在频率空间,
+\begin{equation}
+\begin{aligned}
+  \Gret(\bk,\omega)
+  &=\sum_n
+  \frac{
+  \bigl|\langle N+1,n|c_{\bk\sigma}\Fd\ketN\bigr|^2
+  }{\omega-(E_{N+1,n}-E_N)/\hbar+\ii0^+}\\
+  &\quad
+  +\sum_n
+  \frac{
+  \bigl|\langle N-1,n|c_{\bk\sigma}\ketN\bigr|^2
+  }{\omega-(E_N-E_{N-1,n})/\hbar+\ii0^+}.
+\end{aligned}
+\label{eq:lehmannG}
+\end{equation}
+\textbf{推导要点}：把 $\theta(t)$ 写成积分表示,插入 $e^{-\ii Ht/\hbar}$ 的完备本征分解,并对时间做 Fourier 变换；粒子项来自 $c\Fd\ketN$ 投影到 $N+1$ 粒子激发,空穴项来自 $c\ketN$ 投影到 $N-1$.
+
+由 \eqref{eq:lehmannG} 立刻得到\term{谱函数}{puhanshu}
+\begin{equation}
+  A(\bk,\omega)
+  =-\frac{1}{\pi}\Im\,\Gret(\bk,\omega)
+  \ge0,
+\end{equation}
+并满足求和规则
+\begin{equation}
+  \int_{-\infty}^{\infty}\dd\omega\,A(\bk,\omega)=1.
+\end{equation}
+零温占据数为
+\begin{equation}
+  n_{\bk\sigma}
+  =\langle c_{\bk\sigma}\Fd c_{\bk\sigma}\rangle
+  =\int_{-\infty}^{\mu/\hbar}
+  \dd\omega\,A(\bk,\omega).
+\end{equation}
+ARPES 等实验在适当近似下探测的正是谱函数 $A(\bk,\omega)$.
+
+\subsection{自由传播子}
+
+无相互作用时 $\Sig=0$,
+\begin{equation}
+  G_0^{\mathrm{R}}(\bk,\omega)
+  =\frac{1}{\omega-\varepsilon_{\bk}/\hbar+\ii0^+\,\sgn(\varepsilon_{\bk}-\mu)},
+\end{equation}
+谱函数退化为
+\begin{equation}
+  A_0(\bk,\omega)=\delta(\omega-\varepsilon_{\bk}/\hbar).
+\end{equation}
+时域上（$T=0$,相对化学势量能量）
+\begin{equation}
+  G_0(\bk,t)
+  =-\ii e^{-\ii\varepsilon_{\bk}t/\hbar}
+  \bigl[
+  \theta(t)\theta(\varepsilon_{\bk}-\mu)
+  -\theta(-t)\theta(\mu-\varepsilon_{\bk})
+  \bigr].
+\end{equation}
+
+\begin{note}
+记住三分法：\textbf{推迟}格林函数管因果与响应；\textbf{时序}格林函数管零温图技术；\textbf{Matsubara}格林函数管有限温平衡（选读）.三者由同一谱函数通过不同积分核相互转换.
+\end{note}
