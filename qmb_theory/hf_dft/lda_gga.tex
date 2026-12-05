@@ -1,23 +1,48 @@
 \section{局域密度近似和广义梯度近似}
+\label{sec:lda-gga}
 \idx{LDA}{LDA}
 \idx{GGA}{GGA}
+\idx{杂化泛函}{zahua}
+
+本节对应大纲中的★知识点：把均匀电子气的交换关联``嫁接''到非均匀体系,并理解其成功与失败的物理原因.
+
+\subsection{均匀电子气：LDA 的输入}
+
+均匀电子气（HEG）的基态能量只是密度 $n$（或 $r_s$）的函数.每粒子交换能有闭式
+\begin{equation}
+  \varepsilon_{\mathrm{x}}^{\mathrm{unif}}(n)
+  =-\frac{3}{4}\Bigl(\frac{3}{\pi}\Bigr)^{1/3}e^2 n^{1/3},
+\end{equation}
+关联能 $\varepsilon_{\mathrm{c}}^{\mathrm{unif}}(n)$ 由量子蒙特卡罗等给出,再参数化为光滑函数（如 Perdew--Wang）.于是
+\begin{equation}
+  \varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(n)
+  =\varepsilon_{\mathrm{x}}^{\mathrm{unif}}(n)+\varepsilon_{\mathrm{c}}^{\mathrm{unif}}(n).
+\end{equation}
+\textbf{对均匀气本身,``局域密度近似''不是近似：}交换关联能量密度就是 $\varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(n)$.LDA 的近似性只在把该函数用于\textbf{非均匀}密度之时出现.
 
 \subsection{局域密度近似（LDA）}
 
-均匀电子气的每粒子交换关联能 $\varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(n)$ 可由解析（交换）与量子蒙特卡罗（关联）得到.LDA 假设
+\begin{figure}[htb]
+\centering
+\input{tikz/heg_xc.tex}
+\caption{均匀电子气每粒子交换能 $\varepsilon_{\mathrm{x}}=-0.9163/r_s\,\mathrm{Ry}$ 与 Perdew--Wang（1992）关联能参数化 $\varepsilon_{\mathrm{c}}(r_s)$（顺磁）.数据改绘自 Perdew--Wang 公开参数化公式~\cite{perdew1992}（交换能取标准均匀气结果），非扫描期刊原图.}
+\label{fig:heg-xc}
+\end{figure}
+
+
+LDA 假设
 \begin{equation}
   E_{\mathrm{xc}}^{\mathrm{LDA}}[n]
-  =\int\dr\,
+  =\int\mathrm{d}^3r\,
   n(\br)\,
   \varepsilon_{\mathrm{xc}}^{\mathrm{unif}}\bigl(n(\br)\bigr).
   \label{eq:LDA}
 \end{equation}
-\textbf{物理直觉.}若密度在空间上缓慢变化,则每一点邻域近似均匀,可用当地密度的均匀气 $\varepsilon_{\mathrm{xc}}$ 嫁接.交换部分
+\textbf{孔图像（Kohn 强调的要点）.}由绝热连接,$E_{\mathrm{xc}}$ 是耦合常数平均 XC 孔与库仑核的静电作用.LDA 相当于在每一点 $\br$ 用密度为 $n(\br)$ 的均匀气孔去替换真实孔.由于
 \begin{equation}
-  \varepsilon_{\mathrm{x}}^{\mathrm{unif}}(n)
-  =-\frac{3}{4}\Bigl(\frac{3}{\pi}\Bigr)^{1/3}e^2 n^{1/3}.
+  \int\mathrm{d}^3r'\,n_{\mathrm{xc}}(\br,\br')=-1
 \end{equation}
-关联部分通常用 Perdew--Wang 等参数化公式.
+以及短距 on-top 孔受泡利原理与库仑排斥的强烈约束,孔的积分性质在相当程度上被``保护'':即使非均匀体系的孔形状与均匀气不同,积分后的 $E_{\mathrm{xc}}$ 仍可能接近精确值~\cite{kohn1999}.这解释了为何 LDA 作为看似粗糙的局域近似,却能给出有用的结合能与结构趋势.
 
 对 \eqref{eq:LDA} 做泛函导,
 \begin{equation}
@@ -29,32 +54,94 @@
 
 \subsection{广义梯度近似（GGA）}
 
-为计入密度不均匀性,GGA 引入
+真实密度总有梯度.GGA 把增强因子建立在无量纲梯度
+\begin{equation}
+  s(\br)=\frac{|\nabla n(\br)|}{2k_F(\br)\,n(\br)},
+  \qquad
+  k_F=(3\pi^2 n)^{1/3}
+\end{equation}
+上,写作
 \begin{equation}
   E_{\mathrm{xc}}^{\mathrm{GGA}}[n]
-  =\int\dr\,
-  f\bigl(n(\br),\nabla n(\br)\bigr).
+  =\int\mathrm{d}^3r\,
+  n(\br)\,
+  \varepsilon_{\mathrm{x}}^{\mathrm{unif}}(n)\,
+  F_{\mathrm{x}}(s)
+  +E_{\mathrm{c}}^{\mathrm{GGA}}[n].
 \end{equation}
-无量纲梯度 $s=|\nabla n|/(2k_F n)$ 等进入增强因子.PBE、BLYP 等是常用形式.GGA 通常改善原子化能、键长与固体晶格常数.
+PBE、BLYP 等是常用形式.相对 LDA,GGA 通常改善：
+\begin{itemize}
+  \item 原子化能与分子键长；
+  \item 固体晶格常数与体模量的系统误差；
+  \item 密度变化较快的区域（表面、键区）的交换能.
+\end{itemize}
+GGA 并不自动修复带隙低估,也不包含长程色散的正确渐近.
 
-\subsection{更高阶与杂化}
+\subsection{杂化泛函与更高阶（提要）}
 
 \begin{itemize}
-  \item meta-GGA：引入动能密度 $\tau(\br)=\sum_i|\nabla\phi_i|^2/2$；
-  \item 杂化泛函：混入一部分精确交换,如
+  \item meta-GGA：引入动能密度 $\tau(\br)=\sum_i\frac12|\nabla\phi_i|^2$；
+  \item 杂化泛函：混入一部分精确（HF 型）交换,如
   \begin{equation}
     E_{\mathrm{xc}}^{\mathrm{hyb}}
     =a E_{\mathrm{x}}^{\mathrm{HF}}
     +(1-a)E_{\mathrm{x}}^{\mathrm{GGA}}
     +E_{\mathrm{c}}^{\mathrm{GGA}};
   \end{equation}
-  \item 范围分离与 van der Waals 修正：改善长程交换与色散.
+  常改善带隙与电荷转移反应能；
+  \item 范围分离与 van der Waals 修正：分别针对长程交换与色散力.
 \end{itemize}
 
-\subsection{适用边界}
+\subsection{失败模式与物理原因}
 
-弱到中等关联的 $sp$ 材料：半局域 DFT 常常成功.$d/f$ 强关联、电荷迁移绝缘体：可能需 $+U$、DMFT 或 GW.认识边界与掌握公式同等重要.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+现象 & 半局域 DFT 常见表现 & 物理原因（提要）\\
+\hline
+半导体带隙 & 系统性低估 & 缺少 XC 势的粒子数导数跳跃；自相互作用残差\\
+强关联 $d/f$ & 过于金属化、磁矩/能隙错误 & 局域多体关联超出半局域孔图像\\
+范德华 / 分层材料 & 结合过弱或依赖误差相消 & 长程相关孔未包含在 LDA/GGA\\
+电荷转移 / 分数电荷 & 能量曲线凸性错误 & 残留自相互作用；精确条件被破坏\\
+\hline
+\end{tabular}
+\end{center}
+弱到中等关联的 $sp$ 材料：半局域 DFT 常常成功.认识边界与掌握公式同等重要.
 
-\begin{example}[经验原则]
-结构与总能差：GGA 常优于 LDA；带隙：半局域常低估；吸附与分层材料：注意色散修正.最终以实验与更高阶方法交叉检验.
+\begin{example}[均匀气极限]
+若 $n(\br)\equiv n_0$,则 $s=0$,GGA 的增强因子通常规范为 $F_{\mathrm{x}}(0)=1$,从而
+$E_{\mathrm{xc}}^{\mathrm{GGA}}=E_{\mathrm{xc}}^{\mathrm{LDA}}=N\varepsilon_{\mathrm{xc}}^{\mathrm{unif}}(n_0)$.
+即：对 HEG,LDA（以及良好规范的 GGA）在交换关联上回到精确的均匀气输入.
 \end{example}
+
+\subsection{用 $r_s$ 读交换与关联的量级}
+
+均匀气常用无量纲密度参数 $r_s$，由 $\frac{4}{3}\pi(r_s a_B)^3=1/n$ 定义.交换能每粒子
+\begin{equation}
+  \varepsilon_{\mathrm{x}}
+  =-\frac{3}{4}\Bigl(\frac{3}{2\pi}\Bigr)^{2/3}\frac{1}{r_s}\,\mathrm{Ry}
+  \sim-\frac{0.916}{r_s}\,\mathrm{Ry}.
+\end{equation}
+关联能 $\varepsilon_{\mathrm{c}}(r_s)$ 在金属密度（$r_s\sim2$--$6$）大约是 $-0.1$ Ry 量级,且随 $r_s$ 缓变；高密度极限可做 Gell-Mann--Brueckner 展开,低密度则趋向 Wigner 晶体物理.课堂不需背公式细节,但应建立：
+\begin{itemize}
+  \item 交换 $\propto r_s^{-1}$（随密度升高而增强）；
+  \item 关联在金属密度上小于交换,却常主导\textbf{能量差}；
+  \item LDA 把这些均匀气曲线点对点嫁接到 $n(\br)$.
+\end{itemize}
+
+\subsection{导读：Kohn 诺贝尔演讲要点}
+\idx{Kohn诺贝尔演讲}{KohnNobel}
+
+必读文献~\cite{kohn1999}.课堂只需抓住下列与本课直接相关的思想（转述大意,非逐字引文）：
+
+\begin{enumerate}
+  \item \textbf{两条路线.}传统量子化学沿多体波函数 $\Psi(x_1,\ldots,x_N)$ 前进,信息随 $N$ 爆炸；密度泛函路线改用三维密度 $n(\br)$ 作为基本变量,使第一性原理计算可走向复杂材料.
+  \item \textbf{密度为何够用.}Hohenberg--Kohn 定理表明（非简并）基态密度唯一决定外势,从而决定波函数与基态可观测量.能量是密度的泛函,变分原理给出基态.
+  \item \textbf{电子物质的近视性（nearsightedness）.}许多电子性质主要由局部环境决定：远处扰动对局部密度矩阵的影响被屏蔽而迅速衰减.这为``用局部密度信息构造 $E_{\mathrm{xc}}$''提供了物理合法性.
+  \item \textbf{LDA 为何能用.}交换关联能由 XC 孔决定；孔受求和规则与短距约束.LDA 借用均匀气的孔,虽是近似,但对积分量往往足够好.Kohn 强调：成功来自这些普遍约束,而不是因为真实密度处处缓慢变化.
+  \item \textbf{挑战.}强关联、激发态与光谱、弱键与软物质等,仍推动泛函与多体方法的边界.DFT 不是终点,而是与格林函数、量子化学方法并存的工具.
+\end{enumerate}
+
+\begin{note}
+阅读建议：先重温本章 HK 证明与绝热连接孔公式,再读~\cite{kohn1999}中关于密度变量、LDA 与近视性的段落；把``孔的求和规则''与图~\ref{fig:xc-hole}对照.作业中应能用自己的话复述上述五点,而不是背诵原文.
+\end{note}

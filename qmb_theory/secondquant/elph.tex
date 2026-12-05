@@ -53,24 +53,91 @@ $D$ 为形变势常数.把 \eqref{eq:u_phonon} 代入并用电子场算符,二�
 
 \textbf{过程读法.} $c_{\bk+\bq}\Fd c_{\bk}b_{\bq}$：电子从 $\bk$ 散射到 $\bk+\bq$ 并吸收一个 $\bq$ 声子；$c_{\bk+\bq}\Fd c_{\bk}b_{-\bq}\Fd$：发射一个 $-\bq$ 声子（等价于动量转移 $\bq$）.
 
-\subsection{二阶有效相互作用（推导概要）}
+\subsection{二阶声子媒介有效相互作用（完整推导）}
 
-把声子当作中间态,对电子子系统做二阶微扰（或等价地做 Schrieffer--Wolff / 路径积分积掉声子）.对两个电子的散射,
+目标：把声子积掉后,得到电子--电子散射的有效相互作用 $V_{\mathrm{eff}}(q,\omega)$.课堂用二阶微扰 / 消元法；与用自由声子传播子 $D_0$ 连接两个电子--声子顶点等价.
+
+\subsubsection{模型与中间态}
+
+取
+\begin{equation}
+  H=H_{\mathrm{e}}+H_{\mathrm{ph}}+H_{\mathrm{ep}},
+\end{equation}
+其中 $H_{\mathrm{ep}}$ 由 \eqref{eq:Hep} 给出（略支指标）.考虑两个电子交换动量 $q$、能量 $\omega$ 的散射振幅.中间态插入一个声子（吸收或发射）.
+
+\subsubsection{二阶时间相关微扰}
+
+在相互作用绘景中,二阶跃迁振幅含
+\begin{equation}
+  \mathcal{T}^{(2)}
+  \sim
+  \sum_{n}
+  \frac{
+  \langle f|H_{\mathrm{ep}}|n\rangle
+  \langle n|H_{\mathrm{ep}}|i\rangle
+  }{E_i-E_n+\mathrm{i}0^+}.
+\end{equation}
+对声子真空（或把热平均留到以后）,中间态 $|n\rangle$ 为``电子已散射 + 一个 $\pm q$ 声子''.两条时间顺序对应：
+\begin{enumerate}
+  \item 先发射后吸收：能量分母 $\omega-\omega_q$（电子能量转移记为 $\omega$）；
+  \item 先吸收后发射：能量分母 $-\omega-\omega_q$ 的等价形式.
+\end{enumerate}
+把顶点因子 $|M_q|^2$ 抽出,得到有效相互作用（对电子密度算符耦合的核）
 \begin{equation}
 \begin{aligned}
-  V_{\mathrm{eff}}(\bq,\omega)
+  V_{\mathrm{eff}}(q,\omega)
   &=
-  |M_{\bq}|^2
-  \Bigl(
-  \frac{1}{\omega-\omega_{\bq}+\ii0^+}
-  -\frac{1}{\omega+\omega_{\bq}+\ii0^+}
-  \Bigr)\\
+  |M_q|^2
+  \Biggl(
+  \frac{1}{\omega-\omega_q+\mathrm{i}0^+}
+  -
+  \frac{1}{\omega+\omega_q+\mathrm{i}0^+}
+  \Biggr).
+\end{aligned}
+\end{equation}
+通分：
+\begin{equation}
+\begin{aligned}
+  V_{\mathrm{eff}}(q,\omega)
   &=
-  \frac{2|M_{\bq}|^2\omega_{\bq}}{\omega^2-\omega_{\bq}^2+\ii0^+}.
+  |M_q|^2
+  \frac{(\omega+\omega_q)-(\omega-\omega_q)}{(\omega-\omega_q)(\omega+\omega_q)+\mathrm{i}0^+\cdots}\\
+  &=
+  \frac{2|M_q|^2\omega_q}{\omega^2-\omega_q^2+\mathrm{i}0^+}.
 \end{aligned}
 \label{eq:Veff_ph}
 \end{equation}
-当能量转移 $|\omega|<\omega_{\bq}$ 时,$V_{\mathrm{eff}}$ 可为负——这是声子媒介吸引的微观来源,进入 BCS 图像时成为配对胶子.静态极限 $\omega=0$ 给出吸引 $-2|M|^2/\omega_{\bq}$.
+这与用声子传播子
+\begin{equation}
+  D_0(q,\omega)
+  =\frac{2\omega_q}{\omega^2-\omega_q^2+\mathrm{i}0^+}
+\end{equation}
+写出 $V_{\mathrm{eff}}=|M_q|^2 D_0$ 完全一致.
+
+\subsubsection{静态极限与吸引窗口}
+
+\begin{itemize}
+  \item $\omega=0$：
+  \begin{equation}
+    V_{\mathrm{eff}}(q,0)
+    =-\frac{2|M_q|^2}{\omega_q}<0.
+  \end{equation}
+  静态声子媒介相互作用为吸引.
+  \item $|\omega|<\omega_q$：分母 $\omega^2-\omega_q^2<0$,$V_{\mathrm{eff}}$ 保持负号（在忽略虚部极点结构的主值意义下）——这是 BCS 配对胶子的微观来源之一.
+  \item $|\omega|\gg\omega_q$：分母由 $\omega^2$ 主导,$V_{\mathrm{eff}}\sim 2|M|^2\omega_q/\omega^2\to0$,高频过程``来不及''被离子响应.
+\end{itemize}
+
+\subsubsection{必要的警告}
+
+\begin{enumerate}
+  \item \textbf{吸引 $\neq$ 真空中的双电子束缚.}费米海上的配对是多体相空间与费米面不稳定性问题；不能把 $V_{\mathrm{eff}}<0$ 直接读成两个自由电子的负能束缚态.
+  \item 真实金属中还有裸库仑排斥；进入配对通道的是\textbf{屏蔽后的短程赝势}与声子吸引的竞争（Morel--Anderson 等图像）,本课只建立 $V_{\mathrm{eff}}$ 的频率结构.
+  \item 上述推导假设声子保持自由（谐和、$D_0$）；强电子--声子耦合需自洽重整 $D$ 与顶点.
+\end{enumerate}
+
+\begin{example}[形变势矩阵元的 $q$ 依赖]
+纵声学支 $\omega_q=c_s q$,$|M_q|^2\propto q$ 时,静态 $|V_{\mathrm{eff}}(q,0)|\propto q/\omega_q$ 对小 $q$ 趋于常数阶；极性光学支 Fröhlich $|M_q|\propto 1/q$ 则给出更强的长波吸引.讨论配对时必须同时考虑库仑屏蔽.
+\end{example}
 
 \subsection{极化子}
 

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->,thick] (0,0) -- (6.2,0) node[right] {$r$};
+  \draw[->,thick] (0,-2.4) -- (0,1.2) node[above] {$n_{\mathrm{xc}}(r)$};
+  \draw[thick, blue!70!black, domain=0.05:5.6, samples=80]
+    plot (\x, {-1.6*exp(-1.15*\x) - 0.15*exp(-0.25*\x)});
+  \draw[dashed, gray] (0,0) -- (6.0,0);
+  \fill[blue!70!black] (0,-1.75) circle (1.5pt);
+  \node[right, font=\scriptsize, blue!70!black] at (0.15,-1.75) {on-top: $n_{\mathrm{xc}}(0)<0$};
+  \node[font=\scriptsize] at (3.5,-0.55) {$\displaystyle\int n_{\mathrm{xc}}\,\mathrm{d}^3r=-1$};
+  \draw[<->, gray] (4.6,-0.15) -- (4.6,-0.95);
+  \node[right, font=\scriptsize, gray] at (4.7,-0.55) {屏蔽云空间范围 $\sim k_F^{-1}$ 或更长};
+\end{tikzpicture}

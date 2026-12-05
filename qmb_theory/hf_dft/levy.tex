@@ -1,32 +1,50 @@
-\section{Levy 约束搜索与 $v$-可表示性讨论}
+\subsection{Levy 约束搜索与 $v$-可表示性讨论}
 \idx{Levy约束搜索}{Levy}
+\idx{v-可表示性}{vkeibiaoshi}
 
-\subsection{原始 HK 的局限}
+\subsubsection{原始 HK 的局限}
 
-原始 HK 证明中的试探密度被默认是``某个外势的基态密度''（$v$-可表示）.对任意非负、归一的试探密度,这并不显然.
+原始 HK 证明中的试探密度被默认是``某个外势的基态密度''（$v$-可表示）.对任意非负、归一的试探密度 $n(\br)$,是否存在一个外势以它为基态密度,并不显然.若变分时误用了不可表示的密度,形式证明的逻辑链会出缺口.
 
-\subsection{Levy--Lieb 约束搜索}
+\subsubsection{Levy--Lieb 约束搜索}
 
-定义普适泛函
+Levy 与 Lieb 的做法是把普适泛函直接定义为约束搜索：
 \begin{equation}
   F[n]
   =\min_{\Psi\to n}
   \langle\Psi|T+V_{\mathrm{ee}}|\Psi\rangle,
 \end{equation}
-即在一切给出密度 $n$ 的多体波函数中最小化.则
+即在一切给出密度 $n$ 的多体波函数（反对称、归一）中最小化动能加相互作用.则基态能
 \begin{equation}
   E_v
   =\min_n
   \Bigl(
-  F[n]+\int v n
-  \Bigr),
+  F[n]+\int v(\br)\,n(\br)\,\mathrm{d}^3r
+  \Bigr).
 \end{equation}
-对更广泛的密度类成立.KS 方法可看作在非相互作用波函数（Slater 行列式）上做类似约束搜索,把剩余全部并入 $E_{\mathrm{xc}}$.
+这样,$F[n]$ 对更广泛的密度类有定义,不必先回答 $v$-可表示性.Lieb 还给出了凸分析视角下的精细讨论；本课只需掌握：\textbf{DFT 的普适泛函可以按``固定密度的波函数变分''来理解}.
 
-\subsection{与绝热连接的关系}
+\subsubsection{与 Kohn--Sham 的关系}
 
-约束搜索给出 $F[n]$ 的变分定义；绝热连接给出 $E_{\mathrm{xc}}$ 的积分表示.二者结合, equip 了``形式严格''与``可构造近似''之间的桥梁：近似孔模型（LDA/GGA）必须尽可能尊重求和规则 $\int\bar n_{\mathrm{xc}}=-1$ 与标度关系.
+KS 方法可看作：在非相互作用波函数（单一 Slater 行列式）上做类似约束搜索,得到 $T_s[n]$,再把
+\begin{equation}
+  F[n]-T_s[n]-E_{\mathrm{H}}[n]
+  =E_{\mathrm{xc}}[n]
+\end{equation}
+全部剩余定义为交换关联.于是近似的战场被明确限制在 $E_{\mathrm{xc}}$.
+
+\subsubsection{与绝热连接的关系}
+
+约束搜索给出 $F[n]$ 的变分定义；绝热连接给出 $E_{\mathrm{xc}}$ 的积分表示.二者结合, equip 了``形式严格''与``可构造近似''之间的桥梁：近似孔模型（LDA/GGA）必须尽可能尊重求和规则 $\int\bar n_{\mathrm{xc}}=-1$、短距行为与均匀气标度极限.
+
+\subsubsection{表示性问题的课堂结论}
+
+\begin{itemize}
+  \item 互动相互作用体系的 $v$-可表示性与非相互作用（KS）$v_s$-可表示性是不同问题；
+  \item 对大多数``物理上合理''的密度,实践中假定存在 KS 势并去求它（OEP 等）是可行的；
+  \item 若某近似泛函导致 SCF 收敛到明显非物理的密度,应怀疑泛函的凸性/自相互作用问题,而不是怀疑 HK 定理本身.
+\end{itemize}
 
 \begin{example}[自相互作用]
-单电子体系精确地应有 $E_{\mathrm{H}}+E_{\mathrm{xc}}=0$.LDA 一般不精确满足,导致自相互作用误差.这是推动杂化泛函与自相互作用修正的重要动机.
+单电子体系精确地应有 $E_{\mathrm{H}}+E_{\mathrm{xc}}=0$.LDA 一般不精确满足,导致自相互作用误差.这是推动杂化泛函与自相互作用修正的重要动机.与第~\ref{ch:hf-dft}~章 HF 中 $J_{ii}=K_{ii}$ 的精确相消对照,印象会更深刻.
 \end{example}

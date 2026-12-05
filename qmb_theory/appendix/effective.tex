@@ -1,389 +1,233 @@
-\chapter{选读：有效作用量与费米液体}
+\chapter{选读：有效作用量}
 \label{ch:eff}
 
 \begin{flushright}
 \textit{“抽刀断水水更流。”——李白}
-\footnote{有效作用量与朗道费米液体,都是把微观自由度“抽”掉后仍留下低能流动的定律.}
+\footnote{有效作用量把微观自由度积掉后,留下慢变量的动力学；水流仍在,只是换了描述层次.}
 \end{flushright}
 
 \begin{introduction}
-\item 有效作用量
-\item 朗道费米液体
-\item 输运与微观极限
-\item Kondo 问题概要
+\item 源、连通生成泛函与 Legendre 变换
+\item 1PI 有效作用量 $\Gamma$ 与 Dyson 方程
+\item Luttinger--Ward $\Phi[G]$ 与骨架展开
+\item Hubbard--Stratonovich 与平均场
+\item HF / RPA / DFT 作为有效作用量近似
 \end{introduction}
 
-本章选读材料整理自旧稿第 7 章,未按正课深度全面重写.参考~\cite{gross1991,giuliani2005,fabrizio2022}.
+本章承接第~\ref{ch:pathint}~章的泛函积分语言,建立有效作用量（1PI 生成泛函）与自洽近似的统一框架.费米液体的唯象与微观内容见第~\ref{ch:fl}~章.参考~\cite{gross1991,giuliani2005,fabrizio2022}.
 
-\section{有效作用量}
+\section{源与连通生成泛函}
 
-引入双线性源 $J$，使配分函数
+在虚时形式中引入与双线性算符耦合的源 $J$（示意写法；具体通道可以是 $J_{\alpha\beta}(\tau,\tau')$ 与 $\psi_\alpha^\dagger\psi_\beta$ 耦合）：
 \begin{equation}
   Z[J]
   =\mathrm{Tr}\,
   T_\tau\exp\Bigl(
-  -\int_0^\beta(H-J\cdot\psi^\dagger\psi)
-  \Bigr)
+  -\int_0^{\beta\hbar}\mathrm{d}\tau\,
+  \bigl(H(\tau)-J\cdot\psi^\dagger\psi\bigr)
+  \Bigr).
 \end{equation}
-成为连通格林函数的生成泛函：
+连通生成泛函
 \begin{equation}
-  W[J]=\ln Z[J],
-  \qquad
-  G=\frac{\delta W}{\delta J}.
+  W[J]=\ln Z[J]
 \end{equation}
-Legendre 变换定义有效作用量（1PI 生成泛函）
+的导数给出连通格林函数：
+\begin{equation}
+  G
+  =\frac{\delta W}{\delta J},
+  \qquad
+  \frac{\delta^2 W}{\delta J\,\delta J}
+  =G_{\mathrm{conn}}^{(2)}
+  \quad\text{等}.
+\end{equation}
+物理、无外源的理论对应 $J=0$；有限 $J$ 是生成关联的书本装置,也可理解为外场.
+
+\section{Legendre 变换与 1PI 有效作用量}
+
+对 $W[J]$ 做 Legendre 变换,以 $G$ 为自变量：
 \begin{equation}
   \Gamma[G]
   =W[J]-\mathrm{Tr}(JG),
-\end{equation}
-满足
-\begin{equation}
+  \qquad
   \frac{\delta\Gamma}{\delta G}=-J.
+  \label{eq:Gamma_def}
 \end{equation}
-无源物理点 $J=0$ 对应 $\delta\Gamma/\delta G=0$，即自洽确定物理格林函数。对自由理论，
+$\Gamma[G]$ 称为（两点）\term{有效作用量}{youxiaozuoyongliang},也是单粒子不可约（1PI）顶点的生成泛函：其导数给出 1PI 自能插入与更高阶不可约顶点.
+
+无源物理点 $J=0$ 即驻点条件
+\begin{equation}
+  \frac{\delta\Gamma}{\delta G}\Big|_{G=G_{\mathrm{phys}}}=0.
+\end{equation}
+对非相互作用理论,
 \begin{equation}
   \Gamma_0[G]
-  =\mathrm{Tr}\ln(-G^{-1})-\mathrm{Tr}\bigl((G_0^{-1})G\bigr)+\mathrm{const}.
+  =-\mathrm{Tr}\ln(-G)
+  -\mathrm{Tr}\bigl((G_0^{-1})G\bigr)
+  +\mathrm{const},
 \end{equation}
-
-\begin{note}
-有效作用量的二阶导数给出不可约顶点；Dyson、Bethe--Salpeter 等方程均可由 $\Gamma$ 的驻点与展开得到。
-\end{note}
-
-\section{Landau 费米液体理论}
-
-本节按 GV 第 8 章，给出正常费米液体的唯象论、宏观响应与微观极限。该框架不仅适用于普通金属（$m^*/m\sim1$），也适用于液 $^3$He（$m^*/m\sim3$）与重费米子（$m^*/m$ 可达数百）。
-
-\subsection{准粒子能量泛函}
-
-低能激发由准粒子分布 $\delta n_{\mathbf{k}\sigma}$ 描述：
-\begin{equation}
-  \delta E
-  =\sum_{\mathbf{k}\sigma}
-  \varepsilon_{\mathbf{k}}^0\,\delta n_{\mathbf{k}\sigma}
-  +\frac{1}{2L^d}
-  \sum_{\mathbf{k}\mathbf{k}'\sigma\sigma'}
-  f_{\mathbf{k}\sigma,\mathbf{k}'\sigma'}
-  \delta n_{\mathbf{k}\sigma}\delta n_{\mathbf{k}'\sigma'}.
-\label{eq:landauE}
-\end{equation}
-$\varepsilon_{\mathbf{k}}^0$ 已含自能实部；$f$ 为准粒子相互作用函数，仅在费米面附近需要。自旋分解
-\begin{equation}
-  f^{\sigma\sigma'}
-  =f^s+s s' f^a,
-  \qquad s=\pm1,
-\end{equation}
-再按勒让德多项式展开（三维）
-\begin{equation}
-  N(0)f^{s,a}(\theta)
-  =\sum_{\ell=0}^{\infty}
-  F_\ell^{s,a}P_\ell(\cos\theta),
-\end{equation}
-$N(0)=m^*k_F/\pi^2\hbar^2$ 为准粒子态密度（含自旋）。无量纲 Landau 参数 $F_\ell^{s,a}$ 是理论的全部低能输入。
-
-\subsection{有效质量、压缩率与自旋磁化率}
-
-伽利略不变的库仑系统中，
-\begin{equation}
-  \frac{m^*}{m}=1+\frac{F_1^s}{3}.
-\label{eq:mstar}
-\end{equation}
-固有压缩率与 Pauli 磁化率
-\begin{equation}
-  \frac{K}{K_0}
-  =\frac{m^*/m}{1+F_0^s},
-  \qquad
-  \frac{\chi_S}{\chi_P}
-  =\frac{m^*/m}{1+F_0^a}.
-\label{eq:Kchi_FL}
-\end{equation}
-与 HF 比较：HF 相当于特定的 $F_0^{s,a}$ 且 $m^*\to0$ 的病态极限；费米液体允许 $K/K_0\neq\chi_S/\chi_P$，与 GV 图 1.21 的关联劈裂一致。
-
-Pomeranchuk 稳定性：
-\begin{equation}
-  1+\frac{F_\ell^{s,a}}{2\ell+1}>0.
-\end{equation}
-$F_0^s<-1$ 为压缩失稳，$F_0^a<-1$ 为铁磁（Stoner）失稳。
-
-\subsection{\texorpdfstring{$\omega$}{omega} 极限与 \texorpdfstring{$q$}{q} 极限}
-
-微观上 $f$ 来自不可约顶点 $\Gamma$ 在费米面的正向散射。两个不可对易极限：
-\begin{itemize}
-  \item $q/\omega\to0$（$\omega$ 极限）：准粒子来不及重新分布，对应碰撞少的动力学（零声）；
-  \item $\omega/q\to0$（$q$ 极限）：局域平衡，对应热力学响应（第一声/压缩率）。
-\end{itemize}
-Landau $f$ 定义为 $\omega$ 极限的 $\Gamma^\omega$；热力学量则由 $q$ 极限 $\Gamma^q$ 给出，二者由积分方程相连。这解释了为何不能用静态 $\chi(q\to0,\omega=0)$ 的 Lindhard 组合直接读取 $m^*$。
-
-\subsection{零声}
-
-无碰撞、长波密度振荡的色散由
-\begin{equation}
-  \frac{s}{2}\ln\frac{s+1}{s-1}-1
-  =\frac{1}{F_0^s}
-  \quad
-  \bigl(s=\omega/(q v_F^*),\ \ell=0\text{ 模型}\bigr)
-\end{equation}
-决定。$F_0^s>0$ 时存在 $s>1$ 的无阻尼零声；等离激元是库仑长程力下被推到 $\omega_p$ 的类似模式。
-
-\subsection{微观：自能、\texorpdfstring{$Z$}{Z} 与 Luttinger 定理}
-
-费米面附近
-\begin{equation}
-  G^R(\mathbf{k},\omega)
-  \approx
-  \frac{Z_{\mathbf{k}}}
-  {\omega-\xi_{\mathbf{k}}/\hbar+\mathrm{i}0^+\,\mathrm{sgn}\,\xi_{\mathbf{k}}},
-\end{equation}
-\begin{equation}
-  Z^{-1}
-  =1-\partial_\omega\mathrm{Re}\Sigma(\mathbf{k}_F,\omega)|_{\omega=0},
-  \qquad
-  \frac{m^*}{m}
-  =\frac{1}{Z}
-  \frac{1}{1+\partial_k\mathrm{Re}\Sigma/v_F^{(0)}}.
-\end{equation}
-Luttinger 定理：费米面所围体积由密度固定，
-\begin{equation}
-  n=\frac{k_F^3}{3\pi^2}
-  \quad(d=3\text{ 顺磁}),
-\end{equation}
-只要存在由 $G$ 零点定义的费米面且无对称性破缺。比热
-\begin{equation}
-  C_V=\frac{m^* k_F}{3\hbar^2}k_B^2 T
-  \quad\text{（每体积，三维）}
-\end{equation}
-直接测 $m^*$。
-
-\begin{note}
-一维是 Luttinger 液体而非费米液体（GV 第 9 章）：无长寿命准粒子，$Z=0$，关联函数为幂律。二维在足够低温仍可以是费米液体，但正向散射的相空间更受限。
-\end{note}
-
-\section{费米液体的平衡性质（Gross 视角）}
-
-Gross 第 31 章强调：一旦给定 $\{F_\ell\}$，平衡热力学由局域平衡分布的形变完全确定。宏观公式已见于 \eqref{eq:mstar}--\eqref{eq:Kchi_FL}；此处补形变语言与推导要点。
-
-\subsection{准粒子分布的形变}
-
-平衡：$n_{\mathbf{p}}^0=\theta(-\xi_{\mathbf{p}})$（$T=0$）或费米函数。弱扰动下局域平衡要求
-\begin{equation}
-  \delta n_{\mathbf{p}}
-  =-\frac{\partial n^0}{\partial\varepsilon_{\mathbf{p}}}
-  \bigl(
-  \delta\varepsilon_{\mathbf{p}}-\delta\mu-\mathbf{p}\cdot\mathbf{u}-\cdots
-  \bigr),
-\end{equation}
-其中 $\delta\varepsilon_{\mathbf{p}}=\sum_{\mathbf{p}'}f_{\mathbf{p}\mathbf{p}'}\delta n_{\mathbf{p}'}$。把 $\delta n$ 在费米面按球谐展开，各 $\ell$ 通道由 $F_\ell^{s,a}$ 闭合。
-
-\subsection{从形变到响应}
-
-\begin{itemize}
-  \item 化学势/密度扰动 $\Rightarrow$ $\ell=0$ 对称通道 $\Rightarrow$ 压缩率 $\kappa/\kappa_0=(m^*/m)/(1+F_0^s)$；
-  \item 自旋依赖化学势 $\Rightarrow$ 反对称 $F_0^a$ $\Rightarrow$ $\chi/\chi_0=(m^*/m)/(1+F_0^a)$；
-  \item 流形变（伽利略）$\Rightarrow$ $F_1^s$ $\Rightarrow$ $m^*/m=1+F_1^s/3$。
-\end{itemize}
-比热 $C_V=\frac{m^*}{m}C_V^{(0)}$。Pomeranchuk 稳定性：$1+F_\ell^{s,a}/(2\ell+1)>0$。
-
-\begin{note}
-这些强度量对应密度/自旋响应在 $q\to0$、$\omega/(qv_F)\to0$ 的静态极限，与第 5 章线性响应及微观 Landau 极限一致。
-\end{note}
-
-\section{费米液体的输运与集体模}
-
-Gross 第 32 章：由 Landau 动力学方程导出零声，并讨论碰撞导致的输运系数。
-
-\subsection{无碰撞动力学}
-
-准粒子分布 $n_{\mathbf{p}}(\mathbf{r},t)$ 的守恒形式（无碰撞）为
-\begin{equation}
-  \partial_t\delta n_{\mathbf{p}}
-  +\mathbf{v}_{\mathbf{p}}\cdot\nabla_{\mathbf{r}}
-  \bigl(
-  \delta n_{\mathbf{p}}
-  -\frac{\partial n^0}{\partial\varepsilon_{\mathbf{p}}}
-  \delta\varepsilon_{\mathbf{p}}
-  \bigr)
-  =0,
-\label{eq:landau_kinetic}
-\end{equation}
-其中 $\delta\varepsilon_{\mathbf{p}}=\sum_{\mathbf{p}'}f_{\mathbf{p}\mathbf{p}'}\delta n_{\mathbf{p}'}$，$\mathbf{v}_{\mathbf{p}}=\nabla_{\mathbf{p}}\varepsilon_{\mathbf{p}}$。第二项中减去 $(\partial n^0/\partial\varepsilon)\delta\varepsilon$ 是因为局域平衡已按重整化能量重新填充。
-
-\subsection{零声色散}
-
-设 $\delta n\propto e^{i(\mathbf{q}\cdot\mathbf{r}-\omega t)}$，并只保留 $F_0^s$ 各向同性形变。令
-\begin{equation}
-  \nu(\hat{\mathbf{p}})
-  =\delta n_{\mathbf{p}}\Big/\Bigl(-\frac{\partial n^0}{\partial\varepsilon}\Bigr),
-  \qquad
-  s=\frac{\omega}{q v_F}.
-\end{equation}
-对费米面角积分后得
-\begin{equation}
-  \frac{s}{2}\ln\frac{s+1}{s-1}-1
-  =\frac{1}{F_0^s}
-  \qquad(F_0^s>0).
-\label{eq:zerosound}
-\end{equation}
-$s>1$ 的根位于粒子--空穴连续谱 $\omega<q v_F$ 之上，无朗道阻尼，称为\textbf{零声}（碰撞可忽略的高频/短波极限，$\omega\tau\gg1$）。$F_0^s\to0$ 时 $s\to1^+$，模式并入连续谱边缘。
-
-\subsection{第一声与碰撞}
-
-当 $\omega\tau\ll1$，碰撞积分强迫局部热平衡，恢复流体力学：第一声速由压缩率决定，
-\begin{equation}
-  c_1^2
-  =\frac{v_F^2}{3}
-  \frac{1+F_0^s}{1+F_1^s/3}.
-\end{equation}
-黏滞 $\eta\sim p_F^2\tau_\eta/m^*$、热导 $\kappa_T\sim C_V v_F^2\tau_T$。费米液体相空间给出 $\tau\sim T^{-2}$，故纯净极限 $\rho\sim T^2$。
-
-\subsection{与微观响应}
-
-$F_\ell$ 由微观 $\Gamma^\omega$ 投影得到；零声极点应与密度响应 $\chi(q,\omega)$ 在相应通道的集体极点一致。这把第 5 章 RPA/局域场与第 7 章 Landau 参数连成一体。
-
-\section{Landau 理论的微观导出}
-
-Gross 第 33 章从两点顶点的 $\omega$/$q$ 极限导出 Landau $f$ 函数，使唯象论与微观 $G$、$\Gamma$ 接通。
-
-\subsection{前向散射}
-
-准粒子之间的有效相互作用来自四点顶点在费米面、动量转移 $q\to0$ 的极限。两个极限不可交换：
-\begin{equation}
-  \Gamma^\omega
-  =\lim_{\omega\to0}\lim_{q\to0}\Gamma_{\mathrm{ph}}(q,\omega),
-  \qquad
-  \Gamma^q
-  =\lim_{q\to0}\lim_{\omega\to0}\Gamma_{\mathrm{ph}}.
-\end{equation}
-$\Gamma^\omega$ 对应准粒子尚未重新分布（Landau $f$ 的定义）；$\Gamma^q$ 对应热力学屏蔽后的响应。BS 方程给出
-\begin{equation}
-  \Gamma^q
-  =\frac{\Gamma^\omega}{1+N(0)\langle\Gamma^\omega\rangle_{\mathrm{ang}}},
-\end{equation}
-（示意，$\ell=0$ 通道。）于是
-\begin{equation}
-  f_{\mathbf{k}\sigma,\mathbf{k}'\sigma'}
-  =Z_{\mathbf{k}}Z_{\mathbf{k}'}
-  \Gamma^\omega(\mathbf{k}\sigma,\mathbf{k}'\sigma'),
-\end{equation}
-$Z$ 来自单粒子极点留数。勒让德展开后即 $F_\ell^{s,a}$。
-
-\subsection{有效质量}
-
-微观
-\begin{equation}
-  \frac{m^*}{m}
-  =\frac{1-\partial_\omega\mathrm{Re}\Sigma}{1+\partial_k\mathrm{Re}\Sigma/v_F^{(0)}}
-  \Big|_{k_F}.
-\end{equation}
-伽利略不变把 $\partial_k\Sigma$ 与 $F_1^s$ 锁定，回到 $m^*/m=1+F_1^s/3$。这是 Ward 恒等式在 boost 下的结果。
-
-\subsection{从微观到输运}
-
-Gross 第 32 章：准粒子玻尔兹曼方程
-\begin{equation}
-  \partial_t\delta n_{\mathbf{k}}
-  +\mathbf{v}_{\mathbf{k}}^*\cdot\nabla_{\mathbf{r}}
-  \bigl(\delta n_{\mathbf{k}}-\frac{\partial n^0}{\partial\varepsilon}\delta\varepsilon_{\mathbf{k}}\bigr)
-  =I_{\mathrm{coll}}[\delta n],
-\end{equation}
-$\delta\varepsilon=\sum f\delta n$。无碰撞极限给出零声；碰撞积分给出第一声衰减与粘滞。集体模式与第 5 章 $\chi(q,\omega)$ 的极点一致。
-
-\section{Luttinger--Ward 泛函与骨架展开}
-
-把相互作用贡献写成 $G$ 的泛函 $\Phi[G]$（Luttinger--Ward），使得
+变分立刻给出 $G=G_0$.相互作用进入后,把
 \begin{equation}
   \Gamma[G]
-  =\Gamma_0[G]+\Phi[G],
-  \qquad
-  \Sigma[G]
-  =\frac{\delta\Phi}{\delta G}.
-\label{eq:LW}
+  =\Gamma_0[G]+\Phi[G]
 \end{equation}
-$\Phi$ 由\textbf{骨架图}（用全 $G$ 线、无自能插入）构成。由此自动得到 Dyson 方程
-\begin{equation}
-  G^{-1}=G_0^{-1}-\Sigma[G].
-\end{equation}
-Baym--Kadanoff 守恒近似即要求 $\Sigma$ 由某个 $\Phi$ 导出，从而保证粒子数、动量、能量等守恒律。
-
-常见近似：
-\begin{itemize}
-  \item HF：$\Phi$ 取一阶直接+交换；
-  \item GW：$\Phi$ 取环图级数（屏蔽相互作用 $W$）；
-  \item 涨落交换（FLEX）等更高阶梯子/气泡组合。
-\end{itemize}
-
-二粒子不可约顶点
-\begin{equation}
-  \Gamma^{(4)}
-  =\frac{\delta^2\Phi}{\delta G\,\delta G}
-\end{equation}
-进入 Bethe--Salpeter 方程，决定响应函数与集体模式。
-
-\section{Kondo 问题}
-
-Gross 第 34 章用费米液体语言讨论磁杂质：电阻极小、Kondo 温度，以及 $T\ll T_K$ 的局域费米液体。微观模型见第 2 章 Anderson/Kondo 哈密顿量。
-
-\subsection{现象}
-
-纯金属低温 $\rho\sim T^5$（电声）。掺入稀磁杂质后，$\rho(T)$ 出现极小；$T_{\min}$ 与极小深度随杂质浓度 $n_i$ 变化。简单势能散射（Born）给不出随降温上升的电阻。
-
-\subsection{Kondo 哈密顿量与二阶对数}
-
-\begin{equation}
-  H_K
-  =\sum_{\mathbf{k}\sigma}\xi_{\mathbf{k}}c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma}
-  +J\,\mathbf{S}\cdot\mathbf{s}(0),
-\end{equation}
-$J>0$ 为反铁磁，$\mathbf{s}(0)$ 为原点处传导电子自旋密度。考虑自旋翻转散射 $k\sigma\to k'\sigma'$：二阶过程可经中间态 $k''$，费米海的占据/空态限制使能量积分出现
-\begin{equation}
-  \int_{-D}^{D}\mathrm{d}\xi\,
-  \frac{f(\xi)}{\omega-\xi}
-  \sim
-  \ln\frac{D}{|\omega|}.
-\end{equation}
-从而有效耦合
-\begin{equation}
-  J_{\mathrm{eff}}(\omega)
-  =J+J^2 N(0)\ln(D/|\omega|)+\cdots.
-\label{eq:Jeff}
-\end{equation}
-电阻在 Born 级 $\propto |J_{\mathrm{eff}}|^2$，
-\begin{equation}
-  \rho(T)
-  \approx
-  \rho_0
-  \bigl[1+2J N(0)\ln(D/T)+\cdots\bigr]^2
-\end{equation}
-随降温上升；与电声 $T^5$ 相加即给出极小。对数在
-\begin{equation}
-  T_K\sim D\exp\bigl(-1/(J N(0))\bigr)
-\end{equation}
-处使 $J_{\mathrm{eff}}$ 形式上发散，微扰崩溃——需重整化群或数值方法。
-
-\subsection{低能费米液体（Nozi\`eres）}
-
-$T\ll T_K$ 时杂质自旋被传导电子单态屏蔽，固定点是\textbf{局域费米液体}：
-\begin{itemize}
-  \item 费米面相移 $\delta_\sigma=\pi/2$（幺正极限，$s$ 波）；
-  \item 比热系数 $\gamma$ 与磁化率 $\chi$ 由 Wilson 比
-  $R=\pi^2 k_B^2\chi/(3\mu_B^2\gamma)=2$ 联系；
-  \item 电阻修正 $\Delta\rho(T)\propto(T/T_K)^2$（费米液体 $T^2$ 律）。
-\end{itemize}
-Anderson 模型在 $U\to\infty$、深局域能级极限经 Schrieffer--Wolff 变换化为 Kondo：$J\sim |V_{hyb}|^2/|\varepsilon_d|$。
+中的 $\Phi$ 称为相互作用贡献（与 Luttinger--Ward 泛函密切相关）.
 
 \begin{note}
-Gross 强调：即便强关联杂质，红外仍可用少数 Landau 型参数描述。这与“准粒子是普适低能语言”的主题一致。
+有效作用量的二阶导数给出不可约顶点；Dyson、Bethe--Salpeter 等方程均可由 $\Gamma$ 的驻点与展开得到.
 \end{note}
 
-\section{推广：DFT 与 DMFT 的有效作用量视角}
+\section{Dyson 方程的有效作用量形式}
 
-\subsection{密度泛函}
+由 $\Gamma=\Gamma_0+\Phi$ 与 $\delta\Gamma_0/\delta G=-G^{-1}+G_0^{-1}$，驻点 $J=0$ 给出
+\begin{equation}
+  G^{-1}
+  =G_0^{-1}-\Sigma[G],
+  \qquad
+  \Sigma[G]
+  :=\frac{\delta\Phi}{\delta G}.
+  \label{eq:Dyson_from_Phi}
+\end{equation}
+这正是 Dyson 方程,且自能是 $G$ 的泛函导——因而自动满足一组守恒与热力学一致性（Baym--Kadanoff：$\Phi$ 可导近似）.
 
-若源取为局域势 $\varphi(\mathbf{r})$，与密度 $\rho(\mathbf{r})$ 耦合，则 Legendre 变换后得到能量密度泛函。Hohenberg--Kohn 定理对应“势 $\leftrightarrow$ 密度”映射的可逆性；Kohn--Sham 则是对动能用非相互作用参照系的实用构造。这与 $\Phi$ 泛函思想同源，只是变量从 $G$ 换成了 $n(\mathbf{r})$。
+\section{Luttinger--Ward $\Phi[G]$ 与骨架展开}
+\idx{Luttinger-Ward}{LuttingerWard}
 
-\subsection{动力学平均场（DMFT）}
+$\Phi[G]$ 可表示为只含\textbf{骨架}（skeleton）自能图的求和：图中所有电子线是全 $G$（而非 $G_0$）,且去掉任何一条 $G$ 线后仍连通.对耦合常数积分给出
+\begin{equation}
+  \Phi[G]
+  =\sum_{n=1}^\infty
+  \frac{1}{2n}
+  \,\mathrm{Tr}\bigl(\Sigma^{(n)}[G]\,G\bigr)
+\end{equation}
+（示意结构；系数依图拓扑而定）.实用截断：
+\begin{itemize}
+  \item 一阶 $\Phi$ $\Rightarrow$ Hartree--Fock 自能（瞬时）；
+  \item 环图（bubble）链 $\Rightarrow$ RPA / GW 类；
+  \item 梯子图 $\Rightarrow$ $T$ 矩阵 / 配对不稳定性通道.
+\end{itemize}
 
-对晶格模型，可引入局域、频率依赖的源，使局域格林函数 $G_{\mathrm{loc}}(\mathrm{i}\omega_n)$ 成为基本变量。有效问题化为嵌入自洽介质中的 Anderson 杂质模型：局域关联被非微扰地保留，而空间涨落在最简 DMFT 中被忽略。这是强关联材料计算的重要框架，也是施均仁讲义强调的“通向真实材料计算”的桥梁之一。
+\section{Hubbard--Stratonovich 变换与平均场}
+\idx{Hubbard-Stratonovich}{HS}
 
-\begin{example}[变量选择]
-HF/DFT：$n$ 或轨道；GW/骨架：$\Sigma[G]$；DMFT：$G_{\mathrm{loc}}$；配对超流：异常 $F=\langle\psi\psi\rangle$。有效理论的第一步往往是选对慢变量。
+对四费米相互作用（示意 $U n_\uparrow n_\downarrow$ 或密度--密度 $v n n$）,引入辅助玻色场 $\sigma$ 把作用量双线性化：
+\begin{equation}
+  \exp\Bigl(\tfrac12 \psi^\dagger\psi\,v\,\psi^\dagger\psi\Bigr)
+  =\int\mathcal{D}\sigma\,
+  \exp\Bigl(
+  -\tfrac12\sigma v^{-1}\sigma
+  +\sigma\cdot\psi^\dagger\psi
+  \Bigr)
+\end{equation}
+（符号与连续极限需按具体通道正规化）.
+对费米子做高斯积分后,得到只含 $\sigma$ 的有效作用量 $S_{\mathrm{eff}}[\sigma]$.鞍点 $\delta S_{\mathrm{eff}}/\delta\sigma=0$ 即自洽平均场（HF、CDW、SDW、BCS 等视分解通道而定）.涨落 $\delta\sigma$ 给出集体模（RPA 环、等离激元、振幅/相位模）.
+
+\textbf{与第~\ref{ch:secondquant}~章电声有效相互作用的关系.}积掉谐和声子（已是玻色高斯场）得到电子的 $V_{\mathrm{eff}}(q,\omega)=|M|^2 D_0(q,\omega)$,正是 HS/高斯积分的特例；完整推导见该章,此处不重复.
+
+
+\section{骨架自能与 $\Phi$ 的低阶显式构造}
+
+\subsection{Hartree--Fock 作为一阶 $\Phi$}
+
+对瞬时相互作用,一阶骨架贡献给出
+\begin{equation}
+  \Phi_{\mathrm{HF}}[G]
+  =\frac12\mathrm{Tr}\bigl(G\,\Sigma_{\mathrm{H}}[G]\bigr)
+  +\frac12\mathrm{Tr}\bigl(G\,\Sigma_{\mathrm{x}}[G]\bigr),
+\end{equation}
+其中
+\begin{equation}
+  \Sigma_{\mathrm{H}}(\mathbf{r})
+  =\int v(\mathbf{r}-\mathbf{r}')n(\mathbf{r}')\,\mathrm{d}^3r',
+  \qquad
+  n(\mathbf{r})=- \mathrm{i}G(\mathbf{r}t,\mathbf{r}t^+),
+\end{equation}
+交换自能
+\begin{equation}
+  \Sigma_{\mathrm{x}}(\mathbf{r},\mathbf{r}')
+  =\mathrm{i}v(\mathbf{r}-\mathbf{r}')G(\mathbf{r}t,\mathbf{r}'t^+)
+\end{equation}
+（零温/平衡约定下的示意；有限温换 Matsubara）.对 $G$ 变分精确再现第~\ref{ch:hf-dft}~章的 HF 方程.要点：$\Sigma=\delta\Phi/\delta G$ 保证能量与自洽的一致性.
+
+\subsection{环图 $\Phi$ 与 RPA/GW}
+
+把极化气泡
+\begin{equation}
+  \Pi=-2\mathrm{i}GG
+\end{equation}
+串成环,对耦合常数积分得到
+\begin{equation}
+  \Phi_{\mathrm{ring}}
+  =-\frac12\mathrm{Tr}\ln(1-v\Pi)-\frac12\mathrm{Tr}(v\Pi)
+\end{equation}
+（系数依教材约定）.由此导出的屏蔽相互作用
+\begin{equation}
+  W=\frac{v}{1-v\Pi}
+\end{equation}
+即 RPA；取 $\Sigma=\mathrm{i}GW$ 并用全 $G$ 自洽,即 GW.这与第~\ref{ch:response}~章的介电函数 $\varepsilon=1-v\chi_0$ 同构.
+
+\subsection{梯子图与配对通道}
+
+在粒子--粒子通道把梯子求和,得到 $T$ 矩阵.其极点对应双粒子束缚/Cooper 不稳定性,是第~\ref{ch:ssb}~章 BCS 的有效作用量语言.本课不展开全部 Bethe--Salpeter 代数,但应记住：\textbf{通道选择 = 选哪一类慢变量}.
+
+\section{从作用量积掉高斯场：再看声子}
+\idx{有效相互作用}{youxiaoxianghuzuoyong}
+
+设电子--声子作用量为 $S_{\mathrm{ep}}=\int M\,\psi^\dagger\psi\,(b+b^\dagger)$,声子高斯.对 $b$ 完成积分等价于把两条顶点用 $D_0$ 连接：
+\begin{equation}
+  S_{\mathrm{eff}}^{(\mathrm{e})}
+  \supset
+  \frac12\int
+  (\psi^\dagger\psi)\,
+  |M|^2 D_0\,
+  (\psi^\dagger\psi).
+\end{equation}
+频域即第~\ref{ch:secondquant}~章的
+$V_{\mathrm{eff}}(q,\omega)=|M_q|^2 D_0(q,\omega)$.
+\textbf{此处不再重复逐步二阶微扰},只强调：HS/高斯积分与二阶消元是同一件事的两种写法.
+
+\section{HF、RPA、DFT 作为有效作用量近似}
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+方法 & 慢变量 / 截断 & 在 $\Gamma$ 语言中的位置\\
+\hline
+HF & 瞬时 $\Sigma[G]$ 一阶 & $\Phi$ 的一阶骨架\\
+RPA/GW & 环图屏蔽 $W$ & $\Phi$ 的环图族；$\Sigma=\mathrm{i}GW$\\
+KS-DFT & 密度 $n(\br)$ & 源取局域势时的 Legendre 变换\\
+DMFT & 局域 $G_{\mathrm{loc}}(\mathrm{i}\omega_n)$ & 局域源的有效杂质问题\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{密度泛函的再解释}
+
+若源取为局域势 $\varphi(\br)$ 并与密度 $n(\br)$ 耦合,Legendre 变换后得到能量密度泛函.Hohenberg--Kohn 对应势$\leftrightarrow$密度映射；Kohn--Sham 是对动能用非相互作用参照的实用构造.这与 $\Phi[G]$ 思想同源,变量从 $G$ 换成了 $n$.
+
+\begin{example}[选变量]
+HF/DFT：$n$ 或轨道；GW/骨架：$\Sigma[G]$；DMFT：$G_{\mathrm{loc}}$；配对超流：异常 $F=\langle\psi\psi\rangle$.有效理论的第一步往往是选对慢变量.
 \end{example}
+
+\begin{note}
+本章公式强调结构而非取代第~\ref{ch:green}--\ref{ch:hf-dft}~章的课堂推导.读完应能回答：你的近似对应哪一个 $\Phi$？它是否 $\Phi$-可导（守恒）？
+\end{note}
+
+\section{守恒律与 $\Phi$-可导近似}
+
+若自能不是某个 $\Phi[G]$ 的导,则往往破坏粒子数/动量/能量守恒.Baym--Kadanoff 条件要求存在 $\Phi$ 使 $\Sigma=\delta\Phi/\delta G$,此时由 Ward 恒等式可推连续方程.课堂检验法：
+\begin{enumerate}
+  \item 写出近似的 $\Sigma[G]$；
+  \item 问能否找到 $\Phi$ 使该式成立；
+  \item 检查密度响应是否满足 $f$-sum（与第~\ref{ch:response}~章对照）.
+\end{enumerate}
+HF 与环图 RPA 是 $\Phi$-可导的典型例子；随意截断的低阶自能图则不一定.
+
+\begin{example}[同一物理的三种截断]
+均匀电子气：HF 保留交换孔但无屏蔽；$W$ 用 RPA 屏蔽后做 GW 则含关联；DFT-LDA 用均匀气 $\varepsilon_{\mathrm{xc}}(n)$ 打包.三者都可视为有效作用量/能量泛函的不同变量与截断.
+\end{example}
+
+\begin{example}[从 $\Gamma$ 读 Dyson]
+自由部分给出 $G^{-1}=G_0^{-1}$,相互作用 $\Phi$ 的变分给出 $\Sigma$.驻点条件合在一起即 $G^{-1}=G_0^{-1}-\Sigma$,与第~\ref{ch:green}~章 Dyson 方程同构.
+\end{example}
+
+\input{exercises_eff.tex}

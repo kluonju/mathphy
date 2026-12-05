@@ -1,0 +1,398 @@
+\chapter{选读：费米液体}
+\label{ch:fl}
+
+\begin{flushright}
+\textit{“举网以纲，千目皆张。”——桓宽《盐铁论》}
+\footnote{朗道费米液体以少数 Landau 参数为纲,张起低温金属的热力学与集体模.}
+\end{flushright}
+
+\begin{introduction}
+\item 准粒子能量泛函与 Landau 参数
+\item 有效质量、压缩率与自旋磁化率
+\item $\omega$ 极限与 $q$ 极限；零声
+\item 微观：$Z$、正向散射与 Luttinger 定理
+\item 输运与 Kondo 杂质的费米液体固定点（提要）
+\end{introduction}
+
+正常费米液体是三维金属低能物理的基准图像.本章把唯象论与微观极限写全；有效作用量框架见第~\ref{ch:eff}~章.主要依据~\cite{giuliani2005,gross1991,fabrizio2022}.
+
+\section{准粒子与 Landau 参数}
+
+本节按 GV 第 8 章，给出正常费米液体的唯象论、宏观响应与微观极限。该框架不仅适用于普通金属（$m^*/m\sim1$），也适用于液 $^3$He（$m^*/m\sim3$）与重费米子（$m^*/m$ 可达数百）。
+
+\subsection{准粒子能量泛函}
+
+低能激发由准粒子分布 $\delta n_{\mathbf{k}\sigma}$ 描述：
+\begin{equation}
+  \delta E
+  =\sum_{\mathbf{k}\sigma}
+  \varepsilon_{\mathbf{k}}^0\,\delta n_{\mathbf{k}\sigma}
+  +\frac{1}{2L^d}
+  \sum_{\mathbf{k}\mathbf{k}'\sigma\sigma'}
+  f_{\mathbf{k}\sigma,\mathbf{k}'\sigma'}
+  \delta n_{\mathbf{k}\sigma}\delta n_{\mathbf{k}'\sigma'}.
+\label{eq:landauE}
+\end{equation}
+$\varepsilon_{\mathbf{k}}^0$ 已含自能实部；$f$ 为准粒子相互作用函数，仅在费米面附近需要。自旋分解
+\begin{equation}
+  f^{\sigma\sigma'}
+  =f^s+s s' f^a,
+  \qquad s=\pm1,
+\end{equation}
+再按勒让德多项式展开（三维）
+\begin{equation}
+  N(0)f^{s,a}(\theta)
+  =\sum_{\ell=0}^{\infty}
+  F_\ell^{s,a}P_\ell(\cos\theta),
+\end{equation}
+$N(0)=m^*k_F/\pi^2\hbar^2$ 为准粒子态密度（含自旋）。无量纲 Landau 参数 $F_\ell^{s,a}$ 是理论的全部低能输入。
+
+\subsection{有效质量、压缩率与自旋磁化率}
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+量 & 数值（$P\to0$） & 来源要点 & 文献 \\
+\midrule
+$m^*/m$ & $2.76$ & 比热线性系数 & Greywall~\cite{greywall1983} \\
+$F_1^s$ & $5.28$ & $F_1^s=3(m^*/m-1)$ & 伽利略关系 \\
+$F_0^a$ & $\approx-0.70$ & 由磁化率与 $m^*$ & 由磁化率与上述 $m^*$ 组合得到的常用值 \\
+\bottomrule
+\end{tabular}
+\caption{液 $^3$He 正常相零压附近的代表性 Landau 参数.有效质量取 Greywall 比热测定~\cite{greywall1983}；$F_1^s$ 由伽利略不变性导出；$F_0^a$ 取基于该 $m^*$ 与磁化率数据的常用汇总值（不同温标下略有差别，课堂取其量级；参见~\cite{greywall1983,giuliani2005}）.}
+\label{fig:he3-landau}
+\end{table}
+
+
+伽利略不变的库仑系统中，
+\begin{equation}
+  \frac{m^*}{m}=1+\frac{F_1^s}{3}.
+\label{eq:mstar}
+\end{equation}
+固有压缩率与 Pauli 磁化率
+\begin{equation}
+  \frac{K}{K_0}
+  =\frac{m^*/m}{1+F_0^s},
+  \qquad
+  \frac{\chi_S}{\chi_P}
+  =\frac{m^*/m}{1+F_0^a}.
+\label{eq:Kchi_FL}
+\end{equation}
+与 HF 比较：HF 相当于特定的 $F_0^{s,a}$ 且 $m^*\to0$ 的病态极限；费米液体允许 $K/K_0\neq\chi_S/\chi_P$，与关联导致的电荷/自旋通道劈裂一致。
+
+\textbf{压缩率推导提要.}均匀密度变化对应费米面各向同性胀缩（$\ell=0$,对称通道）.局域平衡条件把 $\delta n$ 与 $\delta\varepsilon=f^s*\delta n$ 闭合,得到有效回复力 $1+F_0^s$,再乘以准粒子态密度 $N(0)\propto m^*$，即
+\begin{equation}
+  \frac{K}{K_0}=\frac{m^*/m}{1+F_0^s}.
+\end{equation}
+自旋通道用 $f^a$ 与 $F_0^a$ 同样得到 $\chi_S/\chi_P$.这解释了为何关联可以让电荷与自旋响应``劈裂''.
+
+\begin{example}[读 Landau 参数]
+若测得 $m^*/m=2$,$K/K_0=0.5$,则由 $K/K_0=(m^*/m)/(1+F_0^s)$ 得 $1+F_0^s=4$,即 $F_0^s=3$.若同时 $\chi_S/\chi_P=4$,则 $1+F_0^a=(m^*/m)/4=0.5$,$F_0^a=-0.5$.电荷与自旋通道被关联劈裂.
+\end{example}
+
+Pomeranchuk 稳定性：
+\begin{equation}
+  1+\frac{F_\ell^{s,a}}{2\ell+1}>0.
+\end{equation}
+$F_0^s<-1$ 为压缩失稳，$F_0^a<-1$ 为铁磁（Stoner）失稳。
+
+\subsection{\texorpdfstring{$\omega$}{omega} 极限与 \texorpdfstring{$q$}{q} 极限}
+
+微观上 $f$ 来自不可约顶点 $\Gamma$ 在费米面的正向散射。两个不可对易极限：
+\begin{itemize}
+  \item $q/\omega\to0$（$\omega$ 极限）：准粒子来不及重新分布，对应碰撞少的动力学（零声）；
+  \item $\omega/q\to0$（$q$ 极限）：局域平衡，对应热力学响应（第一声/压缩率）。
+\end{itemize}
+Landau $f$ 定义为 $\omega$ 极限的 $\Gamma^\omega$；热力学量则由 $q$ 极限 $\Gamma^q$ 给出，二者由积分方程相连。这解释了为何不能用静态 $\chi(q\to0,\omega=0)$ 的 Lindhard 组合直接读取 $m^*$。
+
+\begin{example}[Luttinger 体积]
+三维顺磁费米液体若密度 $n$ 已知,则费米面所围体积满足 $n=k_F^3/(3\pi^2)$,与相互作用细节无关（只要存在由 $G$ 定义的费米面）.相互作用改的是 $m^*$、$Z$ 与顶角,不改这体积.
+\end{example}
+
+\subsection{零声}
+\idx{零声}{lingsheng}
+
+\textbf{线性化动力学方程.}碰撞较少极限下,准粒子分布满足
+\begin{equation}
+  \partial_t\,\delta n_{\mathbf{k}}
+  +\mathbf{v}_{\mathbf{k}}\cdot\nabla_{\mathbf{r}}
+  \bigl(\delta n_{\mathbf{k}}
+  -\tfrac{\partial n^0}{\partial\varepsilon}
+  \delta\varepsilon_{\mathbf{k}}\bigr)
+  =0,
+\end{equation}
+其中 $\delta\varepsilon=f*\delta n$.平面波 $\propto e^{\mathrm{i}(\mathbf{q}\cdot\mathbf{r}-\omega t)}$,并取 $\ell=0$ 的 $f^s$ 模型,令 $s=\omega/(q v_F^*)$,角度积分后得到下文色散方程.
+
+
+
+无碰撞、长波密度振荡的色散由
+\begin{equation}
+  \frac{s}{2}\ln\frac{s+1}{s-1}-1
+  =\frac{1}{F_0^s}
+  \quad
+  \bigl(s=\omega/(q v_F^*),\ \ell=0\text{ 模型}\bigr)
+\end{equation}
+决定。$F_0^s>0$ 时存在 $s>1$ 的无阻尼零声；等离激元是库仑长程力下被推到 $\omega_p$ 的类似模式。
+
+\subsection{微观：自能、\texorpdfstring{$Z$}{Z} 与 Luttinger 定理}
+
+费米面附近
+\begin{equation}
+  G^R(\mathbf{k},\omega)
+  \approx
+  \frac{Z_{\mathbf{k}}}
+  {\omega-\xi_{\mathbf{k}}/\hbar+\mathrm{i}0^+\,\mathrm{sgn}\,\xi_{\mathbf{k}}},
+\end{equation}
+\begin{equation}
+  Z^{-1}
+  =1-\partial_\omega\mathrm{Re}\Sigma(\mathbf{k}_F,\omega)|_{\omega=0},
+  \qquad
+  \frac{m^*}{m}
+  =\frac{1}{Z}
+  \frac{1}{1+\partial_k\mathrm{Re}\Sigma/v_F^{(0)}}.
+\end{equation}
+Luttinger 定理：费米面所围体积由密度固定，
+\begin{equation}
+  n=\frac{k_F^3}{3\pi^2}
+  \quad(d=3\text{ 顺磁}),
+\end{equation}
+只要存在由 $G$ 零点定义的费米面且无对称性破缺。比热
+\begin{equation}
+  C_V=\frac{m^* k_F}{3\hbar^2}k_B^2 T
+  \quad\text{（每体积，三维）}
+\end{equation}
+直接测 $m^*$。
+
+\begin{note}
+一维是 Luttinger 液体而非费米液体：无长寿命准粒子，$Z=0$，关联函数为幂律。二维在足够低温仍可以是费米液体，但正向散射的相空间更受限。
+\end{note}
+
+\section{费米液体的平衡性质（Gross 视角）}
+
+Gross 第 31 章强调：一旦给定 $\{F_\ell\}$，平衡热力学由局域平衡分布的形变完全确定。宏观公式已见于 \eqref{eq:mstar}--\eqref{eq:Kchi_FL}；此处补形变语言与推导要点。
+
+\subsection{准粒子分布的形变}
+
+平衡：$n_{\mathbf{p}}^0=\theta(-\xi_{\mathbf{p}})$（$T=0$）或费米函数。弱扰动下局域平衡要求
+\begin{equation}
+  \delta n_{\mathbf{p}}
+  =-\frac{\partial n^0}{\partial\varepsilon_{\mathbf{p}}}
+  \bigl(
+  \delta\varepsilon_{\mathbf{p}}-\delta\mu-\mathbf{p}\cdot\mathbf{u}-\cdots
+  \bigr),
+\end{equation}
+其中 $\delta\varepsilon_{\mathbf{p}}=\sum_{\mathbf{p}'}f_{\mathbf{p}\mathbf{p}'}\delta n_{\mathbf{p}'}$。把 $\delta n$ 在费米面按球谐展开，各 $\ell$ 通道由 $F_\ell^{s,a}$ 闭合。
+
+\subsection{从形变到响应}
+
+\begin{itemize}
+  \item 化学势/密度扰动 $\Rightarrow$ $\ell=0$ 对称通道 $\Rightarrow$ 压缩率 $\kappa/\kappa_0=(m^*/m)/(1+F_0^s)$；
+  \item 自旋依赖化学势 $\Rightarrow$ 反对称 $F_0^a$ $\Rightarrow$ $\chi/\chi_0=(m^*/m)/(1+F_0^a)$；
+  \item 流形变（伽利略）$\Rightarrow$ $F_1^s$ $\Rightarrow$ $m^*/m=1+F_1^s/3$。
+\end{itemize}
+比热 $C_V=\frac{m^*}{m}C_V^{(0)}$。Pomeranchuk 稳定性：$1+F_\ell^{s,a}/(2\ell+1)>0$。
+
+\begin{note}
+这些强度量对应密度/自旋响应在 $q\to0$、$\omega/(qv_F)\to0$ 的静态极限，与第 5 章线性响应及微观 Landau 极限一致。
+\end{note}
+
+\section{费米液体的输运与集体模}
+
+Gross 第 32 章：由 Landau 动力学方程导出零声，并讨论碰撞导致的输运系数。
+
+\subsection{无碰撞动力学}
+
+准粒子分布 $n_{\mathbf{p}}(\mathbf{r},t)$ 的守恒形式（无碰撞）为
+\begin{equation}
+  \partial_t\delta n_{\mathbf{p}}
+  +\mathbf{v}_{\mathbf{p}}\cdot\nabla_{\mathbf{r}}
+  \bigl(
+  \delta n_{\mathbf{p}}
+  -\frac{\partial n^0}{\partial\varepsilon_{\mathbf{p}}}
+  \delta\varepsilon_{\mathbf{p}}
+  \bigr)
+  =0,
+\label{eq:landau_kinetic}
+\end{equation}
+其中 $\delta\varepsilon_{\mathbf{p}}=\sum_{\mathbf{p}'}f_{\mathbf{p}\mathbf{p}'}\delta n_{\mathbf{p}'}$，$\mathbf{v}_{\mathbf{p}}=\nabla_{\mathbf{p}}\varepsilon_{\mathbf{p}}$。第二项中减去 $(\partial n^0/\partial\varepsilon)\delta\varepsilon$ 是因为局域平衡已按重整化能量重新填充。
+
+\subsection{零声色散}
+
+设 $\delta n\propto e^{i(\mathbf{q}\cdot\mathbf{r}-\omega t)}$，并只保留 $F_0^s$ 各向同性形变。令
+\begin{equation}
+  \nu(\hat{\mathbf{p}})
+  =\delta n_{\mathbf{p}}\Big/\Bigl(-\frac{\partial n^0}{\partial\varepsilon}\Bigr),
+  \qquad
+  s=\frac{\omega}{q v_F}.
+\end{equation}
+对费米面角积分后得
+\begin{equation}
+  \frac{s}{2}\ln\frac{s+1}{s-1}-1
+  =\frac{1}{F_0^s}
+  \qquad(F_0^s>0).
+\label{eq:zerosound}
+\end{equation}
+$s>1$ 的根位于粒子--空穴连续谱 $\omega<q v_F$ 之上，无朗道阻尼，称为\textbf{零声}（碰撞可忽略的高频/短波极限，$\omega\tau\gg1$）。$F_0^s\to0$ 时 $s\to1^+$，模式并入连续谱边缘。
+
+\subsection{第一声与碰撞}
+
+当 $\omega\tau\ll1$，碰撞积分强迫局部热平衡，恢复流体力学：第一声速由压缩率决定，
+\begin{equation}
+  c_1^2
+  =\frac{v_F^2}{3}
+  \frac{1+F_0^s}{1+F_1^s/3}.
+\end{equation}
+黏滞 $\eta\sim p_F^2\tau_\eta/m^*$、热导 $\kappa_T\sim C_V v_F^2\tau_T$。费米液体相空间给出 $\tau\sim T^{-2}$，故纯净极限 $\rho\sim T^2$。
+
+\subsection{与微观响应}
+
+$F_\ell$ 由微观 $\Gamma^\omega$ 投影得到；零声极点应与密度响应 $\chi(q,\omega)$ 在相应通道的集体极点一致。这把第 5 章 RPA/局域场与第 7 章 Landau 参数连成一体。
+
+\section{Landau 理论的微观导出}
+
+Gross 第 33 章从两点顶点的 $\omega$/$q$ 极限导出 Landau $f$ 函数，使唯象论与微观 $G$、$\Gamma$ 接通。
+
+\subsection{前向散射}
+
+准粒子之间的有效相互作用来自四点顶点在费米面、动量转移 $q\to0$ 的极限。两个极限不可交换：
+\begin{equation}
+  \Gamma^\omega
+  =\lim_{\omega\to0}\lim_{q\to0}\Gamma_{\mathrm{ph}}(q,\omega),
+  \qquad
+  \Gamma^q
+  =\lim_{q\to0}\lim_{\omega\to0}\Gamma_{\mathrm{ph}}.
+\end{equation}
+$\Gamma^\omega$ 对应准粒子尚未重新分布（Landau $f$ 的定义）；$\Gamma^q$ 对应热力学屏蔽后的响应。BS 方程给出
+\begin{equation}
+  \Gamma^q
+  =\frac{\Gamma^\omega}{1+N(0)\langle\Gamma^\omega\rangle_{\mathrm{ang}}},
+\end{equation}
+（示意，$\ell=0$ 通道。）于是
+\begin{equation}
+  f_{\mathbf{k}\sigma,\mathbf{k}'\sigma'}
+  =Z_{\mathbf{k}}Z_{\mathbf{k}'}
+  \Gamma^\omega(\mathbf{k}\sigma,\mathbf{k}'\sigma'),
+\end{equation}
+$Z$ 来自单粒子极点留数。勒让德展开后即 $F_\ell^{s,a}$。
+
+\subsection{有效质量}
+
+微观
+\begin{equation}
+  \frac{m^*}{m}
+  =\frac{1-\partial_\omega\mathrm{Re}\Sigma}{1+\partial_k\mathrm{Re}\Sigma/v_F^{(0)}}
+  \Big|_{k_F}.
+\end{equation}
+伽利略不变把 $\partial_k\Sigma$ 与 $F_1^s$ 锁定，回到 $m^*/m=1+F_1^s/3$。这是 Ward 恒等式在 boost 下的结果。
+
+\subsection{从微观到输运}
+
+Gross 第 32 章：准粒子玻尔兹曼方程
+\begin{equation}
+  \partial_t\delta n_{\mathbf{k}}
+  +\mathbf{v}_{\mathbf{k}}^*\cdot\nabla_{\mathbf{r}}
+  \bigl(\delta n_{\mathbf{k}}-\frac{\partial n^0}{\partial\varepsilon}\delta\varepsilon_{\mathbf{k}}\bigr)
+  =I_{\mathrm{coll}}[\delta n],
+\end{equation}
+$\delta\varepsilon=\sum f\delta n$。无碰撞极限给出零声；碰撞积分给出第一声衰减与粘滞。集体模式与第 5 章 $\chi(q,\omega)$ 的极点一致。
+
+\section{Luttinger--Ward 泛函与骨架展开}
+
+把相互作用贡献写成 $G$ 的泛函 $\Phi[G]$（Luttinger--Ward），使得
+\begin{equation}
+  \Gamma[G]
+  =\Gamma_0[G]+\Phi[G],
+  \qquad
+  \Sigma[G]
+  =\frac{\delta\Phi}{\delta G}.
+\label{eq:LW}
+\end{equation}
+$\Phi$ 由\textbf{骨架图}（用全 $G$ 线、无自能插入）构成。由此自动得到 Dyson 方程
+\begin{equation}
+  G^{-1}=G_0^{-1}-\Sigma[G].
+\end{equation}
+Baym--Kadanoff 守恒近似即要求 $\Sigma$ 由某个 $\Phi$ 导出，从而保证粒子数、动量、能量等守恒律。
+
+常见近似：
+\begin{itemize}
+  \item HF：$\Phi$ 取一阶直接+交换；
+  \item GW：$\Phi$ 取环图级数（屏蔽相互作用 $W$）；
+  \item 涨落交换（FLEX）等更高阶梯子/气泡组合。
+\end{itemize}
+
+二粒子不可约顶点
+\begin{equation}
+  \Gamma^{(4)}
+  =\frac{\delta^2\Phi}{\delta G\,\delta G}
+\end{equation}
+进入 Bethe--Salpeter 方程，决定响应函数与集体模式。
+
+\section{Kondo 问题}
+
+Gross 第 34 章用费米液体语言讨论磁杂质：电阻极小、Kondo 温度，以及 $T\ll T_K$ 的局域费米液体。微观模型见第 2 章 Anderson/Kondo 哈密顿量。
+
+\subsection{现象}
+
+纯金属低温 $\rho\sim T^5$（电声）。掺入稀磁杂质后，$\rho(T)$ 出现极小；$T_{\min}$ 与极小深度随杂质浓度 $n_i$ 变化。简单势能散射（Born）给不出随降温上升的电阻。
+
+\subsection{Kondo 哈密顿量与二阶对数}
+
+\begin{equation}
+  H_K
+  =\sum_{\mathbf{k}\sigma}\xi_{\mathbf{k}}c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma}
+  +J\,\mathbf{S}\cdot\mathbf{s}(0),
+\end{equation}
+$J>0$ 为反铁磁，$\mathbf{s}(0)$ 为原点处传导电子自旋密度。考虑自旋翻转散射 $k\sigma\to k'\sigma'$：二阶过程可经中间态 $k''$，费米海的占据/空态限制使能量积分出现
+\begin{equation}
+  \int_{-D}^{D}\mathrm{d}\xi\,
+  \frac{f(\xi)}{\omega-\xi}
+  \sim
+  \ln\frac{D}{|\omega|}.
+\end{equation}
+从而有效耦合
+\begin{equation}
+  J_{\mathrm{eff}}(\omega)
+  =J+J^2 N(0)\ln(D/|\omega|)+\cdots.
+\label{eq:Jeff}
+\end{equation}
+电阻在 Born 级 $\propto |J_{\mathrm{eff}}|^2$，
+\begin{equation}
+  \rho(T)
+  \approx
+  \rho_0
+  \bigl[1+2J N(0)\ln(D/T)+\cdots\bigr]^2
+\end{equation}
+随降温上升；与电声 $T^5$ 相加即给出极小。对数在
+\begin{equation}
+  T_K\sim D\exp\bigl(-1/(J N(0))\bigr)
+\end{equation}
+处使 $J_{\mathrm{eff}}$ 形式上发散，微扰崩溃——需重整化群或数值方法。
+
+\subsection{低能费米液体（Nozi\`eres）}
+
+$T\ll T_K$ 时杂质自旋被传导电子单态屏蔽，固定点是\textbf{局域费米液体}：
+\begin{itemize}
+  \item 费米面相移 $\delta_\sigma=\pi/2$（幺正极限，$s$ 波）；
+  \item 比热系数 $\gamma$ 与磁化率 $\chi$ 由 Wilson 比
+  $R=\pi^2 k_B^2\chi/(3\mu_B^2\gamma)=2$ 联系；
+  \item 电阻修正 $\Delta\rho(T)\propto(T/T_K)^2$（费米液体 $T^2$ 律）。
+\end{itemize}
+Anderson 模型在 $U\to\infty$、深局域能级极限经 Schrieffer--Wolff 变换化为 Kondo：$J\sim |V_{hyb}|^2/|\varepsilon_d|$。
+
+\begin{note}
+Gross 强调：即便强关联杂质，红外仍可用少数 Landau 型参数描述。这与“准粒子是普适低能语言”的主题一致。
+\end{note}
+
+
+
+\section{碰撞较少与流体力学声}
+
+零声是\textbf{碰撞较少}（$\omega\tau\gg1$）极限的集体模；普通声音（第一声）属于\textbf{局域平衡}（$\omega\tau\ll1$）流体力学.费米液体中二者色散与阻尼机制不同：零声靠 $f$ 函数的回复力,第一声靠碰撞建立的压强梯度.库仑长程力把电荷零声推到等离子体频率附近,成为第~\ref{ch:response}~章的等离激元.
+
+\begin{note}
+一维通常是 Luttinger 液体而非费米液体：$Z=0$,关联函数幂律.重费米子金属仍可用极大 $m^*$ 的费米液体描述,直到更低能标出现超导或磁序.
+\end{note}
+
+\input{exercises_fl.tex}

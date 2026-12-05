@@ -1,10 +1,49 @@
 \section{线性响应函数}
 \idx{线性响应函数}{xianxiangyinghanshu}
 \idx{Kramers-Kronig}{KramersKronig}
+\idx{因果性}{yinguoxing}
 
-\subsection{因果性与解析性}
+\subsection{定义回顾}
 
-因 $\theta(t-t')$,$\chie^{\mathrm{R}}(\omega)$ 在上半平面解析.由此得 Kramers--Kronig 关系：
+在耦合 $\delta H=-F(t)A$ 下,对力学量 $B$ 的推迟响应函数为
+\begin{equation}
+  \chie_{BA}^{\mathrm{R}}(t-t')
+  =-\frac{\mathrm{i}}{\hbar}\theta(t-t')
+  \bigl\langle\bigl[B(t),A(t')\bigr]\bigr\rangle,
+\end{equation}
+频域
+\begin{equation}
+  \delta\langle B\rangle(\omega)
+  =\chie_{BA}^{\mathrm{R}}(\omega)\,F(\omega).
+\end{equation}
+它由平衡态动力学完全决定（Kubo）,与是否真的施加外场无关——这是涨落耗散的根源.
+
+\subsection{因果性与上半平面解析性}
+
+$\theta(t-t')$ 使 $\chie^{\mathrm{R}}(t)$ 只在 $t>0$ 非零.Fourier 变换
+\begin{equation}
+  \chie^{\mathrm{R}}(\omega)
+  =\int_0^{\infty}\mathrm{d}t\,
+  e^{\mathrm{i}\omega t}\chie^{\mathrm{R}}(t)
+\end{equation}
+在 $\Im\omega>0$ 绝对收敛（对有界关联）,故 $\chie^{\mathrm{R}}(\omega)$ 在上半平面解析.实轴物理值取 $\omega+\mathrm{i}0^+$ 极限.超前函数则在下半平面解析；二者在实轴上由对易子虚部相联系.
+
+\subsection{Kramers--Kronig 关系：推导}
+
+设 $\chie(\omega)$ 在上半平面解析,且 $|\omega|\to\infty$ 时足够快衰减（或先对 $\chie(\omega)-\chie_\infty$ 做减法）.对实轴上的 $\omega$,考察
+\begin{equation}
+  \oint\frac{\chie(z)}{z-\omega}\,\mathrm{d}z
+\end{equation}
+沿实轴主值并上半平面闭合的围道.极点 $z=\omega$ 贡献 $\mathrm{i}\pi\chie(\omega)$,故
+\begin{equation}
+  \chie(\omega)
+  =\frac{1}{\mathrm{i}\pi}
+  \mathcal{P}
+  \int_{-\infty}^{\infty}
+  \mathrm{d}\omega'
+  \frac{\chie(\omega')}{\omega'-\omega}.
+\end{equation}
+取实部 / 虚部即得 Kramers--Kronig（KK）关系：
 \begin{equation}
 \begin{aligned}
   \Re\,\chie(\omega)
@@ -19,9 +58,37 @@
   \frac{\Re\,\chie(\omega')}{\omega'-\omega}.
 \end{aligned}
 \end{equation}
-\textbf{推导概要.}对上半平面解析且足够快衰减的函数,围道积分给出实轴上实部与虚部的主值关系.
+\textbf{用途.}由宽频吸收（虚部）重建色散（实部）；或作数值/理论一致性检查.
 
-\subsection{通道}
+\subsection{对称性}
+
+对厄米可观测量,平衡态下常见性质包括（具体通道需核对定义中的 $\mathrm{i}$ 因子）：
+\begin{itemize}
+  \item $\chie_{BA}(-\omega)=\chie_{AB}(\omega)^*$（或等价的交叉关系）；
+  \item 密度--密度响应满足 $\chie_{nn}(q,-\omega)=\chie_{nn}(q,\omega)^*$；
+  \item 静态极限 $\chie(q,\omega=0)$ 与热力学压缩率 / 磁化率相联系.
+\end{itemize}
+
+\subsection{稳定性与耗散符号}
+
+对稳定体系,外场做的平均功非负.结合上一节的功率公式,这要求 $\omega\Im\chie(\omega)$ 满足确定符号.在密度通道的标准约定下,常有
+\begin{equation}
+  -\Im\chie_{nn}(q,\omega)>0
+  \qquad(\omega>0),
+\end{equation}
+与谱表示中的正定权重一致.若某近似给出错误的虚部符号,则该近似可能违反稳定性或因果性.
+
+\subsection{与推迟关联子的关系}
+
+线性响应函数就是推迟对易子关联；它与时序关联、Matsubara 关联通过解析延拓相联系.有限温下,虚部还通过涨落耗散定理与对称关联函数成正比：
+\begin{equation}
+  \Im\chie(\omega)
+  \propto
+  \bigl(1-e^{-\beta\hbar\omega}\bigr)\,S(\omega),
+\end{equation}
+其中 $S$ 为动态结构因子（通道相关）.零温时 $\omega>0$ 的吸收只涉及激发,$S$ 与 $-\Im\chie$ 成正比.
+
+\subsection{通道一览}
 
 \begin{itemize}
   \item 密度--密度 $\chie_{nn}$：介电函数、屏蔽、等离激元、压缩率；
@@ -30,9 +97,5 @@
 \end{itemize}
 
 \begin{definition}[广义极化率]
-线性响应函数定量描述“单位外场引起多大的诱导期望值”,并由平衡态动力学关联完全决定.
+线性响应函数定量描述``单位外场引起多大的诱导期望值'',并由平衡态动力学关联完全决定.
 \end{definition}
-
-\subsection{稳定性}
-
-对稳定性/钝性体系,$\omega\Im\chie(\omega)$ 满足确定的符号条件（耗散非负）.例如密度通道在适当约定下 $-\Im\chie_{nn}(\omega)>0$ 对 $\omega>0$.这与谱权重正定性一致.

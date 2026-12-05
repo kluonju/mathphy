@@ -26,6 +26,8 @@
 \end{enumerate}
 本课程侧重前三条中的解析与半解析主线：二次量子化 $\to$ 格林函数 $\to$ HF/DFT $\to$ 线性响应.
 
+\textbf{学时分配（与大纲一致）.}绪论 2 学时；二次量子化 4 学时；格林函数 6 学时；Hartree--Fock 与 DFT 10 学时（含 LDA/GGA★与 Kohn 演讲导读）；线性响应 10 学时（含 Lindhard 与 RPA）.思政节点：绪论中的理论发展与科学家故事；Kohn--Sham 一节中的材料应用与家国情怀.
+
 \subsection{典型哈密顿量}
 
 \textbf{连续空间电子--离子体系.}
@@ -63,6 +65,20 @@ EELS/IXS & $-\Im\varepsilon^{-1}(q,\omega)$ & 密度响应\\
 \end{tabular}
 \end{center}
 涨落耗散定理保证：平衡涨落决定弱外场响应.因此``算格林函数/响应函数''不是奢侈,而是对接实验的必经之路.
+
+
+\begin{example}[三维理想费米气的基本标度]
+零温三维理想费米气：$n=k_F^3/(3\pi^2)$（含自旋 2）,$\varepsilon_F=\hbar^2k_F^2/(2m)$.动能期望
+\begin{equation}
+  \frac{\langle T\rangle}{N}
+  =\frac{3}{5}\varepsilon_F,
+\end{equation}
+可由对费米球积分 $\int_0^{k_F} k^4\mathrm{d}k\big/\int_0^{k_F} k^2\mathrm{d}k$ 直接得到.泡利原理通过``填满费米海''进入：同自旋态不能重复占据.
+\end{example}
+
+\begin{example}[ARPES 与 EELS 分别看什么]
+ARPES 强度大致探测占据部分的单粒子谱函数 $A(\bk,\omega)f(\omega)$,因而与推迟格林函数的虚部相联.EELS 的能量损失函数 $-\Im\varepsilon^{-1}(q,\omega)$ 由密度响应决定,属于 $\chie_{nn}$ 通道.二者不可互换：准粒子峰在 $G$；等离激元峰在介电损失函数.
+\end{example}
 
 \begin{note}
 量子多体理论的发展离不开一代代研究者对真理的执着.了解关键人物的生平与贡献——从量子统计奠基到 Kohn 的密度泛函——有助于体会严谨态度与献身科学的精神.

@@ -102,3 +102,25 @@
   \end{center}%
   \begin{enumerate}}{%
   \end{enumerate}}
+
+
+% 历史肖像：文件名（portraits/ 下）、姓名、说明
+\newcommand{\portraitbox}[3]{%
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \includegraphics[height=2.6cm]{#1}\\[2pt]
+    {\scriptsize\bfseries #2}\\[-1pt]
+    {\scriptsize #3}
+  \end{minipage}}
+
+
+% 无开源头像时的排版铭牌（不伪造照片）
+\newcommand{\nameplatebox}[3]{%
+  \begin{minipage}[t]{0.30\textwidth}
+    \centering
+    \fbox{\parbox[c][2.4cm][c]{0.92\linewidth}{\centering
+      \scriptsize\color{gray!70!black}（暂无开源头像）\\[2pt]
+      {\normalsize\bfseries #1}\\[1pt]
+      {\scriptsize #2}\\[2pt]
+      {\scriptsize #3}}}
+  \end{minipage}}

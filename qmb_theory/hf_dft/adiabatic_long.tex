@@ -1,7 +1,7 @@
-\section{绝热连接的逐步推导}
+\subsection{绝热连接的逐步推导}
 \idx{绝热连接}{juereilianjie}
 
-\subsection{标度相互作用族}
+\subsubsection{标度相互作用族}
 
 定义
 \begin{equation}
@@ -12,7 +12,7 @@
 \end{equation}
 其中 $V_\lambda=\int v_\lambda(\br)\hat n(\br)$ 如此选取,使基态密度 $n_\lambda(\br)=n(\br)$ 对一切 $\lambda$ 保持不变.$\lambda=0$ 为 KS 辅助体系（若 $V_0=v_{\mathrm{KS}}$）,$\lambda=1$ 为真实体系.
 
-\subsection{Hellmann--Feynman}
+\subsubsection{Hellmann--Feynman}
 
 \begin{equation}
   \frac{\mathrm{d}E_\lambda}{\mathrm{d}\lambda}
@@ -28,7 +28,7 @@
   +\int\frac{\partial v_\lambda}{\partial\lambda}n\,\dr.
 \end{equation}
 
-\subsection{分离 Hartree 与孔}
+\subsubsection{分离 Hartree 与孔}
 
 写
 \begin{equation}
@@ -49,7 +49,7 @@
   \bigl(g_\lambda-1\bigr).
 \end{equation}
 
-\subsection{交换关联孔的坐标标度}
+\subsubsection{交换关联孔的坐标标度}
 
 均匀气孔 $\bar n_{\mathrm{xc}}(r;n)$ 只依赖密度.LDA 取
 \begin{equation}
@@ -61,3 +61,10 @@ GGA 则让孔的范围随 $|\nabla n|$ 变形.求和规则 $\int\bar n_{\mathrm{
 \begin{example}[纯交换绝热]
 若忽略关联,只取 $\lambda$ 积分中的交换孔（来自 Slater 行列式的 $g$),可定义精确交换泛函 $E_{\mathrm{x}}[n]$;其势是优化有效势（OEP）,而非简单的 Slater 平均.
 \end{example}
+
+\subsubsection{课堂要点}
+\begin{enumerate}
+  \item 绝热连接在固定密度下打开 $\lambda V_{\mathrm{ee}}$,因此比较的是``同一 $n$ 的不同相互作用强度'',而不是简单的耦合常数微扰级数.
+  \item $E_{\mathrm{xc}}$ 被写成平均孔的静电自能；求和规则 $\int\bar n_{\mathrm{xc}}=-1$ 对精确孔成立,近似泛函应尽可能尊重它.
+  \item LDA 正是用均匀气孔替换 $\bar n_{\mathrm{xc}}$；其误差来自孔形状,但积分量往往被求和规则保护.
+\end{enumerate}

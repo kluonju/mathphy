@@ -1,25 +1,60 @@
 \section{Kohn--Sham 方程}
 \idx{Kohn-Sham方程}{KohnSham}
+\idx{自洽场}{zizhangchang}
+
+\subsection{困难在哪里：动能泛函}
+
+Hohenberg--Kohn 保证存在能量泛函 $E_v[n]$,但对真实相互作用体系,动能 $T[n]=\langle\Psi[n]|T|\Psi[n]\rangle$ 作为密度的显式泛函未知.若强行对 $n$ 做梯度展开,低阶项在原子、表面等密度剧烈变化处很差.Kohn--Sham（KS）的关键思想是：\textbf{不要直接近似 $T[n]$,而把它写成一个可精确计算的辅助动能 $T_s[n]$ 加上残差}~\cite{kohnsham1965}.
 
 \subsection{辅助非相互作用体系}
 
-直接变分 $E_v[n]$ 仍困难,因为 $T[n]$ 未知.Kohn--Sham（KS）引入一个虚构的无相互作用电子体系,其基态密度等于真实体系密度~\cite{kohnsham1965}.辅助体系动能
+引入一个虚构的无相互作用 $N$ 电子体系,其外势记为 $v_s(\br)$,并要求它的基态密度\textbf{恰好等于}真实相互作用体系的基态密度 $n(\br)$.设辅助体系的占据轨道为 $\{\phi_i\}_{i=1}^{N}$（可含自旋；此处先写闭壳层记号）,则
+\begin{equation}
+  n(\br)=\sum_{i=1}^{N}|\phi_i(\br)|^2,
+\end{equation}
+而辅助动能
 \begin{equation}
   T_s[n]
   =\sum_{i=1}^{N}
   \langle\phi_i|-\tfrac{\hbar^2}{2m}\nabla^2|\phi_i\rangle
 \end{equation}
-可由轨道精确计算.重写
+可由轨道精确计算.真实动能与 $T_s$ 之差 $T[n]-T_s[n]$ 被吸收进交换关联泛函.
+
+把总能量重写为
 \begin{equation}
   E[n]
   =T_s[n]+E_{\mathrm{H}}[n]+E_{\mathrm{xc}}[n]
-  +\int v_{\mathrm{ext}}n\,\dr,
+  +\int v_{\mathrm{ext}}(\br)\,n(\br)\,\mathrm{d}^3r.
+  \label{eq:E_KS_decomp}
 \end{equation}
-其中新的 $E_{\mathrm{xc}}$ 吸收了 $T[n]-T_s[n]$ 以及全部交换关联.
+这里的 $E_{\mathrm{xc}}[n]$ 与``仅含势能交换关联''的定义相比,额外包含了 $T-T_s$；这是 KS 方案的标准约定.HK 保证这样的 $E_{\mathrm{xc}}$ 存在；实用上再对它做 LDA/GGA 等近似.
 
-\subsection{由变分导出 KS 方程}
+\subsection{逐步变分：从密度到有效势}
 
-对轨道做约束变分（与 HF 平行,但交换关联势取乘性局域形式）.驻点条件为
+对固定粒子数,基态密度使 $E[n]$ 极小.在 KS 表象中,独立变量可取为轨道 $\{\phi_i\}$（密度由轨道构成）.引入正交约束
+\begin{equation}
+  \langle\phi_i|\phi_j\rangle=\delta_{ij},
+\end{equation}
+拉格朗日乘子矩阵可对角化为本征值 $\{\varepsilon_i\}$.对 $\phi_k^*$ 变分 \eqref{eq:E_KS_decomp}：
+
+\textbf{（1）}$T_s$ 的变分给出动能算符 $-\frac{\hbar^2}{2m}\nabla^2\phi_k$.
+
+\textbf{（2）}Hartree 项对密度的泛函导为
+\begin{equation}
+  \frac{\delta E_{\mathrm{H}}}{\delta n(\br)}
+  =v_{\mathrm{H}}(\br)
+  =e^2\int\mathrm{d}^3r'\,
+  \frac{n(\br')}{|\br-\br'|}.
+\end{equation}
+
+\textbf{（3）}外势贡献 $v_{\mathrm{ext}}(\br)$.
+
+\textbf{（4）}交换关联贡献
+\begin{equation}
+  v_{\mathrm{xc}}(\br)
+  :=\frac{\delta E_{\mathrm{xc}}[n]}{\delta n(\br)}.
+\end{equation}
+合在一起,驻点条件即为 \term{Kohn--Sham 方程}{KohnSham}
 \begin{equation}
   \Bigl(
   -\frac{\hbar^2}{2m}\nabla^2
@@ -27,37 +62,46 @@
   +v_{\mathrm{H}}(\br)
   +v_{\mathrm{xc}}(\br)
   \Bigr)\phi_i(\br)
-  =\varepsilon_i\phi_i(\br),
+  =\varepsilon_i\phi_i(\br).
   \label{eq:KS}
 \end{equation}
-其中
+有效势
 \begin{equation}
-  v_{\mathrm{H}}(\br)
-  =e^2\int\drp\,\frac{n(\brp)}{|\br-\brp|},
-  \qquad
-  v_{\mathrm{xc}}(\br)
-  =\frac{\delta E_{\mathrm{xc}}[n]}{\delta n(\br)},
+  v_s(\br)=v_{\mathrm{ext}}(\br)+v_{\mathrm{H}}(\br)+v_{\mathrm{xc}}(\br)
 \end{equation}
-且
-\begin{equation}
-  n(\br)=\sum_{i=1}^{N}|\phi_i(\br)|^2.
-\end{equation}
-\textbf{与 HF 的关键差别.}HF 交换是非局域积分算符；KS 把交换关联写成局域（或半局域）乘性势 $v_{\mathrm{xc}}(\br)$,计算复杂度接近单粒子问题,可处理数百原子以上的体系.
+是\textbf{局域乘性}势（对半局域泛函亦然）：与 HF 非局域交换算符形成对照.正因如此,KS 计算复杂度接近``有有效势的单粒子问题'',可处理远大于传统波函数方法的体系.
 
-\subsection{自洽循环}
+
+\begin{figure}[htb]
+\centering
+\input{tikz/ks_flow.tex}
+\caption{Kohn--Sham 自洽循环示意.}
+\label{fig:ks-flow}
+\end{figure}
+
+\subsection{自洽循环（课堂步骤）}
 
 \begin{enumerate}
-  \item 猜初始密度 $n(\br)$（或初始势）；
-  \item 由 $n$ 构造 $v_{\mathrm{H}}+v_{\mathrm{xc}}$；
-  \item 解 KS 方程得 $\{\phi_i,\varepsilon_i\}$；
-  \item 更新 $n(\br)=\sum_i|\phi_i|^2$（可混掺稳定迭代）；
-  \item 直至密度/能量收敛.
+  \item 猜初始密度 $n^{(0)}(\br)$（或直接猜 $v_s$）；
+  \item 由 $n$ 构造 $v_{\mathrm{H}}[n]$ 与 $v_{\mathrm{xc}}[n]$，从而得到 $v_s$；
+  \item 解 KS 方程 \eqref{eq:KS},取最低的 $N$ 个轨道（或按 Fermi--Dirac 占用）；
+  \item 更新 $n^{({\mathrm{new}})}(\br)=\sum_i f_i|\phi_i(\br)|^2$；
+  \item 密度混掺（linear mixing / Pulay 等）以稳定迭代：$n\leftarrow(1-\alpha)n+\alpha n^{({\mathrm{new}})}$；
+  \item 直至密度、总能或力收敛到设定阈值.
 \end{enumerate}
+收敛后的 $E$ 由 \eqref{eq:E_KS_decomp} 计算；注意不要把 $\sum_i\varepsilon_i$ 误认为总能（需扣除双重计数的 Hartree 与修正 XC 项）.
 
 \subsection{如何解读 KS 本征值}
 
-严格说来,$\{\varepsilon_i,\phi_i\}$ 是辅助量.精确 KS 理论中,最高占据本征值等于化学势/电离能（Janak/Perdew--Parr--Levy--Balduz 等讨论）.实践中,KS 能带常被当作准粒子谱的第一近似,但半导体带隙常被半局域泛函低估,需 GW 或杂化泛函修正.
+严格说来,$\{\varepsilon_i,\phi_i\}$ 是辅助非相互作用体系的本征量,并非真实准粒子能量.精确要点：
+\begin{itemize}
+  \item 在精确 $E_{\mathrm{xc}}$ 下,最高占据 KS 本征值等于化学势 / 电离能（与 Janak 定理及 Perdew--Parr--Levy--Balduz 等讨论一致）；
+  \item 带隙问题：固体中``基础带隙''还涉及 XC 势对粒子数的导数不连续；半局域 LDA/GGA 缺少该跳跃,常系统低估半导体带隙；
+  \item 实践中 KS 能带常被当作准粒子谱的第一近似,定量谱函数需 GW 等自能方法.
+\end{itemize}
+
+\input{portraits_dft.tex}
 
 \begin{note}
-KS-DFT 使复杂材料的电子结构计算成为日常工具.中国科学家在算法、软件与材料发现上贡献良多.把理论用于能源、催化与信息材料,是重要的家国情怀落点.
+KS-DFT 使复杂材料的电子结构计算成为日常工具,广泛应用于晶体结构、弹性、催化反应路径、电池电极与光伏材料等能源与信息相关问题.中国科研与工程界在第一性原理算法实现、高性能计算软件与材料高通量筛选方面有长期投入与广泛使用；把理论工具服务于能源、催化与信息材料,是自然的家国情怀落点.具体人名与软件生态随时间演进,课堂以``方法—应用—国家需求''的逻辑链为主,并指定阅读 Kohn 演讲~\cite{kohn1999}.
 \end{note}

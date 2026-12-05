@@ -1,0 +1,82 @@
+# Portrait credits (Wikimedia Commons). Local filenames under figures/portraits/.
+
+dirac.jpg
+  File: Paul Dirac, 1933.jpg
+  License: Public domain (Nobel Foundation)
+  https://commons.wikimedia.org/wiki/File:Paul_Dirac,_1933.jpg
+
+fermi.jpg
+  File: Enrico Fermi 1943-49.jpg
+  License: Public domain (U.S. DOE / Office of Public Affairs)
+  https://commons.wikimedia.org/wiki/File:Enrico_Fermi_1943-49.jpg
+
+feynman.jpg
+  File: RichardFeynman-PaineMansionWoods1984 copyrightTamikoThiel bw.jpg
+  License: CC BY-SA 3.0 (Copyright Tamiko Thiel 1984)
+  https://commons.wikimedia.org/wiki/File:RichardFeynman-PaineMansionWoods1984_copyrightTamikoThiel_bw.jpg
+
+landau.jpg
+  File: Landau.jpg
+  License: Public domain (Nobel Foundation)
+  https://commons.wikimedia.org/wiki/File:Landau.jpg
+
+hartree.jpg
+  File: Douglas hartree.jpg
+  License: Public domain
+  https://commons.wikimedia.org/wiki/File:Douglas_hartree.jpg
+
+kohn.jpg
+  File: Walter Kohn.jpg
+  License: CC BY-SA 3.0 (Markus Pössel / Mapos)
+  https://commons.wikimedia.org/wiki/File:Walter_Kohn.jpg
+
+bardeen.jpg
+  File: Bardeen.jpg
+  License: Public domain (Nobel Foundation)
+  https://commons.wikimedia.org/wiki/File:Bardeen.jpg
+
+cooper.jpg
+  File: Nobel Laureate Leon Cooper in 2007.jpg
+  License: CC BY-SA 3.0 (Kenneth C. Zirkel)
+  https://commons.wikimedia.org/wiki/File:Nobel_Laureate_Leon_Cooper_in_2007.jpg
+
+schrieffer.jpg
+  File: John Robert Schrieffer 1972.jpg
+  License: CC BY-SA 3.0 nl
+  https://commons.wikimedia.org/wiki/File:John_Robert_Schrieffer_1972.jpg
+
+bogoliubov.jpg
+  File: N. N. Bogoliubov (1930).jpg
+  License: Public domain (anonymous EU / anonymous author; Wikimedia)
+  https://commons.wikimedia.org/wiki/File:N._N._Bogoliubov_(1930).jpg
+
+# Skipped (no reliable head-and-shoulders open-license portrait found for classroom use):
+# V. A. Fock — Commons category has only a grave photo and a commemorative stamp.
+# P. Hohenberg, L. J. Sham — skipped for the same reason / license clarity.
+
+# --- 2026-12-05 search for Fock / Hohenberg / Sham ---
+
+fock_coin.jpg
+  File: RR5111-0065R 275-летие первого Российского университета.gif
+  License: Public domain (PD-RU-exempt: Russian state currency / Bank of Russia coin, 1999)
+  Note: Use ONLY as the complete coin. Do NOT crop individual faces from the relief
+        (Commons license warning). V. A. Fock is the third portrait from the left.
+  https://commons.wikimedia.org/wiki/File:RR5111-0065R_275-%D0%BB%D0%B5%D1%82%D0%B8%D0%B5_%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%B3%D0%BE_%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%83%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.gif
+
+# V. A. Fock — NO reusable head-and-shoulders portrait found:
+#   Commons category: only this coin + grave photo (File:Фок.png).
+#   ru.wikipedia File:Фок_В.А.jpg = non-free fair use (explicitly marked Несвободный файл).
+#   MacTutor thumbnail: no print-clearance guarantee.
+#   Used: typographic nameplate + full PD coin above.
+
+# P. C. Hohenberg — NO reusable free-license portrait found:
+#   No Wikimedia Commons file; Openverse CC0/BY/BY-SA search empty.
+#   en.wikipedia article has no image.
+#   Aspen Center portrait (by Bernice Durand) and NYU/Physics Today photos: no CC/PD statement.
+#   Used: typographic nameplate only.
+
+# L. J. Sham (沈吕九) — NO reusable free-license portrait found:
+#   No Wikimedia Commons / zh.wikipedia File: free image.
+#   Calisphere UCSD 1972 portrait: "Under copyright" (UC Regents) — not reusable.
+#   UCSD group / Revelle medal news photos: no free-license statement.
+#   Used: typographic nameplate only.

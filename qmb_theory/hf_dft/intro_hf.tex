@@ -1,5 +1,6 @@
 \section{简介}
 \idx{平均场}{pingjunchang}
+\idx{Hartree}{Hartree}
 \idx{交换}{jiaohuan}
 \idx{关联}{guanlian}
 
@@ -9,21 +10,53 @@
   \item \textbf{图/自能截断}：在微扰级数中保留特定拓扑（如 HF 保留一阶 1PI）；
   \item \textbf{变量替换}：把基本变量从多体波函数换成密度 $n(\br)$（DFT）.
 \end{enumerate}
+本章先走前两条中的 Hartree--Fock,再走第三条中的 Hohenberg--Kohn / Kohn--Sham.三条路线在物理上描述同一库仑电子气,只是截断与基本变量不同.
+
+\subsection{Hartree 平均场：经典自洽}
+
+最早的平均场图像属于 Hartree：每个电子在其余电子的平均电荷密度所产生的经典库仑势中运动.若瞬时密度近似为基态密度 $n(\br)$,则 Hartree 势
+\begin{equation}
+  v_{\mathrm{H}}(\br)
+  =e^2\int\mathrm{d}^3r'\,
+  \frac{n(\br')}{|\br-\br'|},
+\end{equation}
+电子满足有效单体方程
+\begin{equation}
+  \Bigl(
+  -\frac{\hbar^2}{2m}\nabla^2
+  +v_{\mathrm{ext}}(\br)
+  +v_{\mathrm{H}}(\br)
+  \Bigr)\varphi_i(\br)
+  =\varepsilon_i\varphi_i(\br),
+  \qquad
+  n(\br)=\sum_{i=1}^{N}|\varphi_i(\br)|^2.
+\end{equation}
+这已是自洽问题：$n$ 决定 $v_{\mathrm{H}}$,$v_{\mathrm{H}}$ 又决定轨道从而决定 $n$.对应的经典库仑自能（避免双重计数取因子 $1/2$）为
+\begin{equation}
+  E_{\mathrm{H}}[n]
+  =\frac{e^2}{2}
+  \int\mathrm{d}^3r\,\mathrm{d}^3r'\,
+  \frac{n(\br)n(\br')}{|\br-\br'|}.
+\end{equation}
+Hartree 理论完全忽略了量子统计：同自旋电子本应按 Pauli 原理相互回避,异自旋电子也会因瞬时库仑排斥产生动力学关联.把这两类效应分别称为交换与关联,是本章辨析的核心.
+
+\subsection{交换、关联与为何把 DFT 放进本课}
 
 三类能量贡献常被区分：
 \begin{itemize}
-  \item \textbf{Hartree（经典库仑）能}：由平均电荷密度产生的静电自能
-  \begin{equation}
-    E_{\mathrm{H}}[n]
-    =\frac{e^2}{2}
-    \int\dr\,\drp\,
-    \frac{n(\br)n(\brp)}{|\br-\brp|};
-  \end{equation}
+  \item \textbf{Hartree（经典库仑）能}：由平均电荷密度产生的静电自能 $E_{\mathrm{H}}[n]$；
   \item \textbf{交换}：Pauli 原理导致同自旋电子相互回避（交换孔）,降低库仑惩罚；HF 在单行列式层面精确包含它；
-  \item \textbf{关联}：超出单一 Slater 行列式的一切动力学关联.
+  \item \textbf{关联}：超出单一 Slater 行列式的一切动力学关联——包括异自旋库仑回避、屏蔽与集体涨落等.
 \end{itemize}
 HF 完全忽略关联；DFT 形式上把交换与关联打包进 $E_{\mathrm{xc}}[n]$,近似质量决定精度.
 
+把 DFT 与 HF 放在同一章,是因为二者同属``有效单体问题''路线：HF 在波函数空间用单一 Slater 行列式变分；KS-DFT 在密度空间用辅助非相互作用体系变分.课堂目标不是把 DFT 讲成``黑箱软件'',而是弄清：
+\begin{enumerate}
+  \item 为什么密度可以成为基本变量（HK）；
+  \item 为什么要引入辅助 KS 体系（处理动能）；
+  \item LDA/GGA 在近似什么（均匀气的交换关联孔）,以及它们何时失效.
+\end{enumerate}
+
 \begin{note}
-同一物理可以有三种语言：波函数（CI/耦联簇）、格林函数（自能/顶点）、密度泛函.本章先走变分 HF,再走 HK/KS.读 Kohn 演讲~\cite{kohn1999}有助于理解“为什么密度够用”.
+同一物理可以有三种语言：波函数（CI/耦联簇）、格林函数（自能/顶点）、密度泛函.本章先走变分 HF,再走 HK/KS.读 Kohn 演讲~\cite{kohn1999}有助于理解``为什么密度够用'',以及为何看似粗糙的局域近似仍能给出有用结果.
 \end{note}

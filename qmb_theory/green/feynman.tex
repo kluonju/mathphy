@@ -27,7 +27,7 @@
 \begin{figure}[htb]
   \centering
   \input{tikz/propagator_blocks.tex}
-  \caption{本书采用的基本图元：有向实线为自由电子传播子 $G_0$，虚线为瞬时库仑相互作用 $-v_q$（或与正文 $\mathrm{i}$ 约定一致的等价因子），波浪线为声子 $D_0$，实心点为守恒顶点。}
+  \caption{本书采用的基本图元：有向实线为自由电子传播子 $G_0$，虚线为瞬时库仑相互作用 $-v_q$（本书约定），波浪线为声子 $D_0$，实心点为守恒顶点。}
   \label{fig:feynman-blocks}
 \end{figure}
 图~\ref{fig:feynman-blocks} 汇总了画图时的线型约定.
@@ -37,14 +37,14 @@
 对动量--频率空间的连通图：
 \begin{enumerate}
   \item 每条电子线贡献 $G_0(k)$,$k=(\bk,\omega)$；
-  \item 每条库仑线贡献 $- \ii v_{\bq}$（或与总体 $\ii$ 因子一致的等价约定）；
+  \item 每条库仑线贡献 $-v_{\bq}$（本书约定；见下）；
   \item 每个顶点附带 $(2\pi)^4\delta^{(4)}(\sum k_{\mathrm{in}}-\sum k_{\mathrm{out}})$；
   \item 对内部四动量积分 $\int\mathrm{d}^4k/(2\pi)^4$；
   \item 每个闭合费米圈贡献额外因子 $(-1)$；
   \item 等时线取 $t\to t^+$（避免占据数歧义）；
   \item 对称因子为图的自同构群阶的倒数.
 \end{enumerate}
-不同教材对 $\ii$ 的位置约定不同,但同一本书内必须自洽.有限温把 $\int\mathrm{d}\omega/2\pi$ 换成 $\beta^{-1}\sum_n$,并把 $G_0$ 换成 Matsubara $\mathcal{G}_0$.
+本书与图~\ref{fig:feynman-blocks}、第~\ref{ch:hf-dft}~章交换积分一律采用库仑线因子 $-v_{\bq}$（$v_{\bq}=4\pi e^2/q^2$）,把总体的 $\ii$ 因子放在传播子与圈积分的定义里.部分教材（如某些量子场论习惯）把库仑线写成 $-\ii v_{\bq}$ 并同时调整 $G_0$ 的 $\ii$；两种写法在最终谱函数非负的前提下等价,切勿混用.有限温把 $\int\mathrm{d}\omega/2\pi$ 换成 $\beta^{-1}\sum_n$,并把 $G_0$ 换成 Matsubara $\mathcal{G}_0$.
 
 \subsection{连锁集群与连通图}
 

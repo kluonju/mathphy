@@ -2,30 +2,97 @@
 \idx{交换作用}{jiaohuazuoyong}
 \idx{关联作用}{guanlianzuoyong}
 \idx{交换孔}{jiaohuakong}
+\idx{关联孔}{guanliankong}
+\idx{对关联函数}{duiguanlian}
 
-\subsection{对关联函数与交换孔}
+\subsection{对关联函数}
 
-定义自旋分辨对关联函数 $g_{\sigma\sigma'}(\br,\brp)$（均匀体系依赖 $|\br-\brp|$）使得找到两个电子的联合概率与 $n_\sigma n_{\sigma'}g$ 成正比.泡利原理迫使
+考察在 $\br$ 找到自旋 $\sigma$ 电子、同时在 $\br'$ 找到自旋 $\sigma'$ 电子的联合概率.对 $N$ 电子归一化波函数,定义自旋分辨对密度
 \begin{equation}
-  g_{\sigma\sigma}(r\to0)=0
-  \quad\text{（同自旋）}.
+  n_{2,\sigma\sigma'}(\br,\br')
+  =N(N-1)
+  \int
+  \bigl|\Psi\bigr|^2
+  \,\mathrm{d}(\text{其余变量})
 \end{equation}
-同自旋电子在短距被排开,等效于每个电子周围出现一个电荷亏空——\term{交换孔}{jiaohuakong}.HF 的交换能正是该孔与电子的静电相互作用能.
-
-对均匀电子气,HF 给出的同自旋 $g$ 可显式写出；其积分满足
+（费米子情形按自旋投影理解）.对关联函数 $g_{\sigma\sigma'}$ 由
 \begin{equation}
-  n\int\mathrm{d}^3r\,\bigl[g_{\sigma\sigma}(r)-1\bigr]=-1,
+  n_{2,\sigma\sigma'}(\br,\br')
+  =n_\sigma(\br)\,n_{\sigma'}(\br')\,g_{\sigma\sigma'}(\br,\br')
 \end{equation}
-即孔恰好屏蔽掉一个同自旋电子的电荷（在该自旋通道）.
+定义.若电子完全独立,$g=1$；排斥使 $g<1$,吸引（如有效声子媒介）可使 $g>1$.均匀顺磁体系中 $g=g_{\sigma\sigma'}(|\br-\br'|)$,$n_\uparrow=n_\downarrow=n/2$.
 
-\subsection{关联：定义与量级}
+\textbf{交换关联孔.}固定一个处于 $\br$ 的电子,其周围相对均匀的密度亏空（或堆积）为
+\begin{equation}
+  n_{\mathrm{xc}}(\br,\br')
+  =n(\br')\bigl[g(\br,\br')-1\bigr],
+\end{equation}
+其中 $g$ 取适当自旋平均.电荷守恒（归一化）要求
+\begin{equation}
+  \int\mathrm{d}^3r'\,n_{\mathrm{xc}}(\br,\br')=-1:
+  \label{eq:xc_hole_sum}
+\end{equation}
+孔恰好屏蔽掉``被固定的那一个电子''所携带的单位电荷.这是理解交换能、关联能与 LDA 何以可用的关键求和规则.
 
-定义关联能
+\begin{figure}[htb]
+  \centering
+  \input{tikz/xc_hole.tex}
+  \caption{交换关联孔示意：固定位于原点的参考电子后,周围电子密度相对均匀值出现亏空 $n_{\mathrm{xc}}(r)$,并满足 $\int n_{\mathrm{xc}}=-1$.同自旋通道在 $r\to0$ 处因 Pauli 原理必须趋于 $-n_\sigma$（on-top 交换孔）；关联进一步加深异自旋通道的短距孔.}
+  \label{fig:xc-hole}
+\end{figure}
+
+\subsection{交换孔与 Hartree--Fock}
+
+泡利原理迫使同自旋对关联在短距消失：
+\begin{equation}
+  g_{\sigma\sigma}(r\to0)=0.
+\end{equation}
+同自旋电子在短距被排开,等效于每个电子周围出现电荷亏空——\term{交换孔}{jiaohuakong}.对均匀电子气的单一 Slater 行列式（平面波费米海）,同自旋 $g_{\sigma\sigma}(r)$ 可显式写出,其积分满足
+\begin{equation}
+  n_\sigma\int\mathrm{d}^3r\,\bigl[g_{\sigma\sigma}(r)-1\bigr]=-1,
+\end{equation}
+即该自旋通道的孔恰好屏蔽一个同自旋电子.HF 交换能正是该孔与参考电子的静电相互作用能：在均匀气中它给出每粒子交换能
+\begin{equation}
+  \varepsilon_{\mathrm{x}}
+  =-\frac{3}{4}\Bigl(\frac{3}{\pi}\Bigr)^{1/3}e^2 n^{1/3},
+\end{equation}
+与第~\ref{ch:hf-dft}~章前面由自能积分得到的结果一致.
+
+异自旋电子不受 Pauli 直接约束,在纯 HF（单行列式）下 $g_{\uparrow\downarrow}=1$：HF \textbf{完全不包含}异自旋的库仑回避.这是``HF 忽略关联''的最直观表述之一.
+
+\subsection{关联能：定义、分解与量级}
+
+在同一外势下,定义关联能
 \begin{equation}
   E_{\mathrm{c}}
-  =E_{\mathrm{exact}}-E_{\mathrm{HF}}
+  :=E_{\mathrm{exact}}-E_{\mathrm{HF}}.
 \end{equation}
-（同一外势下的基态）.关联包括：异自旋电子的库仑回避、动力学屏蔽、零点等离子涨落等.绝对量上 $|E_{\mathrm{c}}|$ 往往小于 $|E_{\mathrm{x}}|$,但对结合能差、能隙、磁性临界行为可起决定作用.
+等价地,若把精确能量写成 Hartree + 精确交换 + 剩余,则关联是``超出 HF 交换''的全部修正.关联包括但不限于：
+\begin{itemize}
+  \item \textbf{异自旋短距回避}：库仑排斥使 $g_{\uparrow\downarrow}(r\to0)<1$,形成关联孔；
+  \item \textbf{动力学屏蔽}：电荷涨落使有效相互作用变为 $W(q,\omega)$,削弱裸库仑；
+  \item \textbf{集体零点运动}：等离激元等零点能对基态能的贡献；
+  \item \textbf{多体散射与束缚道}：双占据抑制（莫特物理）、配对等.
+\end{itemize}
+
+\textbf{量级.}在典型金属密度（$r_s\sim 2$--$5$）的均匀电子气中,每粒子交换能是若干电子伏量级,关联能绝对值通常更小（约一电子伏或更低量级）,但对如下差分量往往决定性：
+\begin{itemize}
+  \item 原子化能、内聚能、反应能（大项相消后的剩余）；
+  \item 能带宽度与有效质量重整；
+  \item 磁有序、金属--绝缘体边界等相稳定性.
+\end{itemize}
+因此``关联比交换小''并不意味可以忽略关联；HF 对分子解离、半导体带隙、过渡金属氧化物等常常定性失败,根源正在于缺失的关联通道.
+
+\subsection{交换关联能量的孔图像}
+
+由绝热连接（见后文 HK 一节）,精确交换关联能可写为耦合常数平均孔与库仑核的静电作用：
+\begin{equation}
+  E_{\mathrm{xc}}[n]
+  =\frac{e^2}{2}
+  \int\mathrm{d}^3r\,\mathrm{d}^3r'\,
+  \frac{n(\br)\,\bar n_{\mathrm{xc}}(\br,\br')}{|\br-\br'|}.
+\end{equation}
+LDA 的核心假设是：用\textbf{与当地密度相同的均匀气}的孔 $\bar n_{\mathrm{xc}}^{\mathrm{unif}}(n(\br);|\br-\br'|)$ 去替换真实的非均匀孔.由于孔受求和规则 \eqref{eq:xc_hole_sum} 与短距（on-top）行为强烈约束,即使孔的形状被局域近似得并不完美,积分出的 $E_{\mathrm{xc}}$ 仍可能相当准确——这是 Kohn 强调 LDA``出人意料地成功''的物理原因~\cite{kohn1999}.
 
 \subsection{三种语言的对照}
 
@@ -34,7 +101,7 @@
 \hline
 语言 & 交换 / 关联如何出现\\
 \hline
-波函数 & 单行列式含交换；多组态/CI 含关联\\
+波函数 & 单行列式含交换；多组态/CI/耦联簇含关联\\
 图技术 & 一阶 HF 自能；更高阶与屏蔽气泡/梯子为关联\\
 DFT & 二者打包进 $E_{\mathrm{xc}}[n]$,靠近似泛函\\
 \hline
@@ -42,5 +109,9 @@ DFT & 二者打包进 $E_{\mathrm{xc}}[n]$,靠近似泛函\\
 \end{center}
 
 \begin{example}[氦原子]
-空间对称的自旋单态基态没有“同自旋交换孔”,但异自旋关联仍显著降低能量.HF 已给出合理的第一近似,精确值需要关联（如 Hylleraas 展开）.
+空间对称的自旋单态基态没有``同自旋交换孔'',但异自旋关联仍显著降低能量.HF 已给出合理的第一近似,精确值需要关联（如 Hylleraas 展开）.金属中的关联还包含屏蔽与等离子零点贡献,与原子的短距关联互补.
 \end{example}
+
+\begin{note}
+课堂宜反复问：这个近似保留了哪条孔的求和规则？丢失了哪条通道（异自旋 / 动力学 / 长程色散）？HF、RPA、LDA 的失败模式往往能从``孔或通道缺了什么''一句话点破.
+\end{note}

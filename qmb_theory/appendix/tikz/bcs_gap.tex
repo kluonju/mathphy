@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+\begin{axis}[
+  width=8.2cm, height=5.0cm,
+  xlabel={$T/T_c$}, ylabel={$\Delta(T)/\Delta(0)$},
+  xmin=0, xmax=1.02, ymin=0, ymax=1.15,
+  grid=both, grid style={gray!20},
+]
+% Smooth order-parameter-like curve vanishing at Tc
+\addplot[thick, blue!70!black, domain=0:1, samples=100]
+  {x>=1 ? 0 : tanh(1.74*sqrt((1-x)/(1+x))*(1+0.3*(1-x))) };
+\addplot[dashed, gray] coordinates {(0,1) (1,1)};
+\addplot[dashed, gray] coordinates {(1,0) (1,1.1)};
+\end{axis}
+\end{tikzpicture}

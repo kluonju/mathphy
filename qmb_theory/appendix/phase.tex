@@ -7,182 +7,159 @@
 \end{flushright}
 
 \begin{introduction}
-\item Landau 相变概要
-\item 玻色--爱因斯坦凝聚
-\item 声子媒介有效相互作用
-\item 超导与 BCS 图像
+\item Landau 自由能：二级与一级
+\item Goldstone 模与 SSB
+\item 平均场 vs 涨落（Ginzburg）
+\item 理想 BEC 与 Bogoliubov 理论
+\item BCS：约化哈密顿量、能隙与凝聚能
+\item Eliashberg / Anderson--Higgs 提要
 \end{introduction}
 
-本章选读材料整理自旧稿第 8 章.正课时间有限,配对与 SSB 仅作导引；细节见~\cite{mahan2008,fabrizio2022,gross1991}.
+正课时间有限,配对与 SSB 作选读加深.声子媒介吸引的完整二阶推导见第~\ref{ch:secondquant}~章；此处只引用结果进入 Cooper/BCS.参考~\cite{mahan2008,fabrizio2022,gross1991}.
 
-\section{相变的一般理论}
+\section{Landau 自由能}
 
-\subsection{序参量与 Landau 自由能}
+\subsection{二级相变}
 
-连续相变附近，用序参量 $\eta$ 展开自由能密度（对称性允许的项）
+连续相变附近,用序参量 $\eta$ 展开自由能密度（只保留对称性允许的项）
 \begin{equation}
   f(\eta,T)
   =f_0
   +a(T)\eta^2
-  +b\eta^4
+  +\frac{b}{2}\eta^4
   +\cdots
   -h\eta,
 \end{equation}
-其中 $a(T)\approx a'(T-T_c)$，$b>0$。$h=0$ 时，$T>T_c$ 有唯一极小 $\eta=0$；$T<T_c$ 出现非零极小
+其中 $a(T)\approx a'(T-T_c)$,$b>0$.$h=0$ 时：
+\begin{itemize}
+  \item $T>T_c$（$a>0$）：唯一极小 $\eta=0$；
+  \item $T<T_c$（$a<0$）：非零极小
+  \begin{equation}
+    \eta_0=\pm\sqrt{-a/b},
+    \qquad
+    f_{\min}=f_0-\frac{a^2}{2b}.
+  \end{equation}
+\end{itemize}
+对称性自发破缺：微观哈密顿量仍对称,基态却选择了 $\pm\eta_0$ 之一.
+
+\begin{example}[二级相变的序参量]
+由 $\partial f/\partial\eta=2a\eta+2b\eta^3=0$（$h=0$）,得 $\eta=0$ 或 $\eta^2=-a/b$.当 $a<0$ 时非零根为极小,故 $\eta_0=\pm\sqrt{-a/b}$.代入 $f$ 得凝结能量密度相对对称态降低 $a^2/(2b)$.
+\end{example}
+
+\begin{figure}[htb]
+  \centering
+  \input{tikz/landau_potential.tex}
+  \caption{Landau 自由能示意：高温单阱；低温双阱,对称性破缺.}
+  \label{fig:landau-potential}
+\end{figure}
+
+对 $\eta$ 的二次展开给出回复力 $\propto |a|$；空间梯度项 $\frac{c}{2}|\nabla\eta|^2$ 使关联长度 $\xi=\sqrt{c/|a|}$ 在 $T_c$ 发散.
+
+\subsection{一级相变}
+
+若对称性允许立方项 $c\eta^3$,或四次系数 $b$ 可变号而需六次项稳定,则自由能可出现\textbf{两个局域极小}在某温度交换全局地位：序参量跳跃、潜热非零——一级相变.气液相变在提升对称性后与 Ising 普适类相联系,但有外场/密度轴的一级线与临界点.
+
+\subsection{Goldstone 模}
+
+连续对称性（如 $U(1)$ 相位）破缺后,沿简并真空流形的切向涨落能量可任意低：存在 gapless 的 \term{Goldstone}{Goldstone} 模.设序参量 $\psi=|\psi|e^{\mathrm{i}\theta}$,振幅有质量隙 $\propto|a|$,相位有效拉氏密度在长波为
 \begin{equation}
-  \eta_0=\pm\sqrt{-a/(2b)},
+  \mathcal{L}_\theta
+  \sim
+  \frac{\rho_s}{2}(\nabla\theta)^2
+  -\frac{\chi}{2}(\partial_t\theta)^2,
 \end{equation}
-对称性自发破缺。外场 $h$ 挑出方向并抹平奇异性。
+从而 $\omega=c|\mathbf{q}|$.超流/超导的相位模、磁体的自旋波皆属此类.规范场存在时,$\nabla\theta$ 被协变导数取代,Goldstone 模可被``吃掉''（Anderson--Higgs）,集体模获得质量隙.
 
-\subsection{平均场与涨落}
 
-平均场忽略空间涨落，给出经典临界指数。计入涨落后，引入 Ginzburg 判据：存在临界区，其中平均场失效，需用重整化群。下临界维数以下，涨落可完全破坏有序（如 1D Ising、$d\le2$ 的连续对称性与 Mermin--Wagner）。
+\section{平均场与 Ginzburg 判据}
 
-\subsection{一级与二级}
+平均场忽略空间涨落,给出经典临界指数.把涨落写为 $\eta=\eta_0+\delta\eta$,在高斯层积分,涨落方均与 $\int\mathrm{d}^d q/(q^2+\xi^{-2})$ 同阶.Ginzburg 判据指出：存在临界区 $|T-T_c|/T_c\lesssim Gi$,其内平均场失效,需用重整化群.下临界维数以下,涨落可完全破坏有序（1D Ising；$d\le2$ 的连续对称性与 Mermin--Wagner）.
 
-自由能中若允许 $\eta^3$ 项或 $b$ 变号，可出现一级相变（潜热、序参量跳跃）。气液临界点与铁磁临界点在对称性提升后同属一类普适类。
+\section{玻色--爱因斯坦凝聚与 Bogoliubov 理论}
 
-\section{玻色--爱因斯坦凝聚与超流}
-
-\subsection{理想玻色气的 BEC}
+\subsection{理想玻色气}
 
 三维理想玻色气在
 \begin{equation}
   T_c
-  =\frac{2\pi\hbar^2}{mk_B}
+  =\frac{2\pi\hbar^2}{m k_B}
   \Bigl(\frac{n}{\zeta(3/2)}\Bigr)^{2/3}
 \end{equation}
-发生动量 $\mathbf{k}=0$ 态的宏观占据：$n_0/n>0$。这是 $U(1)$ 相位对称性破缺的最简实现（严格说理想气需小心处理）。
+发生 $\mathbf{k}=0$ 宏观占据：$n_0/n=1-(T/T_c)^{3/2}$（$T<T_c$）.这是 $U(1)$ 相位对称性破缺的最简舞台（理想气的严格处理需谨慎）.
 
-\subsection{弱相互作用：Bogoliubov 理论}
+\subsection{弱相互作用：Bogoliubov 谱的推导}
 
-接触相互作用 $g$ 下，凝聚体密度 $\rho_c$，对涨落做 Bogoliubov 变换
+接触相互作用 $g>0$,哈密顿量
 \begin{equation}
-  \begin{pmatrix}\psi_{\mathbf{k}}\\\psi_{-\mathbf{k}}^\dagger\end{pmatrix}
-  =
-  \begin{pmatrix}u_k&v_k^*\\v_k&u_k^*\end{pmatrix}
-  \begin{pmatrix}\varphi_{\mathbf{k}}\\\varphi_{-\mathbf{k}}^\dagger\end{pmatrix},
-  \qquad
-  |u|^2-|v|^2=1,
-\end{equation}
-对角化后得到色散
-\begin{equation}
-  E_k
-  =\sqrt{
-  \varepsilon_k(\varepsilon_k+2g\rho_c)
-  },
+  H
+  =\sum_{\mathbf{k}}\varepsilon_k a_{\mathbf{k}}^\dagger a_{\mathbf{k}}
+  +\frac{g}{2V}
+  \sum_{\mathbf{k},\mathbf{k}',\mathbf{q}}
+  a_{\mathbf{k}+\mathbf{q}}^\dagger a_{\mathbf{k}'-\mathbf{q}}^\dagger
+  a_{\mathbf{k}'}a_{\mathbf{k}},
   \qquad
   \varepsilon_k=\frac{\hbar^2k^2}{2m}.
 \end{equation}
-长波 $E_k\approx \hbar c |k|$，$c=\sqrt{g\rho_c/m}$ 为声速——这是超流临界速度的微观起源之一（Landau 判据）。
-
-\subsection{超流性}
-
-超流密度 $\rho_s$ 刻画对相位梯度的刚性响应。二维有限温下由 BKT 机制通过涡旋解离破坏超流，而非简单的 $n_0\to0$。
-
-\section{声子介导的有效相互作用}
-
-Gross 第 13 章用二阶微扰，从电--声哈密顿量逐步导出电子之间的有效相互作用；在费米面附近可为吸引，从而触发 Cooper 不稳定性。
-
-\subsection{模型}
-
-取
+凝聚体 $a_0\approx\sqrt{N_0}\,e^{\mathrm{i}\theta}$（$c$ 数）.只保留含两条凝聚线的项,对涨落 $a_{\mathbf{k}}(\mathbf{k}\neq0)$ 得到二次型
 \begin{equation}
-  H
-  =H_{\mathrm{el}}+H_{\mathrm{ph}}+H_{\mathrm{ep}},
+  H^{(2)}
+  =\sum_{\mathbf{k}\neq0}
+  \Bigl[
+  (\varepsilon_k+gn_0)a_{\mathbf{k}}^\dagger a_{\mathbf{k}}
+  +\frac{gn_0}{2}
+  \bigl(a_{\mathbf{k}}^\dagger a_{-\mathbf{k}}^\dagger
+  +a_{\mathbf{k}}a_{-\mathbf{k}}\bigr)
+  \Bigr].
 \end{equation}
-其中 $H_{\mathrm{ep}}=\sum_{\mathbf{k}\mathbf{q}\sigma}M_{\mathbf{q}}
-c_{\mathbf{k}+\mathbf{q}\sigma}^\dagger c_{\mathbf{k}\sigma}
-(a_{\mathbf{q}}+a_{-\mathbf{q}}^\dagger)$（Fr\"ohlich；$|M_{\mathbf{q}}|^2$ 即前文 $|V_{\mathbf{q}}|^2$）。无扰真空取为无声子、电子占据给定组态。
-
-\subsection{单电子自能（二阶）}
-
-对状态 $|\mathbf{k}\sigma\rangle=c_{\mathbf{k}\sigma}^\dagger|\mathrm{vac}\rangle$，中间态为发射一个 $(\mathbf{q})$ 声子后电子到 $\mathbf{k}+\mathbf{q}$：
+这是标准的带反常项的二次型.Bogoliubov 变换
 \begin{equation}
-  |\mathrm{int}\rangle
-  =a_{\mathbf{q}}^\dagger c_{\mathbf{k}+\mathbf{q}\sigma}^\dagger|\mathrm{vac}\rangle,
+  a_{\mathbf{k}}=u_k b_{\mathbf{k}}+v_k b_{-\mathbf{k}}^\dagger,
   \qquad
-  E_{\mathrm{int}}
-  =\xi_{\mathbf{k}+\mathbf{q}}+\omega_{\mathbf{q}}.
+  |u_k|^2-|v_k|^2=1
 \end{equation}
-二阶能量移动
+对角化条件给出
 \begin{equation}
-  (\Delta E)^{(2)}_{\mathbf{k}}
-  =\sum_{\mathbf{q}}
-  \frac{|M_{\mathbf{q}}|^2}
-  {\xi_{\mathbf{k}}-(\xi_{\mathbf{k}+\mathbf{q}}+\omega_{\mathbf{q}})}.
-\label{eq:polaron_shift}
+  E_k
+  =\sqrt{\varepsilon_k(\varepsilon_k+2g n_0)},
+  \qquad
+  u_k^2,v_k^2
+  =\frac{\varepsilon_k+gn_0}{2E_k}\pm\frac12.
+  \label{eq:bogoliubov_Ek}
 \end{equation}
-这重整化单电子色散（极化子移动）。吸收声子的过程对 $T=0$ 真空不贡献（无热声子）。
+长波 $E_k\approx \hbar c_s k$,$c_s=\sqrt{gn_0/m}$——声子型 Goldstone 模,也是 Landau 超流临界速度的微观来源之一.
 
-\subsection{两电子：交换声子}
+\begin{figure}[htb]
+  \centering
+  \input{tikz/bogoliubov_spectrum.tex}
+  \caption{Bogoliubov 色散：长波线性（声速）,短波回到自由粒子抛物线.}
+  \label{fig:bogoliubov}
+\end{figure}
 
-对 $|\mathbf{k}\sigma,\mathbf{k}'\sigma'\rangle$，除各自 \eqref{eq:polaron_shift} 外，还有交叉中间态：一个电子发射 $\mathbf{q}$、另一个吸收。矩阵元非零要求动量匹配。该交叉项可改写为对有效势的一阶贡献：
+超流密度 $\rho_s$ 刻画对相位梯度的刚性响应.二维有限温由 BKT 涡旋解离破坏超流.
+
+\section{从吸引到 Cooper 不稳定性}
+
+第~\ref{ch:secondquant}~章给出声子媒介
 \begin{equation}
-\begin{aligned}
-  &\langle\mathbf{k}+\mathbf{q},\mathbf{k}'-\mathbf{q}|
-  V_{\mathrm{eff}}|
-  \mathbf{k},\mathbf{k}'\rangle\\
-  &\quad=
-  |M_{\mathbf{q}}|^2
-  \Biggl[
-  \frac{1}{\xi_{\mathbf{k}}-(\xi_{\mathbf{k}+\mathbf{q}}+\omega_{\mathbf{q}})}
-  +\frac{1}{\xi_{\mathbf{k}'}-(\xi_{\mathbf{k}'-\mathbf{q}}+\omega_{\mathbf{q}})}
-  \Biggr].
-\end{aligned}
+  V_{\mathrm{eff}}(q,\omega)
+  =\frac{2|M_q|^2\omega_q}{\omega^2-\omega_q^2+\mathrm{i}0^+},
 \end{equation}
-若能量转移记为 $\omega$（把时间依赖/推迟结构恢复），并取两电子都在费米面附近，则合并为
+在 $|\omega|<\omega_q$ 为吸引.费米海上放一对 $(\mathbf{k}\uparrow,-\mathbf{k}\downarrow)$,若壳层内吸引为 $-V$,Cooper 方程
 \begin{equation}
-  V_{\mathrm{eff}}(\mathbf{q},\omega)
-  =\frac{2|M_{\mathbf{q}}|^2\omega_{\mathbf{q}}}
-  {\omega^2-\omega_{\mathbf{q}}^2}.
-\label{eq:Veff_ph_app}
+  1=V\sum_{\mathbf{k}}'\frac{1}{2|\xi_{\mathbf{k}}|-E}
 \end{equation}
-（与用声子传播子 $\mathcal{D}(\mathbf{q},\omega)$ 写出的 $-|M|^2\mathcal{D}$ 同构。）当 $|\omega|<\omega_{\mathbf{q}}$ 时 $V_{\mathrm{eff}}<0$：\textbf{延迟吸引}。恰在 $\varepsilon_F$ 上、$\omega\to0$ 时
+因对数发散而给出
 \begin{equation}
-  V_{\mathrm{eff}}(\mathbf{q},0)
-  =-\frac{2|M_{\mathbf{q}}|^2}{\omega_{\mathbf{q}}}.
+  E\approx-2\omega_c\exp\bigl(-2/N(0)V\bigr)<0.
 \end{equation}
+\textbf{任意弱}吸引使费米海不稳定——与真空束缚需临界强度不同.
 
-\subsection{与库仑的竞争}
+\input{portraits_bcs.tex}
 
-总有效相互作用 $\approx v_{\mathbf{q}}/\varepsilon(\mathbf{q},\omega)+V_{\mathrm{eff}}$。静态库仑被屏蔽后仍偏排斥，但在 Debye 窗口 $|\omega|\lesssim\omega_D$ 内声子吸引可占优，从而 $N(0)|V|>0$ 的 BCS 参数。Eliashberg 保留完整 $\omega$ 依赖而不用瞬时 $V$。
+\section{BCS 理论：完整平均场推导}
 
-\subsection{吸引不等于真空束缚}
+\subsection{约化哈密顿量与平均场}
 
-三维势阱中，吸引势须超过临界强度才形成双体束缚态。费米海上的 Cooper 问题不同：费米海的 Pauli 阻塞使散射振幅出现 $\ln$ 发散，\textbf{任意弱}吸引都产生不稳定性。因此“声子给出 $V_{\mathrm{eff}}<0$”只是必要条件；超导性来自 Cooper 对数，而非真空中的双电子束缚。
-
-\section{超导}
-
-传统超导的微观理论把 Mahan 的电声自能与配对通道结合起来。本节给出 Cooper 不稳定性、BCS 能隙方程的推导，以及 Eliashberg 方程的结构。
-
-\subsection{Cooper 不稳定性}
-
-费米海 $|F\rangle$ 上放一对 $(\mathbf{k}\uparrow,-\mathbf{k}\downarrow)$，试探态
-\begin{equation}
-  |\Psi\rangle
-  =\sum_{\mathbf{k}}'
-  \varphi_{\mathbf{k}}
-  c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger
-  |F\rangle.
-\end{equation}
-若有效相互作用在壳层 $|\xi_{\mathbf{k}}|<\omega_c$ 内为吸引 $-V$，Schrödinger 方程给出
-\begin{equation}
-  1
-  =V\sum_{\mathbf{k}}'
-  \frac{1}{2|\xi_{\mathbf{k}}|-E}.
-\end{equation}
-二维/三维对数发散迫使 $E<0$ 的束缚解：
-\begin{equation}
-  E
-  \approx
-  -2\omega_c\exp\bigl(-2/N(0)V\bigr).
-\end{equation}
-任意弱吸引都使费米海不稳定——这是 Cooper 问题。声子提供的 $V_{\mathrm{eff}}(\omega)=|M|^2\mathcal{D}(\omega)$ 在 $|\omega|<\omega_D$ 为负，从而给出 $\omega_c\sim\omega_D$。
-
-\subsection{BCS 平均场：从约化哈密顿量出发}
-
-约化配对哈密顿量
 \begin{equation}
   H
   =\sum_{\mathbf{k}\sigma}\xi_{\mathbf{k}}c_{\mathbf{k}\sigma}^\dagger c_{\mathbf{k}\sigma}
@@ -191,88 +168,138 @@ c_{\mathbf{k}+\mathbf{q}\sigma}^\dagger c_{\mathbf{k}\sigma}
   c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger
   c_{-\mathbf{k}'\downarrow}c_{\mathbf{k}'\uparrow}.
 \end{equation}
-平均场 $\Delta_{\mathbf{k}}=\sum_{\mathbf{k}'}V_{\mathbf{k}\mathbf{k}'}\langle c_{-\mathbf{k}'\downarrow}c_{\mathbf{k}'\uparrow}\rangle$，
+定义
 \begin{equation}
-  H_{\mathrm{MF}}
-  =\sum_{\mathbf{k}\sigma}\xi_{\mathbf{k}}c^\dagger c
-  +\sum_{\mathbf{k}}
-  \bigl(
-  \Delta_{\mathbf{k}}c_{\mathbf{k}\uparrow}^\dagger c_{-\mathbf{k}\downarrow}^\dagger
-  +\mathrm{h.c.}
-  \bigr)
-  +\mathrm{const}.
+  \Delta_{\mathbf{k}}
+  =-\sum_{\mathbf{k}'}V_{\mathbf{k}\mathbf{k}'}
+  \langle c_{-\mathbf{k}'\downarrow}c_{\mathbf{k}'\uparrow}\rangle,
 \end{equation}
-Bogoliubov 变换
+并作平均场解耦（忽略涨落）.Bogoliubov 变换
 \begin{equation}
   \gamma_{\mathbf{k}\uparrow}
   =u_{\mathbf{k}}c_{\mathbf{k}\uparrow}-v_{\mathbf{k}}c_{-\mathbf{k}\downarrow}^\dagger,
   \qquad
-  |u|^2+|v|^2=1,
+  |u_{\mathbf{k}}|^2+|v_{\mathbf{k}}|^2=1
 \end{equation}
-对角化条件
+使二次型对角,本征能量与相干因子
 \begin{equation}
-  E_{\mathbf{k}}
-  =\sqrt{\xi_{\mathbf{k}}^2+|\Delta_{\mathbf{k}}|^2},
+  E_{\mathbf{k}}=\sqrt{\xi_{\mathbf{k}}^2+|\Delta_{\mathbf{k}}|^2},
   \qquad
   |v_{\mathbf{k}}|^2
-  =\frac12\Bigl(1-\frac{\xi_{\mathbf{k}}}{E_{\mathbf{k}}}\Bigr).
+  =\frac12\Bigl(1-\frac{\xi_{\mathbf{k}}}{E_{\mathbf{k}}}\Bigr),
+  \quad
+  |u_{\mathbf{k}}|^2=1-|v_{\mathbf{k}}|^2.
 \end{equation}
-自洽
+
+\subsection{能隙方程与 $T=0$}
+
+自洽给出
 \begin{equation}
   \Delta_{\mathbf{k}}
   =-\sum_{\mathbf{k}'}
   V_{\mathbf{k}\mathbf{k}'}
   \frac{\Delta_{\mathbf{k}'}}{2E_{\mathbf{k}'}}
   \tanh\frac{\beta E_{\mathbf{k}'}}{2}.
-\label{eq:gap}
+  \label{eq:gap}
 \end{equation}
-接触吸引 $V_{\mathbf{k}\mathbf{k}'}=-V\theta(\omega_c-|\xi|)\theta(\omega_c-|\xi'|)$ 时 $\Delta$ 与 $\mathbf{k}$ 无关，
+接触吸引 $V_{\mathbf{k}\mathbf{k}'}=-V\,\theta(\omega_c-|\xi|)\theta(\omega_c-|\xi'|)$ 时 $\Delta$ 与 $\mathbf{k}$ 无关,
 \begin{equation}
   1
   =\frac{N(0)V}{2}
   \int_{-\omega_c}^{\omega_c}
   \mathrm{d}\xi\,
-  \frac{\tanh(\beta E/2)}{E}.
+  \frac{\tanh(\beta E/2)}{E},
+  \qquad
+  E=\sqrt{\xi^2+\Delta^2}.
 \end{equation}
-$T_c$ 由 $\Delta\to0$ 给出
+$T_c$（$\Delta\to0$）：
 \begin{equation}
-  k_BT_c
-  \approx 1.13\,\omega_c\,e^{-1/N(0)V}.
+  k_B T_c\approx 1.13\,\omega_c\,e^{-1/N(0)V}.
 \end{equation}
-零温 $\Delta(0)\approx1.76\,k_BT_c$。比热跳跃、超声衰减、NMR 与隧道谱均由 $E_{\mathbf{k}}$ 的相空间决定。
+零温：
+\begin{equation}
+  \Delta(0)\approx 2\omega_c\,e^{-1/N(0)V}
+  \approx 1.76\,k_B T_c.
+\end{equation}
 
-\subsection{Eliashberg 方程（结构）}
+\begin{figure}[htb]
+  \centering
+  \input{tikz/bcs_gap.tex}
+  \caption{弱耦合 BCS 能隙 $\Delta(T)$ 示意（定性曲线）.}
+  \label{fig:bcs-gap}
+\end{figure}
 
-保留声子动力学与 $\lambda$，自能成为 $2\times2$ Nambu 矩阵。费米面平均后，
+\subsection{零温能隙方程的积分}
+
+$T=0$、弱耦合时 $\tanh\to1$,能隙方程化为
+\begin{equation}
+  \frac{1}{N(0)V}
+  =\int_0^{\omega_c}
+  \frac{\mathrm{d}\xi}{\sqrt{\xi^2+\Delta^2}}
+  =\mathrm{arcsinh}\frac{\omega_c}{\Delta}.
+\end{equation}
+当 $\omega_c\gg\Delta$ 时 $\mathrm{arcsinh}(\omega_c/\Delta)\approx\ln(2\omega_c/\Delta)$,故
+\begin{equation}
+  \Delta(0)=2\omega_c\,e^{-1/N(0)V}.
+\end{equation}
+与 $T_c$ 公式比较即得 $\Delta(0)/k_BT_c\approx 1.76$.相干因子 $|u|^2,|v|^2$ 决定隧道与超声矩阵元：在能隙边沿出现相干峰或相反的相干因子组合.
+
+
+\begin{table}[htb]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+弱耦合 BCS 量 & 理论值 & 备注 \\
+\midrule
+$2\Delta(0)/k_B T_c$ & $3.52$ & 由 $\Delta(0)\approx1.76\,k_BT_c$ \\
+$(C_s-C_n)/C_n|_{T_c}$ & $1.43$ & $=12/(7\zeta(3))$ \\
+\bottomrule
+\end{tabular}
+\caption{弱耦合 BCS 的经典无量纲比值（理论结果，见 Bardeen--Cooper--Schrieffer 原初理论~\cite{bardeen1957} 与标准教材推导）.实验上许多传统超导体接近该值；强耦合/非常规配对会显著偏离.}
+\label{fig:bcs-numbers}
+\end{table}
+
+\begin{example}[弱耦合 BCS 的 $\Delta(0)/T_c$]
+由 $\Delta(0)=2\omega_c e^{-1/N(0)V}$ 与 $k_BT_c\approx1.13\omega_c e^{-1/N(0)V}$,相除得 $\Delta(0)/(k_BT_c)\approx2/1.13\approx1.76$.该比值是弱耦合 BCS 的经典检验量之一.
+\end{example}
+
+\subsection{凝聚能（$T=0$）}
+
+相对正常态,冷凝使能量降低.对弱耦合 BCS,
+\begin{equation}
+  E_s-E_n
+  =-\frac12 N(0)\Delta(0)^2
+  \quad\text{（每单位体积量级）}.
+\end{equation}
+也可由占据因子 $|v_k|^2$ 与 $E_k$ 相对 $\xi_k$ 的差直接积分得到同一标度.比热跳跃、超声衰减、NMR 与隧道谱由 $E_k$ 的相空间决定.
+
+\section{Eliashberg 与 Anderson--Higgs（提要）}
+
+保留声子动力学时,自能成为 Nambu $2\times2$ 矩阵,费米面平均后得到 Eliashberg 方程组（结构）：
 \begin{equation}
 \begin{aligned}
-  Z(\mathrm{i}\omega_n)\mathrm{i}\omega_n
+  Z_n\mathrm{i}\omega_n
   &=\mathrm{i}\omega_n
   +\pi T\sum_m
   \lambda(n-m)
   \frac{\omega_m Z_m}{\sqrt{(Z_m\omega_m)^2+\Delta_m^2}},\\
-  \Delta(\mathrm{i}\omega_n)Z_n
+  \Delta_n Z_n
   &=\pi T\sum_m
   \bigl[\lambda(n-m)-\mu^*\bigr]
   \frac{\Delta_m}{\sqrt{(Z_m\omega_m)^2+\Delta_m^2}},
 \end{aligned}
-\label{eq:eliashberg}
 \end{equation}
-$\lambda(n)=\int\mathrm{d}\omega\,\alpha^2F(\omega)\,2\omega/(\omega^2+\nu_n^2)$，$\mu^*$ 为 Coulomb 赝势。弱耦合、Einstein 谱时回到 BCS，且 $\omega_c\to\omega_D$、$N(0)V\to\lambda-\mu^*$。Migdal 定理保证忽略顶点后该方程组在 $\lambda\lesssim 1$ 仍然可靠。
+$\lambda(n)$ 由 $\alpha^2F(\omega)$ 决定,$\mu^*$ 为 Coulomb 赝势.弱耦合 Einstein 谱回到 BCS.Migdal 定理说明忽略顶点修正在 $\lambda\lesssim1$ 往往可靠.
 
-\subsection{有效理论与 Anderson--Higgs}
+相位 $\theta$ 与电磁场耦合后,Goldstone 模被规范场吃掉,光子获得质量——Anderson--Higgs,宏观对应 Meissner 效应与伦敦深度
+\begin{equation}
+  \lambda_L=\sqrt{\frac{m^* c^2}{4\pi n_s e^2}}.
+\end{equation}
+$T_c$ 附近的 Ginzburg--Landau 自由能可由能隙方程的梯度展开得到.
 
-相位 $\theta$ 的有效作用量与电磁场耦合后，Goldstone 模被“吃掉”，光子获得质量——Anderson--Higgs 机制，宏观上对应 Meissner 效应与伦敦穿透深度
-\begin{equation}
-  \lambda_L
-  =\sqrt{\frac{m^*c^2}{4\pi n_s e^2}}.
-\end{equation}
-Ginzburg--Landau 自由能
-\begin{equation}
-  f
-  =a|\psi|^2+b|\psi|^4
-  +\frac{1}{2m^*}
-  \bigl|(-\mathrm{i}\hbar\nabla-e^*\mathbf{A})\psi\bigr|^2
-  +\frac{B^2}{2\mu_0}
-\end{equation}
-可在 $T_c$ 附近由 \eqref{eq:gap} 的梯度展开得到。
+\begin{note}
+本章重点是把 Landau、Bogoliubov、BCS 三条线推到可算.电声 $V_{\mathrm{eff}}$ 不在此重复推导；配对不稳定性从引用该结果开始.
+\end{note}
+
+\input{exercises_phase.tex}

@@ -1,24 +1,86 @@
 \section{周期性微扰}
+\idx{周期性微扰}{zhouqixingweirao}
+\idx{功率耗散}{gonglhao}
 
-\subsection{单色驱动}
+实验上的光吸收、交流电导、EELS 等,驱动的外场几乎总是单色（或窄频）驱动.本节把一般 Kubo 公式落到 $e^{-\mathrm{i}\omega t}$ 语言,并说明吸收功率与 $\Im\chi$ 的关系.
 
-设
+\subsection{单色驱动与复振幅约定}
+
+设力学量 $A$ 耦合的外力为实值单色场
 \begin{equation}
-  F(\br,t)
-  =F_{\bq}\,e^{\ii(\bq\cdot\br-\omega t)}
-  +\mathrm{c.c.}.
+  F(t)
+  =\mathrm{Re}\bigl[F(\omega)\,e^{-\mathrm{i}\omega t}\bigr]
+  =\frac12
+  \Bigl(
+  F(\omega)\,e^{-\mathrm{i}\omega t}
+  +F(-\omega)\,e^{\mathrm{i}\omega t}
+  \Bigr),
 \end{equation}
-线性级下诱导期望值以同频振荡：
+其中 $F(-\omega)=F(\omega)^*$ 保证 $F(t)$ 为实.线性级下,诱导期望值亦以同频振荡：
+\begin{equation}
+  \delta\langle B\rangle(t)
+  =\mathrm{Re}\bigl[
+  \chie_{BA}(\omega)\,F(\omega)\,e^{-\mathrm{i}\omega t}
+  \bigr].
+\end{equation}
+若再带空间因子 $e^{\mathrm{i}\bq\cdot\br}$,则
 \begin{equation}
   \delta\langle B\rangle_{\bq,\omega}
-  =\chie_{BA}(\bq,\omega)\,F_{\bq}.
+  =\chie_{BA}(\bq,\omega)\,F_{\bq}(\omega).
 \end{equation}
 光学、EELS、非弹性 X 射线/中子散射等,往往直接探测特定 $(\bq,\omega)$ 的响应.
 
-\subsection{绝热打开因子}
+\subsection{绝热打开因子与 retarded 约定}
 
-为从遥远过去平滑打开微扰,令 $F(t)\to F(t)e^{\eta t}$,$\eta\to0^+$.这等价于 $\omega\to\omega+\ii\eta$,从而唯一挑选 retarded 函数,并避免久期共振的形式发散.
+为从 $t\to-\infty$ 平滑打开微扰并唯一选定因果解,令
+\begin{equation}
+  F(t)\to F(t)\,e^{\eta t},
+  \qquad
+  \eta\to0^+.
+\end{equation}
+在频域这等价于把频率送到上半平面：
+\begin{equation}
+  \omega\to\omega+\mathrm{i}\eta.
+\end{equation}
+于是出现在公式中的 $\chie(\omega)$ 必须取\textbf{推迟}（retarded）响应：它在上半平面解析,实轴上的值由 $\omega+\mathrm{i}0^+$ 极限给出.若不用 $\eta$,久期微扰（精确共振）会导致形式发散；$\eta$ 既是数学正则,也对应极其微弱的耗散.
 
-\subsection{功率耗散}
+\subsection{吸收与功率耗散：完整推导}
 
-外场对体系做功的时间平均功率与响应虚部相关.以电流--电场为例,吸收功率密度 $\propto\Re\sigma(\omega)|E|^2$,而 $\sigma(\omega)$ 由 $\chie_{jj}$ 给出.这与 FDT 一致：虚部同时编码耗散与涨落.
+外力对体系做功的瞬时功率为
+\begin{equation}
+  P(t)
+  =F(t)\,\frac{\mathrm{d}}{\mathrm{d}t}\langle A\rangle(t)
+\end{equation}
+（若哈密顿量耦合写为 $-F(t)A$；差一个符号约定时功率公式随之调整）.在单色驱动下对周期 $T=2\pi/\omega$ 平均.把
+\begin{equation}
+  F(t)=\mathrm{Re}(F_\omega e^{-\mathrm{i}\omega t}),
+  \qquad
+  \delta\langle A\rangle(t)
+  =\mathrm{Re}\bigl(\chie_{AA}(\omega)F_\omega e^{-\mathrm{i}\omega t}\bigr)
+\end{equation}
+代入,利用 $\mathrm{Re}\,z=\frac12(z+z^*)$ 并对应只保留恒定项,得到时间平均功率
+\begin{equation}
+  \overline{P}
+  =-\frac12\omega\,
+  \Im\chie_{AA}(\omega)\,
+  |F_\omega|^2
+  \quad
+  \text{（在 $\chie$ 的标准推迟约定下）}.
+  \label{eq:power_Imchi}
+\end{equation}
+\textbf{要点.}耗散由响应的\textbf{虚部}决定；稳态平均功率非负,要求 $\omega\Im\chie$ 满足相应符号条件（与谱权重正定一致）.
+
+\textbf{电流--电场语言.}若 $F$ 取电场,$A$ 取极化或由电流响应写电导率 $\sigma(\omega)$,则焦耳热密度
+\begin{equation}
+  \overline{p}
+  =\frac12\Re\sigma(\omega)\,|E_\omega|^2.
+\end{equation}
+$\sigma(\omega)$ 可由电流--电流 Kubo 公式得到,并与密度通道通过连续性方程相联系.这与涨落耗散定理一致：平衡涨落的谱决定弱场吸收.
+
+\begin{example}[介电损耗]
+在密度通道,能量损失函数 $-\Im\varepsilon^{-1}(q,\omega)$ 直接进入 EELS 截面.RPA 下 $\varepsilon=1-v_q\chie_0$,损耗峰可来自粒子--空穴连续区或等离激元极点.
+\end{example}
+
+\begin{note}
+课堂检查：写出你所用的哈密顿耦合符号（$-FA$ 还是 $+FA$）,再核对 \eqref{eq:power_Imchi} 的总号；不同教材差一个符号,但``吸收 $\propto\omega\Im\chi$''的结构不变.
+\end{note}

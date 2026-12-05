@@ -1,0 +1,19 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->,thick] (-2.6,0) -- (2.6,0) node[right] {$\eta$};
+  \draw[->,thick] (0,-0.3) -- (0,2.6) node[above] {$f$};
+  % T>Tc
+  \draw[thick, blue!70!black, domain=-2.2:2.2, samples=80]
+    plot (\x, {0.35*\x*\x + 0.08*\x*\x*\x*\x + 0.4});
+  \node[blue!70!black, font=\scriptsize] at (1.7,2.1) {$T>T_c$};
+  % T<Tc
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[->,thick] (-2.6,0) -- (2.6,0) node[right] {$\eta$};
+    \draw[->,thick] (0,-0.3) -- (0,2.6) node[above] {$f$};
+    \draw[thick, red!65!black, domain=-2.2:2.2, samples=100]
+      plot (\x, {-0.55*\x*\x + 0.18*\x*\x*\x*\x + 0.85});
+    \fill[red!65!black] (1.23,0.42) circle (1.3pt);
+    \fill[red!65!black] (-1.23,0.42) circle (1.3pt);
+    \node[red!65!black, font=\scriptsize] at (1.7,2.1) {$T<T_c$};
+    \node[font=\scriptsize] at (0,-0.55) {对称性破缺：$\pm\eta_0$};
+  \end{scope}
+\end{tikzpicture}
