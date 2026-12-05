@@ -1,7 +1,8 @@
 % Standalone cover art for 《量子多体理论》— original TikZ, not from any textbook jacket.
-% Single motif: Fermi sphere with a particle–hole pair. No text or labels on the graphic.
+% Single motif: Fermi sphere with a particle–hole pair, sparse math labels only (no prose).
 \documentclass[border=0pt]{standalone}
 \usepackage{xcolor}
+\usepackage{amsmath}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 
@@ -39,16 +40,35 @@
         \draw[ebstructure!28, line width=0.28pt] (-40,\a) -- (40,\a);
       }
     \end{scope}
+
+    % k_F: radius to the equator (right)
+    \draw[ink, line width=0.7pt, -{Stealth[length=1.8mm]}] (0,0) -- ({0.98*\R},0);
+    \node[font=\footnotesize, text=ink, anchor=west, inner sep=2.4pt]
+      at (\R+0.6, 0) {$k_F$};
+
     % Particle outside the sphere (excited electron)
     \fill[ebsecond] (46,18) circle (3.0);
     \draw[ebsecond!70!black, line width=0.55pt] (46,18) circle (3.0);
     \draw[ebsecond!80!black, line width=0.75pt, -{Stealth[length=2.0mm]}]
       (28,11) -- (42.2,16.4);
+    \node[font=\footnotesize, text=ink, anchor=west, inner sep=2pt]
+      at (50.2,18) {$k{+}q$};
+
     % Hole inside the sphere
     \fill[paper] (-12,-10) circle (2.9);
     \draw[ebmain!75!black, line width=0.95pt] (-12,-10) circle (2.9);
     \draw[ebmain!65!black, line width=0.6pt, densely dashed, -{Stealth[length=1.6mm]}]
       (-4,-4) -- (-9.4,-8.4);
+    \node[font=\footnotesize, text=ink, anchor=north, inner sep=2.2pt]
+      at (-12,-14.2) {$k$};
+
+    % Momentum transfer on the excitation arrow
+    \node[font=\footnotesize, text=ebsecond!60!black, anchor=south, inner sep=1.4pt]
+      at (36.5,16.6) {$q$};
+
+    % One compact particle–hole energy formula, below-left of the sphere
+    \node[font=\small, text=ink!85, anchor=north west, inner sep=0pt]
+      at (-52,-42) {$\omega=\varepsilon_{k+q}-\varepsilon_{k}$};
   \end{scope}
 
   % Thin base accent (sits above elegantbook orange bar)
