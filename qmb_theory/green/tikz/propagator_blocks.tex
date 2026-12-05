@@ -1,0 +1,26 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  % G0
+  \begin{scope}[shift={(0,0)}]
+    \draw[fermi] (0,0) -- (2.2,0);
+    \node[above, font=\scriptsize] at (1.1,0) {$G_0(k)$};
+    \node[below, font=\scriptsize] at (1.1,-0.15) {自由电子线};
+  \end{scope}
+  % v
+  \begin{scope}[shift={(3.2,0)}]
+    \draw[interact] (0,0.7) -- (0,-0.7);
+    \node[right, font=\scriptsize] at (0.1,0) {$-v_q$};
+    \node[below, font=\scriptsize] at (0,-0.85) {库仑线};
+  \end{scope}
+  % phonon
+  \begin{scope}[shift={(5.2,0)}]
+    \draw[phonon] (0,-0.7) -- (0,0.7);
+    \node[right, font=\scriptsize] at (0.15,0) {$D_0$};
+    \node[below, font=\scriptsize] at (0,-0.85) {声子线};
+  \end{scope}
+  % vertex
+  \begin{scope}[shift={(7.0,0)}]
+    \node[vertexdot] at (0,0) {};
+    \node[below, font=\scriptsize] at (0,-0.55) {顶点};
+    \node[above, font=\scriptsize] at (0,0.35) {$(2\pi)^4\delta$};
+  \end{scope}
+\end{tikzpicture}

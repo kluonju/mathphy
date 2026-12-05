@@ -20,6 +20,17 @@
 \usetikzlibrary{quotes,angles}
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{decorations.markings}
+\usetikzlibrary{calc,positioning,patterns,decorations.pathmorphing,shapes.geometric}
+% 多体图元样式（plain TikZ，与 lecture/ 一致；不依赖 tikz-feynman 布局）
+\tikzset{
+  fermi/.style={thick, decoration={markings, mark=at position 0.52 with {\arrow{Stealth}}}, postaction={decorate}},
+  fermi reverse/.style={thick, decoration={markings, mark=at position 0.52 with {\arrowreversed{Stealth}}}, postaction={decorate}},
+  interact/.style={thick, dashed},
+  phonon/.style={thick, decorate, decoration={snake, amplitude=1.2pt, segment length=6pt}},
+  dressed/.style={line width=1.6pt},
+  blob/.style={draw, thick, fill=blue!8, ellipse, minimum width=1.1cm, minimum height=0.85cm, inner sep=1pt},
+  vertexdot/.style={circle, fill=black, inner sep=1.1pt},
+}
 
 \title{量子多体理论}
 \subtitle{从二次量子化到线性响应}

@@ -36,6 +36,16 @@ $\theta$ 函数保证因果：$\Gret$ 只在 $t>t'$ 非零.平衡且时间平移
 而在上半平面解析（对实频率取 $\omega+\ii0^+$）.
 
 零温时序（Feynman）格林函数
+而在上半平面解析（对实频率取 $\omega+\ii0^+$）.图~\ref{fig:time-contour} 示意 $\theta(t)$ 积分表示与推迟函数的解析半平面。
+
+\begin{figure}[htb]
+  \centering
+  \input{tikz/time_contour.tex}
+  \caption{推迟格林函数与 $\theta(t)$ 的积分表示：对 $t>0$ 的 Fourier 因子在上半平面闭合，极点取 $\omega+\mathrm{i}0^+$，从而 $\mathrm{G}^{\mathrm{R}}(\omega)$ 在上半平面解析。}
+  \label{fig:time-contour}
+\end{figure}
+
+零温时序（Feynman）格林函数
 \begin{equation}
   G_{\alpha\beta}(t,t')
   =-\ii\bigl\langle\Tord\,c_\alpha(t)c_\beta\Fd(t')\bigr\rangle

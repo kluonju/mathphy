@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  \draw[->,thick] (-0.3,0) -- (5.2,0) node[right] {$\mathrm{Re}\,t$};
+  \draw[->,thick] (0,-1.6) -- (0,1.8) node[above] {$\mathrm{Im}\,t$};
+  % retarded: close upper half for e^{-iwt} with w in upper? For theta(t) integral
+  \draw[thick, blue!70!black] (0.4,0) -- (4.5,0);
+  \draw[thick, blue!70!black, ->] (4.5,0) arc[start angle=0, end angle=180, radius=2.05];
+  \node[blue!70!black, font=\scriptsize] at (2.5,1.5) {推迟：$t>0$ 闭合上半平面};
+  \fill[red!70!black] (1.8,0.55) circle (1.5pt) node[above right, font=\scriptsize] {极点 $\omega+\mathrm{i}0^+$};
+  \node[below, font=\scriptsize] at (2.5,-1.35) {$\theta(t)$ 的积分表示决定 $\mathrm{G}^{\mathrm{R}}$ 在上半平面解析};
+\end{tikzpicture}

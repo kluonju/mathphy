@@ -43,6 +43,14 @@ $a_i(t)=a_i e^{-i\varepsilon_i t}$，$b_i(t)=b_i e^{-i|\varepsilon_i-\mu|t}$（�
 \end{equation}
 因为最右边总有一个湮灭算符作用在 $|\Phi_0\rangle$ 上（或最左边产生算符作用在 $\langle\Phi_0|$ 上）。
 
+
+\begin{figure}[htb]
+  \centering
+  \input{tikz/wick_contraction.tex}
+  \caption{四点算符的两种完全收缩示意：不相交配对与交叉配对；费米子交叉收缩带额外符号 $(-1)$。真空期望值只保留全部完全收缩项。}
+  \label{fig:wick-contraction}
+\end{figure}
+
 \subsection{配对（pairing）}
 
 对两个粒子/空穴算符（或其线性组合的分量）定义
@@ -66,7 +74,8 @@ $a_i(t)=a_i e^{-i\varepsilon_i t}$，$b_i(t)=b_i e^{-i|\varepsilon_i-\mu|t}$（�
   =\overline{AB}.
 \end{equation}
 
-含配对的正规序定义为：先把配成对的算符移到最左（计符号 $(-1)^q$），再对剩余算符取正规序；配对本身是 $c$-数，可提出。
+图~
+\ref{fig:wick-contraction} 画出四点完全收缩的两种拓扑。含配对的正规序定义为：先把配成对的算符移到最左（计符号 $(-1)^q$），再对剩余算符取正规序；配对本身是 $c$-数，可提出。
 
 \subsection{引理}
 

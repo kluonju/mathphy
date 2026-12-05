@@ -24,6 +24,14 @@
   \item 顶点：空间（动量）与时间（频率）守恒,自旋守恒.
 \end{itemize}
 
+\begin{figure}[htb]
+  \centering
+  \input{tikz/propagator_blocks.tex}
+  \caption{本书采用的基本图元：有向实线为自由电子传播子 $G_0$，虚线为瞬时库仑相互作用 $-v_q$（或与正文 $\mathrm{i}$ 约定一致的等价因子），波浪线为声子 $D_0$，实心点为守恒顶点。}
+  \label{fig:feynman-blocks}
+\end{figure}
+图~\ref{fig:feynman-blocks} 汇总了画图时的线型约定.
+
 \subsection{零温规则（一套常用约定）}
 
 对动量--频率空间的连通图：
@@ -61,6 +69,14 @@
   对费米海 $n_{\bk}=\theta(k_F-k)$ 可积出闭式（第~\ref{ch:hf-dft}~章）.
 \end{enumerate}
 
+\begin{figure}[htb]
+  \centering
+  \input{tikz/hartree_fock.tex}
+  \caption{一阶自能的两种拓扑：Hartree 蝌蚪（密度泡，均匀电子气中常与背景抵消）与 Fock 交换（对占据球积分 $v_q$）。二者均为单粒子不可约（1PI）。}
+  \label{fig:hartree-fock}
+\end{figure}
+图~\ref{fig:hartree-fock} 给出对应的 Feynman 图画法.
+
 \begin{example}[二阶日落图结构]
 短程相互作用的二阶自能含
 \begin{equation}
@@ -71,6 +87,13 @@
   G_0(k_1)G_0(k_2)G_0(k-k_1+k_2),
 \end{equation}
 对应“发射一个相互作用量子再吸收”的过程.对库仑线还需考虑屏蔽插入等拓扑.
+图~\ref{fig:sunset} 画出日落拓扑的示意.
+\begin{figure}[htb]
+  \centering
+  \input{tikz/sunset.tex}
+  \caption{短程相互作用下二阶自能的日落（sunset）图：两个顶点之间有三条电子线，对应正文中的相空间积分结构。}
+  \label{fig:sunset}
+\end{figure}
 \end{example}
 
 \begin{note}

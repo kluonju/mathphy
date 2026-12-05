@@ -1,0 +1,25 @@
+\begin{tikzpicture}[font=\small, >=Stealth]
+  \draw[->,thick] (0,0) -- (6.2,0) node[right] {$q$};
+  \draw[->,thick] (0,0) -- (0,4.2) node[above] {$\omega$};
+  % omega_+ and omega_-
+  \draw[thick, blue!70!black, domain=0:5.2, samples=80]
+    plot (\x, {0.55*\x + 0.12*\x*\x});
+  \draw[thick, blue!70!black, domain=0:5.2, samples=80]
+    plot (\x, {max(0, 0.55*\x - 0.12*\x*\x)});
+  \node[blue!70!black, font=\scriptsize, rotate=28] at (3.6,3.1) {$\omega_+(q)$};
+  \node[blue!70!black, font=\scriptsize] at (4.4,0.55) {$\omega_-(q)$};
+  % shade continuum
+  \fill[blue!15, opacity=0.7]
+    plot[domain=0:5.2, samples=60] (\x, {0.55*\x + 0.12*\x*\x})
+    -- plot[domain=5.2:0, samples=60] (\x, {max(0, 0.55*\x - 0.12*\x*\x)})
+    -- cycle;
+  \node[font=\scriptsize] at (2.6,1.55) {粒子--空穴连续区};
+  \node[font=\scriptsize] at (2.6,1.15) {$\Im\chi_0\neq0$};
+  % 2kF mark
+  \draw[dashed, gray] (3.2,0) -- (3.2,4.0);
+  \node[below, font=\scriptsize, gray] at (3.2,-0.05) {$2k_F$};
+  % plasmon sketch outside
+  \draw[thick, red!65!black, domain=0.6:2.4, samples=40]
+    plot (\x, {3.2 + 0.25*\x*\x});
+  \node[red!65!black, font=\scriptsize] at (1.7,3.85) {RPA 等离激元（示意）};
+\end{tikzpicture}

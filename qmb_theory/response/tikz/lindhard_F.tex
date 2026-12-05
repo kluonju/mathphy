@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small]
+\begin{axis}[
+  width=9.2cm, height=5.6cm,
+  xlabel={$x=q/k_F$},
+  ylabel={$F(x)$},
+  xmin=0, xmax=4.2,
+  ymin=0, ymax=1.15,
+  grid=both, grid style={gray!25},
+  every axis plot/.append style={thick},
+  legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize, draw=none, fill=white, fill opacity=0.85},
+]
+\addplot[
+  domain=0.02:1.95,
+  samples=120,
+  blue!70!black,
+] {0.5 + (4-x*x)/(8*x)*ln(abs((2+x)/(2-x)))};
+\addplot[
+  domain=2.05:4.0,
+  samples=100,
+  blue!70!black,
+] {0.5 + (4-x*x)/(8*x)*ln(abs((2+x)/(2-x)))};
+\addplot[domain=0:1.2, samples=40, dashed, red!60!black] {1 - x*x/3};
+\addplot[domain=2.4:4.0, samples=40, dashed, green!50!black] {2/(3*x*x)};
+% mark x=2
+\draw[dashed, gray] (axis cs:2,0) -- (axis cs:2,1.15);
+\node[font=\scriptsize, gray] at (axis cs:2.15,1.05) {$x=2$};
+\legend{$F(x)$,小 $q$: $1-x^2/3$,大 $q$: $2/(3x^2)$}
+\end{axis}
+\end{tikzpicture}

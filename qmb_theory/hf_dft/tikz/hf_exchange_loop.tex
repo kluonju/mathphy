@@ -1,0 +1,15 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  % Same as Fock but labeled for HF chapter
+  \coordinate (L) at (0,0);
+  \coordinate (R) at (3.0,0);
+  \coordinate (U1) at (0.8,1.2);
+  \coordinate (U2) at (2.2,1.2);
+  \draw[fermi] (L) -- (U1) node[midway, left, font=\scriptsize] {$k$};
+  \draw[fermi] (U1) -- (R);
+  \draw[fermi] (L) .. controls (0.6,2.1) and (2.4,2.1) .. (R);
+  \node[above, font=\scriptsize] at (1.5,2.15) {$k-q$（占据）};
+  \draw[interact] (U1) -- (U2) node[midway, above, font=\scriptsize] {$v_q$};
+  \node[vertexdot] at (U1) {};
+  \node[vertexdot] at (U2) {};
+  \node[below, font=\scriptsize] at (1.5,-0.45) {均匀电子气 HF 交换自能图};
+\end{tikzpicture}

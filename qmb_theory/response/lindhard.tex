@@ -72,6 +72,13 @@ $N(0)$ 为费米面态密度（含自旋）.这正是自由气的压缩率求和
   \label{eq:Fstd}
 \end{equation}
 $F(0)=1$.\textbf{推导路径：}把 \eqref{eq:lindhard_def} 在 $T=0$ 化为对费米球的积分,先做角度积分（对数）,再做径向积分.
+图~\ref{fig:lindhard-F} 画出 $F(x)$ 及其小/大动量渐近。
+\begin{figure}[htb]
+  \centering
+  \input{tikz/lindhard_F.tex}
+  \caption{三维静态无量纲 Lindhard 函数 $F(x)$（$x=q/k_F$）。$x=2$ 处导数有对数奇异；虚线分别示意小 $q$ 展开 $1-x^2/3$ 与大 $q$ 渐近 $2/(3x^2)$。}
+  \label{fig:lindhard-F}
+\end{figure}
 
 \subsection{\texorpdfstring{$2k_F$}{2kF} 奇异性}
 
@@ -91,6 +98,13 @@ $\Im\chie_0\neq0$ 当且仅当存在满足能量--动量守恒的粒子--空穴�
   =\frac{\hbar}{m}\Bigl(qk_F\pm\frac{q^2}{2}\Bigr).
 \end{equation}
 在连续区内,集体模式遭受朗道阻尼.
+图~\ref{fig:ph-continuum} 给出连续区边界与 RPA 等离激元的示意位置。
+\begin{figure}[htb]
+  \centering
+  \input{tikz/ph_continuum.tex}
+  \caption{粒子--空穴连续区：边界由 $\omega_\pm(q)=\frac{\hbar}{m}(qk_F\pm q^2/2)$ 给出；阴影区内 $\Im\chi_0\neq0$。长波区上方的曲线示意 RPA 等离激元（落在连续区外时无阻尼）。}
+  \label{fig:ph-continuum}
+\end{figure}
 
 \begin{example}[回到 f-sum]
 对 \eqref{eq:lindhard_def} 直接验证 f-sum rule,是检验推导与 $\ii0^+$ 约定的好练习：自由气体精确满足 \eqref{eq:fsum}.

@@ -84,5 +84,13 @@ $D$ 为形变势常数.把 \eqref{eq:u_phonon} 代入并用电子场算符,二�
 （发射声子通道；$T=0$）.在能带底展开,$\Re\Sig$ 给出质量增强 $m^*>m$,$\Im\Sig$ 在发射阈值以上给出衰宽.强耦合则需 canonical 变换（Lang--Firsov）或数值方法；有效跃迁被 Franck--Condon 因子指数压低.
 
 \begin{note}
-电子–声子耦合是费米子与玻色子共存的原型哈密顿量.图技术中只需增加玻色传播子线 $D_0(\bq,\omega)=2\omega_{\bq}/(\omega^2-\omega_{\bq}^2+\ii0^+)$ 与顶点 $M_{\bq}$.
+
+\begin{figure}[htb]
+  \centering
+  \input{tikz/elph_vertex.tex}
+  \caption{电子--声子顶点：实线为电子传播子，波浪线为自由声子传播子 $D_0(q)$，顶点因子为矩阵元 $M_q$。}
+  \label{fig:elph-vertex}
+\end{figure}
+电子–声子耦合是费米子与玻色子共存的原型哈密顿量.图~
+\ref{fig:elph-vertex} 给出基本顶点；图技术中只需增加玻色传播子线 $D_0(\bq,\omega)=2\omega_{\bq}/(\omega^2-\omega_{\bq}^2+\ii0^+)$ 与顶点 $M_{\bq}$.
 \end{note}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  \coordinate (v) at (0,0);
+  \draw[fermi] (-1.8,0) -- (v);
+  \draw[fermi] (v) -- (1.8,0);
+  \draw[phonon] (v) -- (0,1.5);
+  \node[vertexdot] at (v) {};
+  \node[above, font=\scriptsize] at (0,1.5) {$D_0(q),\ M_q$};
+  \node[below left, font=\scriptsize] at (-0.9,0) {$k$};
+  \node[below right, font=\scriptsize] at (0.9,0) {$k+q$};
+\end{tikzpicture}

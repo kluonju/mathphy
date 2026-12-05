@@ -1,0 +1,14 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  % G = G0 + G0 Sigma G
+  \node[left] at (-0.2,0) {$G$};
+  \draw[dressed, fermi] (0,0) -- (1.3,0);
+  \node at (1.55,0) {$=$};
+  \draw[fermi] (1.9,0) -- (3.1,0);
+  \node[below, font=\scriptsize] at (2.5,-0.25) {$G_0$};
+  \node at (3.4,0) {$+$};
+  \draw[fermi] (3.7,0) -- (4.7,0);
+  \node[blob] (S) at (5.35,0) {$\Sigma$};
+  \draw[dressed, fermi] (6.0,0) -- (7.3,0);
+  \node[below, font=\scriptsize] at (4.2,-0.25) {$G_0$};
+  \node[below, font=\scriptsize] at (6.65,-0.25) {$G$};
+\end{tikzpicture}

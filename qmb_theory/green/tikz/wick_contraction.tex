@@ -1,0 +1,21 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  % Four operators on a line
+  \foreach \x/\lab in {0/1, 1.6/2, 3.2/3, 4.8/4} {
+    \fill (\x,0) circle (1.4pt);
+    \node[below] at (\x,-0.15) {$\psi_{\lab}$};
+  }
+  % pairing arcs: (12)(34)
+  \draw[thick, blue!70!black] (0,0.15) to[out=90,in=90,looseness=1.6] (1.6,0.15);
+  \draw[thick, blue!70!black] (3.2,0.15) to[out=90,in=90,looseness=1.6] (4.8,0.15);
+  \node[blue!70!black, font=\scriptsize] at (2.4,1.35) {完全收缩例：$\overline{12}\,\overline{34}$};
+  % second pairing (14)(23) below
+  \begin{scope}[shift={(0,-1.8)}]
+    \foreach \x/\lab in {0/1, 1.6/2, 3.2/3, 4.8/4} {
+      \fill (\x,0) circle (1.4pt);
+      \node[below] at (\x,-0.15) {$\psi_{\lab}$};
+    }
+    \draw[thick, red!65!black] (0,-0.15) to[out=-90,in=-90,looseness=1.5] (4.8,-0.15);
+    \draw[thick, red!65!black] (1.6,0.15) to[out=90,in=90,looseness=1.5] (3.2,0.15);
+    \node[red!65!black, font=\scriptsize] at (2.4,1.15) {交叉收缩：$\overline{14}\,\overline{23}$（含费米符号）};
+  \end{scope}
+\end{tikzpicture}

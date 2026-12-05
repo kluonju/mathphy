@@ -23,7 +23,20 @@
 \end{aligned}
 \label{eq:Dyson}
 \end{equation}
-这就是 \term{Dyson 方程}{Dyson}.在平移不变体系的频率--动量空间,乘积变为普通乘法,
+这就是 \term{Dyson 方程}{Dyson}.图~\ref{fig:dyson-closed} 给出闭形式，图~\ref{fig:dyson-series} 给出迭代级数的图示.
+\begin{figure}[htb]
+  \centering
+  \input{tikz/dyson.tex}
+  \caption{Dyson 方程的图表示：$G=G_0+G_0\Sigma G$。双线（粗线）表示全格林函数 $G$，细线为 $G_0$，阴影块为自能 $\Sigma$（全部 1PI 插入之和）。}
+  \label{fig:dyson-closed}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \input{tikz/dyson_series.tex}
+  \caption{Dyson 方程的微扰展开：$G=G_0+G_0\Sigma G_0+G_0\Sigma G_0\Sigma G_0+\cdots$。把几何级数求和即得式~\eqref{eq:Dyson_inv}。}
+  \label{fig:dyson-series}
+\end{figure}
+在平移不变体系的频率--动量空间,乘积变为普通乘法,
 \begin{equation}
   G(k)=G_0(k)+G_0(k)\Sig(k)G(k).
 \end{equation}

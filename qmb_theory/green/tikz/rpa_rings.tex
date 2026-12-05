@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
+  \node[left] at (-0.25,0) {$W$};
+  \draw[line width=1.5pt, dashed] (0,0.4) -- (0,-0.4);
+  \node at (0.5,0) {$=$};
+  \draw[interact] (0.95,0.4) -- (0.95,-0.4);
+  \node[below, font=\scriptsize] at (0.95,-0.55) {$v$};
+  \node at (1.5,0) {$+$};
+  \begin{scope}[shift={(2.05,0)}]
+    \draw[interact] (0,0.4) -- (0,-0.4);
+    \draw[thick] (0.45,0) circle (0.38);
+    \draw[interact] (0.9,0.4) -- (0.9,-0.4);
+  \end{scope}
+  \node at (3.4,0) {$+$};
+  \begin{scope}[shift={(3.85,0)}]
+    \draw[interact] (0,0.4) -- (0,-0.4);
+    \draw[thick] (0.4,0) circle (0.32);
+    \draw[interact] (0.8,0.4) -- (0.8,-0.4);
+    \draw[thick] (1.2,0) circle (0.32);
+    \draw[interact] (1.6,0.4) -- (1.6,-0.4);
+  \end{scope}
+  \node at (5.95,0) {$+\ \cdots$};
+\end{tikzpicture}
