@@ -1,0 +1,69 @@
+\section{从三维积分化到 Lindhard 径向对数形式}
+\idx{Lindhard角度积分}{Lindhardjiaodu}
+
+目标：证明零温静态
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{m}{\pi^2 q}
+  \int_0^{k_F}k\,\mathrm{d}k\,
+  \ln\left|\frac{q+2k}{q-2k}\right|
+\end{equation}
+（$\hbar=1$ 单位;恢复 $\hbar$ 时 $m\to m/\hbar^2$ 等按维数分析处理）.
+
+\subsection{出发点}
+
+\begin{equation}
+  \chie_0(q,0)
+  =2\int\frac{\mathrm{d}^3k}{(2\pi)^3}
+  \frac{\theta(k_F-k)-\theta(k_F-|\bk+\bq|)}
+  {\varepsilon_k-\varepsilon_{k+q}},
+  \qquad
+  \varepsilon_k=\frac{k^2}{2m}.
+\end{equation}
+分母 $=\frac{1}{2m}(k^2-|\bk+\bq|^2)=-\frac{1}{m}(\bk\cdot\bq+q^2/2)$.
+
+\subsection{只用费米球内的写法}
+
+利用被积函数的平移对称性,标准结果是
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{4m}{(2\pi)^3}
+  \int\mathrm{d}^3k\,
+  \theta(k_F-k)
+  \frac{1}{q^2+2\bk\cdot\bq}.
+\end{equation}
+（等价验证：把第二项 $\theta(k_F-|\bk+\bq|)$ 作变量平移 $\bk\to\bk-\bq$ 后与第一项合并.）
+
+\subsection{角度积分}
+
+取 $\bq$ 沿 $z$ 轴,$\mu=\hat k\cdot\hat q$,
+\begin{equation}
+  \int\mathrm{d}^3k\,\theta(k_F-k)\frac{1}{q^2+2k q\mu}
+  =
+  2\pi\int_0^{k_F}k^2\mathrm{d}k
+  \int_{-1}^{1}\mathrm{d}\mu
+  \frac{1}{q^2+2k q\mu}.
+\end{equation}
+内层
+\begin{equation}
+  \int_{-1}^{1}\frac{\mathrm{d}\mu}{q^2+2k q\mu}
+  =\frac{1}{2k q}
+  \ln\left|\frac{q+2k}{q-2k}\right|.
+\end{equation}
+于是
+\begin{equation}
+  \chie_0
+  =-\frac{4m}{(2\pi)^3}
+  \cdot 2\pi
+  \cdot\frac{1}{2q}
+  \int_0^{k_F}k\,\mathrm{d}k\,
+  \ln\left|\frac{q+2k}{q-2k}\right|
+  =-\frac{m}{\pi^2 q}
+  \int_0^{k_F}k\,\mathrm{d}k\,
+  \ln\left|\frac{q+2k}{q-2k}\right|.
+\end{equation}
+这正是径向对数形式.此后按 ``静态 Lindhard 完整积分''一节积出 $F(x)$.
+
+\begin{note}
+这两步（平移合并 + 角度对数）是 Lindhard 推导中最易被``略写''的地方,请务必手推.
+\end{note}

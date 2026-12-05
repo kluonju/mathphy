@@ -1,0 +1,20 @@
+\section{相互作用绘景与 Gell-Mann--Low 公式概要}
+\idx{相互作用绘景}{xianghuzuoyonghuijing}
+
+零温图技术常用如下逻辑链.
+
+设 $H=H_0+V$,$H_0$ 的基态为 $|\Phi_0\rangle$.绝热地把相互作用打开：
+\begin{equation}
+  V(t)=e^{-\eta|t|}V,
+  \qquad
+  \eta\to0^+.
+\end{equation}
+相互作用绘景演化算符把 $|\Phi_0\rangle$ 映到 $H$ 的基态 $|\Psi_0\rangle$（在能级不交叉等条件下）.Gell-Mann--Low 公式断言
+\begin{equation}
+  \frac{|\Psi_0\rangle}
+  {\langle\Phi_0|\Psi_0\rangle}
+  =\lim_{\eta\to0^+}
+  \frac{U_I(0,-\infty)|\Phi_0\rangle}
+  {\langle\Phi_0|U_I(0,-\infty)|\Phi_0\rangle}.
+\end{equation}
+时序格林函数因而可写成只含 $H_0$ 演化场算符的真空期望值之比,再用 Wick 定理展开——这就是零温 Feynman 图的起点.详细的收敛与重整化讨论见~\cite{gross1991,mahan2008};本课程需要的是：\textbf{把 $G$ 的计算化为自由收缩的组合}.

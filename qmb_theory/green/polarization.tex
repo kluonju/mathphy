@@ -1,0 +1,26 @@
+\section{极化气泡与屏蔽相互作用概要}
+\idx{极化}{jihua}
+\idx{屏蔽}{pingbi}
+
+单粒子自能之外,密度通道的基本砖块是极化气泡.最低阶（Lindhard）气泡为
+\begin{equation}
+  \Pi_0(q)
+  =-2\ii\int\frac{\mathrm{d}^4k}{(2\pi)^4}
+  G_0(k)G_0(k+q)
+  \quad(\hbar=1\text{ 约定下的图规则}).
+\end{equation}
+在频率空间,它与 $\chie_0$ 只差约定因子：$\chie_0=\Pi_0$（或 $\Pi_0/e^2$ 视电荷约定）.
+
+把库仑线做气泡链求和（RPA）：
+\begin{equation}
+  W
+  =v+v\Pi_0 v+v\Pi_0 v\Pi_0 v+\cdots
+  =\frac{v}{1-v\Pi_0}.
+\end{equation}
+这与第~\ref{ch:response}~章 $\varepsilon_{\mathrm{RPA}}=1-v\chie_0$ 一致.GW 近似取 $\Sig=\ii G W$（图上把裸 $v$ 换成屏蔽 $W$）,是关联自能的常用起点.
+
+\textbf{推导气泡与 $\chie_0$ 的联系.}对自由气体,用 Wick 定理评估 $\langle T n_q(t)n_{-q}(0)\rangle$,两点收缩给出两条 $G_0$ 线,Fourier 变换后正是 $\Pi_0$.再由 Kubo 公式的谱表示,$\Im\chie$ 与动态结构因子相联,从而回到 Lindhard 公式 \eqref{eq:lindhard_def}.
+
+\begin{example}[长波等离子]
+$\varepsilon(q,\omega)=0$ 且 $q\to0$ 时,用 $\chie_0\sim n q^2/(m\omega^2)$（可由 f-sum 或直接展开得到）立刻给出 $\omega^2=\omega_p^2=4\pi n e^2/m$.这是 RPA 等离激元的零阶结果.
+\end{example}

@@ -1,0 +1,32 @@
+\section{Levy 约束搜索与 $v$-可表示性讨论}
+\idx{Levy约束搜索}{Levy}
+
+\subsection{原始 HK 的局限}
+
+原始 HK 证明中的试探密度被默认是``某个外势的基态密度''（$v$-可表示）.对任意非负、归一的试探密度,这并不显然.
+
+\subsection{Levy--Lieb 约束搜索}
+
+定义普适泛函
+\begin{equation}
+  F[n]
+  =\min_{\Psi\to n}
+  \langle\Psi|T+V_{\mathrm{ee}}|\Psi\rangle,
+\end{equation}
+即在一切给出密度 $n$ 的多体波函数中最小化.则
+\begin{equation}
+  E_v
+  =\min_n
+  \Bigl(
+  F[n]+\int v n
+  \Bigr),
+\end{equation}
+对更广泛的密度类成立.KS 方法可看作在非相互作用波函数（Slater 行列式）上做类似约束搜索,把剩余全部并入 $E_{\mathrm{xc}}$.
+
+\subsection{与绝热连接的关系}
+
+约束搜索给出 $F[n]$ 的变分定义；绝热连接给出 $E_{\mathrm{xc}}$ 的积分表示.二者结合, equip 了``形式严格''与``可构造近似''之间的桥梁：近似孔模型（LDA/GGA）必须尽可能尊重求和规则 $\int\bar n_{\mathrm{xc}}=-1$ 与标度关系.
+
+\begin{example}[自相互作用]
+单电子体系精确地应有 $E_{\mathrm{H}}+E_{\mathrm{xc}}=0$.LDA 一般不精确满足,导致自相互作用误差.这是推动杂化泛函与自相互作用修正的重要动机.
+\end{example}

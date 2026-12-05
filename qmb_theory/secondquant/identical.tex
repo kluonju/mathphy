@@ -1,35 +1,67 @@
 \section{全同粒子}
 \idx{全同粒子}{quantonglizi}
+\idx{Fock空间}{Fock}
+\idx{泡利不相容原理}{paoli}
 
-\subsection{交换对称性}
+\subsection{交换对称性与自旋统计}
 
-全同粒子不可区分.交换任意两粒子,物理态最多差一个相位.对自旋为整数的粒子（玻色子）,波函数对称；对半奇数自旋（费米子）,波函数反对称：
+全同粒子不可区分：交换任意两粒子后,物理预言不变.对纯态波函数,交换算符 $P_{ij}$ 的本征值只能是 $\pm1$（在三维空间、通常自旋统计关系下）：
 \begin{equation}
-  P_{ij}\Psi=\Psi\quad\text{（玻色）},
+  P_{ij}\Psi=\Psi\quad\text{（玻色子,自旋整数）},
   \qquad
-  P_{ij}\Psi=-\Psi\quad\text{（费米）}.
+  P_{ij}\Psi=-\Psi\quad\text{（费米子,自旋半奇数）}.
 \end{equation}
-费米子的反对称性导致\term{泡利不相容原理}{paoli}：同一单粒子态至多被一个费米子占据.
+费米子的反对称性直接导致\term{泡利不相容原理}{paoli}：若强行让两个费米子占据同一单粒子态（含自旋）,则 Slater 行列式两行相同而恒为零.
 
-\subsection{Slater 行列式与永久式}
+\begin{example}[两电子自旋与空间对称性]
+两电子总自旋单态（$S=0$）自旋波函数反对称,故空间波函数必须对称；三重态（$S=1$）则相反.对称的空间波函数使两电子更靠近,库仑排斥的期望值更大.因此交换对称性通过“空间接近程度”影响能量——这是交换能的波函数语言图像.
+\end{example}
 
-$N$ 个正交单粒子轨道 $\{\phi_{\alpha_i}\}$ 构成的费米态可写成 Slater 行列式
+\subsection{Slater 行列式}
+
+设 $\{\phi_{\alpha}(\bx)\}$ 为单粒子正交归一轨道,$\bx=(\br,\sigma)$.对占据集 $\{\alpha_1,\ldots,\alpha_N\}$,费米态可取
 \begin{equation}
   \Psi(\bx_1,\ldots,\bx_N)
   =\frac{1}{\sqrt{N!}}
-  \det\bigl[\phi_{\alpha_i}(\bx_j)\bigr],
+  \det\bigl[\phi_{\alpha_i}(\bx_j)\bigr]
+  =\frac{1}{\sqrt{N!}}
+  \sum_{P\in S_N}
+  \mathrm{sgn}(P)
+  \prod_{i=1}^N
+  \phi_{\alpha_i}(\bx_{P(i)}).
+  \label{eq:slater}
 \end{equation}
-其中 $\bx=(\br,\sigma)$.玻色情形则对应对称化的永久式.占据数表象 $\{n_\alpha\}$ 比坐标表象更适合二次量子化：玻色子 $n_\alpha=0,1,2,\ldots$,费米子 $n_\alpha=0,1$.
+正交归一性保证 $\langle\Psi|\Psi\rangle=1$.玻色情形把 $\mathrm{sgn}(P)$ 换成 $1$,并改归一化因子（若有重复占据）.
 
-\subsection{Fock 空间}
+直接用 \eqref{eq:slater} 计算矩阵元时,需要反复做 Laplace 展开.二次量子化把同一信息改写为占据数表象中的算符代数,从而把“展开行列式”变成“对易/反对易”.
 
-把不同粒子数的 Hilbert 空间直和起来,得到\term{Fock 空间}{Fock}:
+\subsection{占据数表象与 Fock 空间}
+
+选定单粒子完备基 $\{\lvert\alpha\rangle\}$,定义占据数组态
+\begin{equation}
+  |\{n_\alpha\}\rangle
+  =|n_1,n_2,\ldots\rangle,
+\end{equation}
+玻色子 $n_\alpha=0,1,2,\ldots$,费米子 $n_\alpha=0,1$.真空 $\vac$ 对应全体 $n_\alpha=0$.
+
+把不同粒子数扇区直和起来,得到\term{Fock 空间}{Fock}
 \begin{equation}
   \mathcal{F}
-  =\bigoplus_{N=0}^\infty \mathcal{H}_N,
+  =\bigoplus_{N=0}^\infty \mathcal{H}_N^{(\pm)},
 \end{equation}
-其中 $\mathcal{H}_0=\mathbb{C}|\vac\rangle$ 为真空.产生算符把 $\mathcal{H}_N$ 映到 $\mathcal{H}_{N+1}$,湮灭算符反之.粒子数算符 $\hat N$ 的本征值标记扇区；巨正则系综自然地在整个 Fock 空间上求迹.
+其中 $\mathcal{H}_N^{(+)}$（$\mathcal{H}_N^{(-)}$）为 $N$ 粒子对称（反对称）空间,$\mathcal{H}_0=\mathbb{C}\vac$.
+巨正则系综的迹自然地在整个 $\mathcal{F}$ 上取：
+\begin{equation}
+  Z=\Tr_{\mathcal{F}}\,e^{-\beta(H-\mu\hat N)}.
+\end{equation}
+产生算符把 $\mathcal{H}_N$ 映到 $\mathcal{H}_{N+1}$,湮灭算符反之；粒子数算符
+\begin{equation}
+  \hat N=\sum_\alpha n_\alpha,
+  \qquad
+  n_\alpha=a_\alpha\Fd a_\alpha
+\end{equation}
+的本征值标记扇区.
 
-\begin{example}[两电子自旋单态与三重态]
-两电子总自旋单态空间波函数对称、自旋反对称；三重态则相反.库仑排斥在单态（空间对称、电子更靠近）中平均更大——这是交换能的直观来源之一.
-\end{example}
+\begin{note}
+Fock 空间语言并不要求粒子数真的不守恒；即使 $[H,\hat N]=0$,把各 $N$ 扇区放在同一空间里,只是为了让产生湮灭算符成为良定义的线性算符,并统一书写 $\mu$ 项.
+\end{note}

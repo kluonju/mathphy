@@ -3,55 +3,95 @@
 
 Lindhard 函数是非相互作用电子气的密度响应 $\chie_0$,也是 RPA 的输入~\cite{lindhard1954,giuliani2005}.
 
-\subsection{从自由粒子 Kubo 公式出发}
+\subsection{从 Kubo 公式推导}
 
-$\hat n_{\bq}=\sum_{\bk\sigma}c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}$.Wick 收缩后
+对自由费米气,$H_0=\sum_{\bk\sigma}\varepsilon_{\bk}n_{\bk\sigma}$,$\varepsilon_{\bk}=\hbar^2k^2/(2m)$.密度算符
+\begin{equation}
+  \hat n_{\bq}
+  =\sum_{\bk\sigma}c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}.
+\end{equation}
+海森堡演化
+\begin{equation}
+  c_{\bk}(t)=e^{-\ii\varepsilon_{\bk}t/\hbar}c_{\bk}.
+\end{equation}
+于是
+\begin{equation}
+\begin{aligned}
+  &\bigl\langle
+  \bigl[\hat n_{\bq}(t),\hat n_{-\bq}(0)\bigr]
+  \bigr\rangle_0\\
+  &=\sum_{\bk\sigma}
+  \bigl(f_{\bk}-f_{\bk+\bq}\bigr)
+  e^{-\ii(\varepsilon_{\bk+\bq}-\varepsilon_{\bk})t/\hbar},
+\end{aligned}
+\end{equation}
+其中用了 Wick 定理评估四点函数,并引入费米分布 $f_{\bk}=\langle n_{\bk}\rangle$.
+
+代入 Kubo 公式 \eqref{eq:chinndef} 并对 $t$ 积分：
 \begin{equation}
   \chie_0(\bq,\omega)
   =\frac{1}{V}
   \sum_{\bk\sigma}
   \frac{f_{\bk\sigma}-f_{\bk+\bq,\sigma}}
-  {\hbar\omega+\varepsilon_{\bk}-\varepsilon_{\bk+\bq}+\ii0^+},
-\label{eq:lindhard_def}
+  {\hbar\omega+\varepsilon_{\bk}-\varepsilon_{\bk+\bq}+\ii0^+}.
+  \label{eq:lindhard_def}
 \end{equation}
-$\varepsilon_{\bk}=\hbar^2k^2/(2m)$.能量差
+能量差
 \begin{equation}
   \varepsilon_{\bk+\bq}-\varepsilon_{\bk}
   =\frac{\hbar^2}{m}
-  \bigl(\bk\cdot\bq+q^2/2\bigr).
+  \bigl(\bk\cdot\bq+\tfrac12 q^2\bigr).
 \end{equation}
+这就是\term{Lindhard 函数}{Lindhard}.
 
-\subsection{静态闭式}
+\subsection{静态长波极限}
 
-零温静态为实.顺磁三维常用无量纲 Lindhard 函数 $F(x)$（$x=q/k_F$）:
+零温、$q\to0$、$\omega=0$ 时,
+\begin{equation}
+  \frac{f_{\bk}-f_{\bk+\bq}}{\varepsilon_{\bk}-\varepsilon_{\bk+\bq}}
+  \to
+  -\frac{\partial f}{\partial\varepsilon},
+\end{equation}
+故
+\begin{equation}
+  \lim_{q\to0}\chie_0(q,0)
+  =-\frac{\partial n}{\partial\mu}
+  =-N(0),
+\end{equation}
+$N(0)$ 为费米面态密度（含自旋）.这正是自由气的压缩率求和规则.
+
+\subsection{三维静态闭式}
+
+令 $x=q/k_F$,顺磁三维的结果可写为
 \begin{equation}
   \chie_0(q,0)
   =-\frac{m k_F}{\pi^2\hbar^2}F(x),
   \qquad
   F(x)
   =\frac12+\frac{4-x^2}{8x}\ln\left|\frac{2+x}{2-x}\right|,
+  \label{eq:Fstd}
 \end{equation}
-满足 $F(0)=1$,且
-\begin{equation}
-  \lim_{q\to0}\chie_0(q,0)
-  =-\frac{\partial n}{\partial\mu}.
-\end{equation}
+$F(0)=1$.\textbf{推导路径：}把 \eqref{eq:lindhard_def} 在 $T=0$ 化为对费米球的积分,先做角度积分（对数）,再做径向积分.
 
 \subsection{\texorpdfstring{$2k_F$}{2kF} 奇异性}
 
-$F'(x)\sim\ln|x-2|$（三维）.几何起源是费米面直径弦.后果包括 CDW 倾向、声子 Kohn 反常、Friedel/RKKY 振荡.
+$F'(x)$ 在 $x=2$ 处有对数奇异.几何起源：直径为 $2k_F$ 的弦在费米面上有奇异的相空间.物理后果包括：Friedel 振荡、Kohn 反常、CDW 不稳定性倾向.
 
 \subsection{粒子--空穴连续区}
 
-$\Im\,\chie_0\neq0$ 当且仅当存在满足
-$\hbar\omega=\varepsilon_{\bk+\bq}-\varepsilon_{\bk}$、$|\bk|<k_F<|\bk+\bq|$
-的对.边界
+$\Im\chie_0\neq0$ 当且仅当存在满足能量--动量守恒的粒子--空穴对：
+\begin{equation}
+  \hbar\omega=\varepsilon_{\bk+\bq}-\varepsilon_{\bk},
+  \qquad
+  |\bk|<k_F<|\bk+\bq|.
+\end{equation}
+边界为
 \begin{equation}
   \omega_{\pm}(q)
   =\frac{\hbar}{m}\Bigl(qk_F\pm\frac{q^2}{2}\Bigr).
 \end{equation}
-连续区内集体模式被朗道阻尼.
+在连续区内,集体模式遭受朗道阻尼.
 
-\begin{note}
-Lindhard 函数是“自由费米海如何响应密度扰动”的精确答案.一切更复杂的屏蔽理论（RPA、局域场等）都在它之上叠加相互作用反馈.
-\end{note}
+\begin{example}[回到 f-sum]
+对 \eqref{eq:lindhard_def} 直接验证 f-sum rule,是检验推导与 $\ii0^+$ 约定的好练习：自由气体精确满足 \eqref{eq:fsum}.
+\end{example}

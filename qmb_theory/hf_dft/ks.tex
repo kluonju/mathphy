@@ -3,21 +3,23 @@
 
 \subsection{辅助非相互作用体系}
 
-Kohn--Sham（KS）方法引入一个虚构的无相互作用电子体系,使其基态密度等于真实相互作用体系的密度~\cite{kohnsham1965}.辅助体系的动能
+直接变分 $E_v[n]$ 仍困难,因为 $T[n]$ 未知.Kohn--Sham（KS）引入一个虚构的无相互作用电子体系,其基态密度等于真实体系密度~\cite{kohnsham1965}.辅助体系动能
 \begin{equation}
-  T_s[n]=\sum_i^{\mathrm{occ}}
+  T_s[n]
+  =\sum_{i=1}^{N}
   \langle\phi_i|-\tfrac{\hbar^2}{2m}\nabla^2|\phi_i\rangle
 \end{equation}
-可用轨道精确计算.于是把未知的 $T[n]-T_s[n]$ 并入 $E_{\mathrm{xc}}$,定义
+可由轨道精确计算.重写
 \begin{equation}
   E[n]
   =T_s[n]+E_{\mathrm{H}}[n]+E_{\mathrm{xc}}[n]
-  +\int v_{\mathrm{ext}}n\,\dr.
+  +\int v_{\mathrm{ext}}n\,\dr,
 \end{equation}
+其中新的 $E_{\mathrm{xc}}$ 吸收了 $T[n]-T_s[n]$ 以及全部交换关联.
 
-\subsection{自洽 KS 方程}
+\subsection{由变分导出 KS 方程}
 
-变分得到单粒子方程
+对轨道做约束变分（与 HF 平行,但交换关联势取乘性局域形式）.驻点条件为
 \begin{equation}
   \Bigl(
   -\frac{\hbar^2}{2m}\nabla^2
@@ -26,20 +28,36 @@ Kohn--Sham（KS）方法引入一个虚构的无相互作用电子体系,使其�
   +v_{\mathrm{xc}}(\br)
   \Bigr)\phi_i(\br)
   =\varepsilon_i\phi_i(\br),
+  \label{eq:KS}
 \end{equation}
 其中
 \begin{equation}
+  v_{\mathrm{H}}(\br)
+  =e^2\int\drp\,\frac{n(\brp)}{|\br-\brp|},
+  \qquad
   v_{\mathrm{xc}}(\br)
   =\frac{\delta E_{\mathrm{xc}}[n]}{\delta n(\br)},
-  \qquad
-  n(\br)=\sum_i^{\mathrm{occ}}|\phi_i(\br)|^2.
 \end{equation}
-与 HF 相比,KS 交换关联势通常取为\textbf{局域（或半局域）乘性势},计算上远更便宜；代价是 $E_{\mathrm{xc}}$ 必须近似.
+且
+\begin{equation}
+  n(\br)=\sum_{i=1}^{N}|\phi_i(\br)|^2.
+\end{equation}
+\textbf{与 HF 的关键差别.}HF 交换是非局域积分算符；KS 把交换关联写成局域（或半局域）乘性势 $v_{\mathrm{xc}}(\br)$,计算复杂度接近单粒子问题,可处理数百原子以上的体系.
+
+\subsection{自洽循环}
+
+\begin{enumerate}
+  \item 猜初始密度 $n(\br)$（或初始势）；
+  \item 由 $n$ 构造 $v_{\mathrm{H}}+v_{\mathrm{xc}}$；
+  \item 解 KS 方程得 $\{\phi_i,\varepsilon_i\}$；
+  \item 更新 $n(\br)=\sum_i|\phi_i|^2$（可混掺稳定迭代）；
+  \item 直至密度/能量收敛.
+\end{enumerate}
 
 \subsection{如何解读 KS 本征值}
 
-严格说来,KS 轨道与本征值是辅助量.实践中,KS 能带结构常被用作真实准粒子谱的起点,但带隙等量往往被低估,需要 GW 等许多体修正.切勿把 KS 方程简单等同于“真实”单粒子薛定谔方程.
+严格说来,$\{\varepsilon_i,\phi_i\}$ 是辅助量.精确 KS 理论中,最高占据本征值等于化学势/电离能（Janak/Perdew--Parr--Levy--Balduz 等讨论）.实践中,KS 能带常被当作准粒子谱的第一近似,但半导体带隙常被半局域泛函低估,需 GW 或杂化泛函修正.
 
 \begin{note}
-KS-DFT 使复杂材料的电子结构计算成为日常工具,广泛应用于能源材料、催化、半导体与量子材料等方向.中国科学家在算法、软件与材料发现等方面成果丰硕.把理论用于解决实际问题、服务国家发展,是科学工作者的重要使命.
+KS-DFT 使复杂材料的电子结构计算成为日常工具.中国科学家在算法、软件与材料发现上贡献良多.把理论用于能源、催化与信息材料,是重要的家国情怀落点.
 \end{note}

@@ -1,0 +1,57 @@
+\section{例题精讲：从算符到可观测量}
+\idx{例题}{liti}
+
+\subsection{例：密度算符的对易子代数}
+
+已证 $[\hat n(\br),\psi(\brp)]=-\delta(\br-\brp)\psi(\brp)$.由此计算
+\begin{equation}
+\begin{aligned}
+  [\hat n_{\bq},\psi_\sigma(\br)]
+  &=\int\drp\,e^{-\ii\bq\cdot\brp}
+  [\hat n(\brp),\psi_\sigma(\br)]\\
+  &=-e^{-\ii\bq\cdot\br}\psi_\sigma(\br).
+\end{aligned}
+\end{equation}
+同理 $[\hat n_{\bq},\psi_\sigma\Fd(\br)]=e^{-\ii\bq\cdot\br}\psi_\sigma\Fd(\br)$.于是
+\begin{equation}
+  [\hat n_{\bq},\hat n_{\bq'}]
+  =0
+  \quad\text{（对密度--密度）}.
+\end{equation}
+但 $[\hat n_{\bq},T]$ 非零,正是 f-sum 双对易子的来源.
+
+\subsection{例：相互作用绘景中的库仑顶点}
+
+取 $H_0=T$,$V$ 如 \eqref{eq:Vcoulomb}.则
+\begin{equation}
+  V_I(t)
+  =\frac{1}{2V}\sum_{\bq\neq0}v_{\bq}
+  \sum_{\bk\bk'\sigma\sigma'}
+  e^{\ii(\varepsilon_{\bk+\bq}+\varepsilon_{\bk'-\bq}-\varepsilon_{\bk'}-\varepsilon_{\bk})t/\hbar}
+  c_{\bk+\bq\sigma}\Fd
+  c_{\bk'-\bq\sigma'}\Fd
+  c_{\bk'\sigma'}
+  c_{\bk\sigma},
+\end{equation}
+因为每个 $c_{\bk}(t)=e^{-\ii\varepsilon_{\bk}t/\hbar}c_{\bk}$.指数中的能量组合正是顶点处的频率守恒条件.
+
+\subsection{例：一维自旋无 Hubbard 原子极限的精确对角化}
+
+$t=0$ 时每个格点独立.单格点基：$|0\rangle$,$|\uparrow\rangle$,$|\downarrow\rangle$,$|\uparrow\downarrow\rangle$,能量 $0,0,0,U$.有限 $t$ 的简并微扰在半满给出有效反铁磁交换 $J=4t^2/U$（推导：二阶虚拟双占过程）.这展示二次量子化如何把``算符语言''接上强关联有效模型.
+
+\subsection{例：声子二阶自能的虚部}
+
+对 Einstein 模 $\omega_0$、$M_q=M$,
+\begin{equation}
+  \Im\Sig(\bk,\omega)
+  \propto
+  -|M|^2
+  \sum_{\bq}
+  \delta(\omega-\varepsilon_{\bk-\bq}-\omega_0)
+  \bigl(1-f_{\bk-\bq}+n_B(\omega_0)\bigr)+\cdots.
+\end{equation}
+发射阈值 $\omega>\min(\varepsilon+\omega_0)$ 以上出现衰宽.这与光学实验中的声子边带定性一致.
+
+\begin{note}
+建议读者把以上四例各写一遍：对易子、相互作用绘景相位、有效 $J$、自能虚部.它们覆盖了本章到格林函数章的接口.
+\end{note}

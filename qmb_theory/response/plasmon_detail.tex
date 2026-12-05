@@ -1,0 +1,56 @@
+\section{等离激元色散与能量损失函数}
+\idx{能量损失函数}{nengliangsunshi}
+
+\subsection{损失函数}
+
+电子能量损失谱（EELS）测量
+\begin{equation}
+  L(q,\omega)
+  =-\Im\frac{1}{\varepsilon(q,\omega)}.
+\end{equation}
+在 RPA 中 $\varepsilon=1-v_q\chie_0$,故 $L$ 在 $\varepsilon=0$ 的零点（等离激元）处出峰,并在粒子--空穴连续区有宽带结构.
+
+\subsection{从介电零点到色散：细算}
+
+令 $\chie_0=\chie_0'+i\chie_0''$.等离激元近似满足
+\begin{equation}
+  1=v_q\chie_0'(q,\omega_p(q)),
+  \qquad
+  \chie_0''(q,\omega_p(q))\approx0
+\end{equation}
+（无阻尼区）.把
+\begin{equation}
+  \chie_0'(q,\omega)
+  =\frac{nq^2}{m\omega^2}
+  \left(
+  1+\frac{3}{5}\frac{q^2v_F^2}{\omega^2}+\cdots
+  \right)
+\end{equation}
+（大 $\omega$ 渐近,可由矩展开或直接展开 Lindhard 得到）代入 $v_q=4\pi e^2/q^2$,两边乘 $\omega^2$,
+\begin{equation}
+  \omega^2
+  =\omega_p^2
+  +\frac{3}{5}q^2v_F^2
+  +\cdots.
+\end{equation}
+
+\subsection{与 f-sum 的关系}
+
+大 $\omega$ 渐近
+\begin{equation}
+  \chie_{nn}(q,\omega)
+  \sim
+  \frac{nq^2}{m\omega^2}
+\end{equation}
+对相互作用体系普遍成立（由双对易子）,因此损失函数满足
+\begin{equation}
+  \int_0^\infty\mathrm{d}\omega\,
+  \omega L(q,\omega)
+  =\frac{\pi}{2}n\frac{4\pi e^2}{m}
+  =\frac{\pi}{2}\omega_p^2
+\end{equation}
+（三维）.这是实验检验介电数据的基本求和规则.
+
+\begin{example}[二维等离激元]
+$v_q=2\pi e^2/q$ 时,长波 $\omega(q)\propto\sqrt{q}$,没有有限的 $\omega_p(q=0)$.这是二维电子气的标志性结果.
+\end{example}

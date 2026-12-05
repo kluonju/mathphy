@@ -1,0 +1,41 @@
+\section{求和规则的系统推导与应用清单}
+\idx{求和规则清单}{qiuheguizeqingdan}
+
+\subsection{f-sum（回顾并强化）}
+
+已证
+\begin{equation}
+  \int_0^\infty\mathrm{d}\omega\,\omega\bigl(-\Im\chie_{nn}(q,\omega)\bigr)
+  =\pi n\frac{q^2}{m}.
+\end{equation}
+\textbf{应用：}
+\begin{enumerate}
+  \item 检验数值 $\chie(q,\omega)$ 的网格与展宽是否守恒;
+  \item 约束等离激元权重：小 $q$ 时几乎全部一阶矩被等离激元吃掉（RPA）;
+  \item 与光学 f-sum $\int\Re\sigma(\omega)\mathrm{d}\omega=\pi n e^2/(2m)$ 互通.
+\end{enumerate}
+
+\subsection{压缩率求和规则}
+
+\begin{equation}
+  \lim_{q\to0}\chie_{\mathrm{irr}}(q,0)=-n^2 K_T.
+\end{equation}
+\textbf{推导要点：}热力学上 $\partial n/\partial\mu=n^2 K_T$;微观上不可约响应正是对总势的密度响应,长波时总势均匀移动化学势.
+
+\subsection{电导求和与超流刚度}
+
+在晶格或有能隙体系中,f-sum 分解为 Drude/超流权重与正则（interband）部分：
+\begin{equation}
+  \frac{\pi n_s e^2}{m^*}
+  +\int_{0^+}^\infty\mathrm{d}\omega\,\Re\sigma_{\mathrm{reg}}(\omega)
+  =\frac{\pi n e^2}{2m}.
+\end{equation}
+（系数约定随维度与单位而变.）绝缘体 $n_s=0$;超导体出现 $\delta(\omega)$ 超流权重.
+
+\subsection{中子散射与矩}
+
+磁响应同样有矩展开,由自旋对易子决定.未写细节,但精神与密度通道相同：\emph{双对易子 $\to$ 谱矩}.
+
+\begin{example}[用求和规则抓 bug]
+若某近似给出 $\Im\chie$ 在 $\omega>0$ 为负,或 f-sum 差一倍,则定义或 $\ii0^+$ 约定必有误.这是调试响应代码的第一法则.
+\end{example}

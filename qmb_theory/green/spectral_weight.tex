@@ -1,0 +1,49 @@
+\section{谱权重、求和规则与矩展开}
+\idx{谱矩}{puju}
+
+\subsection{高能展开}
+
+由
+\begin{equation}
+  G^{\mathrm{R}}(\bk,\omega)
+  =\int\mathrm{d}\omega'
+  \frac{A(\bk,\omega')}{\omega-\omega'+\ii0^+},
+\end{equation}
+在 $|\omega|\to\infty$ 时
+\begin{equation}
+  G^{\mathrm{R}}(\bk,\omega)
+  =\frac{1}{\omega}
+  +\frac{\langle\omega\rangle_{\bk}}{\omega^2}
+  +\frac{\langle\omega^2\rangle_{\bk}}{\omega^3}
+  +\cdots,
+\end{equation}
+其中谱矩
+\begin{equation}
+  \langle\omega^n\rangle_{\bk}
+  =\int\mathrm{d}\omega\,\omega^n A(\bk,\omega).
+\end{equation}
+
+\subsection{用对易子计算矩}
+
+\textbf{零阶矩.} $\langle\omega^0\rangle=\langle\{c,c\Fd\}\rangle=1$,已证.
+
+\textbf{一阶矩.}对海森堡方程,
+\begin{equation}
+  \ii\hbar\partial_t c=[c,H],
+\end{equation}
+可证
+\begin{equation}
+  \hbar\langle\omega\rangle_{\bk}
+  =\langle\{[c_{\bk},H],c_{\bk}\Fd\}\rangle.
+\end{equation}
+对 $H=T+V$,动能贡献 $\varepsilon_{\bk}$,相互作用贡献与局域势/自能的瞬时部分有关.HF 近似下 $\langle\omega\rangle=\varepsilon_{\bk}^{\mathrm{HF}}$.
+
+\textbf{二阶矩.}涉及 $[[c,H],H]$,与动力学关联、等离子贡献相联.矩展开是检验近似自能的有力工具：任何好的 $\Sig$ 应尽可能匹配低阶精确矩.
+
+\subsection{由自能写矩}
+
+若 $G^{-1}=G_0^{-1}-\Sig$,大 $\omega$ 下 $\Sig(\omega)=\Sig_\infty+\Sig_1/\omega+\cdots$,则谱矩与 $\Sig$ 的高能系数一一对应.瞬时 HF 自能对应 $\Sig_\infty$,关联则进入 $1/\omega$ 及更高.
+
+\begin{example}[自由气体]
+$A=\delta(\omega-\varepsilon_{\bk}/\hbar)$,一切矩为 $(\varepsilon_{\bk}/\hbar)^n$.相互作用把 $\delta$ 峰展宽并产生卫星,但 $\int A=1$ 始终成立.
+\end{example}

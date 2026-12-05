@@ -1,15 +1,29 @@
 \begin{problemset}
 \renewcommand{\theenumi}{\thechapter.\arabic{enumi}}
 \renewcommand{\labelenumi}{\theenumi.}
-\item 从 Slater 行列式出发,导出两电子体系的 Hartree 与 Fock 积分 $J$、$K$,并说明单态/三重态能量差与交换的关系.
+\item 对两电子自旋单态/三重态,写出 $J$、$K$ 对能量的贡献,并解释交换如何劈裂单三重态.
 
-\item 证明均匀正背景 jellium 中 Hartree 项与背景静电相消,因而 HF 只剩交换自能.
+\item 从约束 $L=E-\sum\varepsilon_{ji}(\langle\phi_i|\phi_j\rangle-\delta_{ij})$ 出发,详细变分得到 HF 方程 \eqref{eq:HF}.
 
-\item 叙述 HK 第一定理的反证法,并指出“至多相差一个常数”的含义.
+\item 证明 jellium 中均匀 Hartree 项与正背景相消,并完成 $\Sig^{\mathrm{x}}(k_F)=-e^2k_F/\pi$ 的积分验算（可查表或跟课文公式）.
 
-\item 比较 HF 非局域交换算符与 KS 局域 $v_{\mathrm{xc}}$：计算复杂度与物理内容各有何取舍？
+\item 完整复述 HK-1 反证法.说明“至多差一个常数”为何不影响物理.
 
-\item 阅读 Kohn 诺贝尔演讲~\cite{kohn1999},用自己的话概括：为什么密度可以成为基本变量？LDA 成功的物理直觉是什么？
+\item 由绝热连接说明 $E_{\mathrm{xc}}$ 为何可解释为交换关联孔的静电能,并解释 $\int\bar n_{\mathrm{xc}}=-1$.
 
-\item （选做）对三维均匀气,由 $\Sig^{\mathrm{x}}(k)$ 讨论费米面有效质量在裸 HF 中的奇异性,并说明屏蔽如何定性挽救它.
+\item 比较 HF 非局域交换与 KS 局域 $v_{\mathrm{xc}}$：变分灵活性、计算复杂度与带隙问题各如何权衡？
+
+\item 阅读~\cite{kohn1999},用一页纸概括：密度为何能成为基本变量？LDA 成功的直觉是什么？
+
+\item （选做）讨论裸 HF 费米面有效质量奇异,并说明静态屏蔽 $v_q\to v_q/\varepsilon(q,0)$ 如何定性消除对数发散.
+
+\item 写出 HF 与 KS 总能量中``双计修正''项,并解释为何 $\sum_i\varepsilon_i$ 不是总能量.
+\item 对单电子体系说明自相互作用问题：$E_{\mathrm{H}}+E_{\mathrm{x}}$ 应如何相消？
+
+
+\item 独立完成交换自能角度积分,并检验 $\Sig^{\mathrm{x}}(k_F)$ 与 $\Sig^{\mathrm{x}}(0)$.
+\item 由 Levy 约束搜索说明为何 $F[n]$ 比原始 HK 的定义域更宽.
+\item 写出 KS 总能量双计修正的每一项,并与 HF 的 $\sum\varepsilon_i-\frac12\sum(J-K)$ 对照.
+\item 讨论 EXX-OEP 与 HF 在``势是否局域''上的本质差别.
+
 \end{problemset}

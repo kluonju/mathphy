@@ -1,32 +1,93 @@
 \section{量子力学和算符}
 \idx{算符}{suanfu}
+\idx{绘景}{huijing}
 
-\subsection{态空间与可观测量}
+\subsection{态空间、可观测量与演化}
 
-量子力学的基本对象是 Hilbert 空间中的态矢量 $|\psi\rangle$ 与线性算符.可观测量对应厄米算符 $A=A\Fd$,期望值为 $\langle A\rangle=\langle\psi|A|\psi\rangle$.时间演化由哈密顿量 $H$ 生成：
+量子力学的基本对象是 Hilbert 空间中的态矢量 $|\psi\rangle$ 与线性算符.
+可观测量对应厄米算符 $A=A\Fd$,在归一态上的期望值为
 \begin{equation}
-  \ii\hbar\partial_t|\psi\rangle=H|\psi\rangle,
+  \langle A\rangle=\langle\psi|A|\psi\rangle.
+\end{equation}
+若 $\{|n\rangle\}$ 是 $A$ 的本征完备基,$A|n\rangle=a_n|n\rangle$,则测量得到 $a_n$ 的概率为 $|\langle n|\psi\rangle|^2$.
+
+时间演化由哈密顿量 $H$ 生成.薛定谔方程
+\begin{equation}
+  \ii\hbar\partial_t|\psi(t)\rangle=H|\psi(t)\rangle
+\end{equation}
+在 $H$ 不含时的情形下有正式解
+\begin{equation}
+  |\psi(t)\rangle=U(t,t_0)|\psi(t_0)\rangle,
   \qquad
-  A_H(t)=e^{\ii Ht/\hbar}A\,e^{-\ii Ht/\hbar}.
+  U(t,t_0)=e^{-\ii H(t-t_0)/\hbar}.
 \end{equation}
-后一式为海森堡绘景.多体理论大量使用海森堡算符与对易子/反对易子代数.
-
-\subsection{绘景}
-
-\begin{itemize}
-  \item \textbf{薛定谔绘景}：态演化,算符通常不含时（除非外场显含时）；
-  \item \textbf{海森堡绘景}：态固定,算符按 $H$ 演化；
-  \item \textbf{相互作用绘景}：把 $H=H_0+V$ 中的 $H_0$ 并入算符演化,态只由 $V_I(t)$ 推动.这是微扰与图技术的出发点.
-\end{itemize}
-
-\subsection{单体与少体算符的记号}
-
-$N$ 粒子一阶量子化中,单体算符写为 $A=\sum_{i=1}^N a(i)$,二体算符写为
+$U$ 是酉算符：$U\Fd U=1$.由此立刻得到期望值的海森堡形式：令
 \begin{equation}
-  V=\frac12\sum_{i\neq j}v(\br_i-\br_j).
+  A_H(t)=U\Fd(t,t_0)A\,U(t,t_0),
 \end{equation}
-当 $N$ 可变或需要明确交换对称性时,这种写法变得笨重.二次量子化正是为了用一套与 $N$ 无关的算符语言重写它们.
+则 $\langle\psi(t)|A|\psi(t)\rangle=\langle\psi(t_0)|A_H(t)|\psi(t_0)\rangle$.对 $t$ 求导并用 $[U\Fd,H]$ 的代数,得到海森堡运动方程
+\begin{equation}
+  \ii\hbar\partial_t A_H(t)=[A_H(t),H]
+  \qquad\text{（若 $A$ 不显含时）}.
+  \label{eq:heisenberg}
+\end{equation}
+多体理论里的格林函数、响应函数,正是在海森堡算符语言下定义的.
+
+\subsection{三种绘景}
+
+把同一个物理问题写成不同“谁在动”的语言,便于微扰展开.
+
+\begin{enumerate}
+  \item \textbf{薛定谔绘景}：态 $|\psi_S(t)\rangle$ 按全哈密顿量演化,算符通常不含时（除非外场显含时）.
+  \item \textbf{海森堡绘景}：态固定在初始时刻,算符按 \eqref{eq:heisenberg} 演化.
+  \item \textbf{相互作用绘景}（Dirac 绘景）：把 $H=H_0+V$ 中易于求解的 $H_0$ 并入算符演化,把相互作用 $V$ 留给态.具体地,定义
+  \begin{equation}
+    |\psi_I(t)\rangle
+    =e^{\ii H_0 t/\hbar}|\psi_S(t)\rangle,
+    \qquad
+    A_I(t)
+    =e^{\ii H_0 t/\hbar}A\,e^{-\ii H_0 t/\hbar}.
+  \end{equation}
+  则
+  \begin{equation}
+    \ii\hbar\partial_t|\psi_I\rangle
+    =V_I(t)|\psi_I\rangle,
+    \qquad
+    V_I(t)=e^{\ii H_0 t/\hbar}V\,e^{-\ii H_0 t/\hbar}.
+    \label{eq:int_picture}
+  \end{equation}
+  形式上
+  \begin{equation}
+    |\psi_I(t)\rangle
+    =\Tord\exp\Bigl(
+    -\frac{\ii}{\hbar}\int_{t_0}^{t}\mathrm{d}t'\,V_I(t')
+    \Bigr)|\psi_I(t_0)\rangle,
+  \end{equation}
+  其中 $\Tord$ 为时序算符.这是零温图技术与 Gell-Mann--Low 公式的出发点.
+\end{enumerate}
+
+\begin{example}[自由粒子与平面波]
+取 $H_0=\bp^2/(2m)$.海森堡动量 $\bp_H(t)=\bp$ 为守恒量,而
+\begin{equation}
+  \br_H(t)=\br+\frac{\bp}{m}t,
+\end{equation}
+因为 $[\br_i,p_j]=\ii\hbar\delta_{ij}$ 给出 $[\br_i,p^2]=2\ii\hbar p_i$.这与经典 $\dot{\br}=\bp/m$ 一致.
+\end{example}
+
+\subsection{一阶量子化中的多体算符}
+
+$N$ 个全同粒子时,Hilbert 空间是单粒子空间的（对称或反对称）张量积.单体算符写为
+\begin{equation}
+  A=\sum_{i=1}^N a(i),
+\end{equation}
+其中 $a(i)$ 只作用在第 $i$ 个粒子的坐标/自旋上.二体算符写为
+\begin{equation}
+  V=\frac12\sum_{i\neq j}v(i,j).
+\end{equation}
+在坐标表象中,若 $a$ 是乘性势,则 $\langle\br_1\cdots\br_N|A|\Psi\rangle=\sum_i v_{\mathrm{ext}}(\br_i)\Psi$;若含微分（动能）,则对相应变量求导.
+
+当 $N$ 可变、或需要把交换对称性自动建入代数时,这种“对粒子编号求和”的写法变得笨重.二次量子化正是用一套与 $N$ 无关的算符语言重写 $A$ 与 $V$.
 
 \begin{note}
-本课程默认读者已熟悉量子力学中的 Dirac 记号、自旋 $1/2$、谐振子升降算符,以及统计物理中的巨正则系综.固体物理中的布洛赫定理与声子概念会在电子–声子一节用到.
+本课程默认读者已熟悉 Dirac 记号、自旋 $1/2$、谐振子升降算符,以及巨正则系综.固体中的布洛赫定理与声子将在电子–声子一节用到.下文推导中我们显式保留 $\hbar$;在仅讨论结构的地方有时取 $\hbar=1$,会另行声明.
 \end{note}

@@ -1,0 +1,52 @@
+\section{Gell-Mann--Low 公式与绝热开关的推导提纲}
+\idx{Gell-Mann-Low}{GellMannLow}
+
+\subsection{绝热哈密顿量}
+
+令
+\begin{equation}
+  H(t)=H_0+e^{-\eta|t|}V,
+  \qquad
+  \eta\to0^+.
+\end{equation}
+在 $t\to-\infty$,体系处于 $H_0$ 基态 $|\Phi_0\rangle$.相互作用绘景演化算符
+\begin{equation}
+  U_{I,\eta}(t,t')
+  =\Tord\exp\Bigl(
+  -\frac{\ii}{\hbar}
+  \int_{t'}^{t}\mathrm{d}\tau\,
+  e^{-\eta|\tau|}V_I(\tau)
+  \Bigr).
+\end{equation}
+
+\subsection{Gell-Mann--Low 陈述}
+
+定义
+\begin{equation}
+  |\Psi_0(\eta)\rangle
+  =\frac{U_{I,\eta}(0,-\infty)|\Phi_0\rangle}
+  {\langle\Phi_0|U_{I,\eta}(0,-\infty)|\Phi_0\rangle}.
+\end{equation}
+则在适当条件下 $\lim_{\eta\to0^+}|\Psi_0(\eta)\rangle$ 是 $H=H_0+V$ 的基态（至相位）.分母的归一消除了绝热过程中积累的无穷相位.
+
+\subsection{应用到格林函数}
+
+把全哈密顿量的海森堡场算符写到相互作用绘景,得到
+\begin{equation}
+  G
+  =
+  \frac{
+  \langle\Phi_0|\Tord\,c\,c\Fd\,U_I(\infty,-\infty)|\Phi_0\rangle
+  }{
+  \langle\Phi_0|U_I(\infty,-\infty)|\Phi_0\rangle
+  }
+\end{equation}
+的结构（时间参数略）.对分子分母分别做 Dyson 级数 + Wick 定理,即得零温图技术.
+
+\subsection{适用条件与警告}
+
+若打开相互作用时发生能级交叉、简并或相变,绝热定理可能失败.有限温/实时间非平衡需用轮廓序（Keldysh）.因此 GML 是零温平衡微扰论的脚手架,不是万能定理.
+
+\begin{example}[一阶检验]
+取 $V$ 为弱局域势,一阶能量移动 $\langle\Phi_0|V|\Phi_0\rangle$ 与普通微扰论一致;一阶自能即 Hartree 泡.
+\end{example}

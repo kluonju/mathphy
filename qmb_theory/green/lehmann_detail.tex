@@ -1,0 +1,63 @@
+\section{Lehmann 表示的分析细节与围道}
+\idx{围道积分}{weidaojifen}
+
+\subsection{阶跃函数的积分表示}
+
+常用
+\begin{equation}
+  \theta(t)
+  =\int_{-\infty}^{\infty}
+  \frac{\mathrm{d}\nu}{2\pi\ii}
+  \frac{e^{\ii\nu t}}{\nu-\ii0^+}.
+  \label{eq:theta_detail}
+\end{equation}
+\textbf{验证.}若 $t>0$,把围道向上半平面闭合；极点 $\nu=\ii0^+$ 在上半平面,留数给出 $1$.若 $t<0$,向下半平面闭合,不包围极点,积分为 $0$.
+
+把 \eqref{eq:theta_detail} 代入 $\Gret(t)=-\ii\theta(t)\langle\{c(t),c\Fd\}\rangle$,再做 $\int\mathrm{d}t\,e^{\ii\omega t}$,交换积分次序,即得频率空间的分母 $\omega-\Omega+\ii0^+$.
+
+\subsection{粒子项与空穴项的化学势约定}
+
+常把能量改写为相对化学势：令 $\xi_{N+1,n}=E_{N+1,n}-E_N-\mu$,$\xi_{N-1,n}=E_N-E_{N-1,n}+\mu$.则粒子极点在 $\omega=\xi/\hbar$,空穴极点在 $\omega=-\xi/\hbar$ 的适当位置.费米面处 $\xi\to0$ 的激发决定低能物理.
+
+\subsection{有限温 Lehmann}
+
+\begin{equation}
+\begin{aligned}
+  G^{\mathrm{R}}(\omega)
+  &=\frac{1}{Z}
+  \sum_{mn}
+  e^{-\beta(E_n-\mu N_n)}
+  \Biggl(
+  \frac{|\langle m|c\Fd|n\rangle|^2}{\omega-(E_m-E_n)/\hbar+\ii0^+}\\
+  &\qquad
+  +\frac{|\langle m|c|n\rangle|^2}{\omega-(E_n-E_m)/\hbar+\ii0^+}
+  \Biggr),
+\end{aligned}
+\end{equation}
+其中 $|m\rangle,|n\rangle$ 跑遍整个 Fock 空间.用 $p_n$ 与 $p_m=p_n e^{-\beta(E_m-E_n)}$ 可改写为对称形式,并导出有限温 FDT.
+
+\subsection{谱表示的唯一性}
+
+若两个解析函数在上半平面全纯、在无穷远足够衰减,且虚部（谱测度）相同,则它们相同.因此 $A(\bk,\omega)$ 完全决定 $G^{\mathrm{R}}$.这保证``测谱即知推迟格林函数''.
+
+\begin{example}[洛伦兹型自能]
+取 $\Sig^{\mathrm{R}}=-\ii\Gamma/2$（常数）,则
+\begin{equation}
+  A(\omega)
+  =\frac{1}{\pi}
+  \frac{\Gamma/2}
+  {(\omega-\varepsilon)^2+(\Gamma/2)^2}.
+\end{equation}
+直接验证 $\int A=1$.这是有限寿命准粒子的最小模型.
+\end{example}
+
+\subsection{从 $G$ 回到密度矩阵}
+
+一体密度矩阵
+\begin{equation}
+  \rho(\bx,\bxp)
+  =\langle\psi\Fd(\bxp)\psi(\bx)\rangle
+  =\int\frac{\mathrm{d}\omega}{2\pi\ii}
+  G^{<}(\bx,\bxp;\omega),
+\end{equation}
+其中小于格林函数 $G^{<}$ 与 $A$、$f$ 相联：$G^{<}=2\pi\ii A f$（费米）.坐标对角即密度 $n(\br)$.因此基态 DFT 所用的密度,也可从平衡格林函数的频率积分读出——这为``DFT 与多体格林函数''的接口埋下伏笔.

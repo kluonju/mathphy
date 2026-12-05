@@ -3,30 +3,43 @@
 \idx{RPA}{RPA}
 \idx{等离激元}{denglijiyuan}
 
-\subsection{作为含时 Hartree 理论}
+\subsection{RPA 作为含时 Hartree}
 
-电子感受总势 $v_{\mathrm{tot}}=v_{\mathrm{ext}}+v_{\bq}\delta n$,而以 $\chie_0$ 响应 $v_{\mathrm{tot}}$,即
+令不可约响应取自由值 $\chie_{\mathrm{irr}}=\chie_0$（即忽略交换关联孔对扰动的反馈）,则
 \begin{equation}
   \chie_{\mathrm{RPA}}
   =\frac{\chie_0}{1-v_{\bq}\chie_0},
   \qquad
-  \varepsilon_{\mathrm{RPA}}=1-v_{\bq}\chie_0.
+  \varepsilon_{\mathrm{RPA}}
+  =1-v_{\bq}\chie_0.
+  \label{eq:RPA}
 \end{equation}
-这忽略交换--关联孔对扰动的反馈（可由局域场因子 $G$ 补上）.
+这称为随机相位近似（RPA）.
 
-\subsection{经典等离子体频率与 RPA 色散}
+\subsection{经典等离子体频率}
 
-三维
+把电子流体位移 $x$,极化 $P=nex$,退极化场 $E=-4\pi P$（三维）,牛顿方程
 \begin{equation}
-  \omega_p=\sqrt{\frac{4\pi n e^2}{m}},
-  \qquad
+  m\ddot x=-4\pi n e^2 x
+  \quad\Rightarrow\quad
+  \omega_p=\sqrt{\frac{4\pi n e^2}{m}}.
+\end{equation}
+
+\subsection{RPA 等离激元色散}
+
+由 $\varepsilon_{\mathrm{RPA}}(q,\omega)=0$,长波展开得
+\begin{equation}
   \omega^2(q)
-  =\omega_p^2+\frac35 q^2 v_F^2+\cdots
-  \quad\text{（RPA）}.
+  =\omega_p^2+\frac{3}{5}q^2 v_F^2+\cdots.
 \end{equation}
-进入粒子--空穴连续区后发生朗道阻尼.长波静态屏蔽
+进入粒子--空穴连续区后被朗道阻尼.静态长波屏蔽
 \begin{equation}
-  \varepsilon(q,0)
-  \approx1+\frac{q_{\mathrm{TF}}^2}{q^2},
+  \varepsilon(q,0)\approx1+\frac{q_{\mathrm{TF}}^2}{q^2},
+  \qquad
+  q_{\mathrm{TF}}^2=\frac{4k_F}{\pi a_B}\quad(3\mathrm{D}).
 \end{equation}
-实空间诱导密度呈 Friedel 振荡.细节与关联能公式见~\cite{giuliani2005}.
+实空间诱导密度呈 Friedel 振荡 $\sim\cos(2k_F r)/r^3$.
+
+\begin{note}
+RPA 满足 f-sum 并给出合理的高密关联能起点,但在金属密度下对 $g(0)$ 等短距量不准确,需局域场因子 $G(q,\omega)$ 修正~\cite{giuliani2005}.
+\end{note}

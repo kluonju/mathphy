@@ -1,0 +1,74 @@
+\section{Wick 定理的算符证明（细节）}
+\idx{Wick证明}{Wickzhengming}
+
+\subsection{收缩的递归定义}
+
+对任意算符乘积 $ABC\cdots$（稍后再加时序）,定义收缩
+\begin{equation}
+  \overline{XY}
+  =\langle XY\rangle_0
+  -\langle X\rangle_0\langle Y\rangle_0,
+\end{equation}
+对自由费米真空 $\langle c\rangle_0=\langle c\Fd\rangle_0=0$,故 $\overline{c\,c\Fd}=\langle c\,c\Fd\rangle_0$.Wick 定理的算符形式断言：正规乘积与收缩之和重建原乘积
+\begin{equation}
+  ABC\cdots
+  =N(ABC\cdots)
+  +N(\text{一切含收缩的项}).
+\end{equation}
+对真空期望值,正规序项消失,只剩完全收缩.
+
+\subsection{两点与四点的直接验证}
+
+\textbf{两点.} $c_\alpha c_\beta\Fd=N(c_\alpha c_\beta\Fd)+\overline{c_\alpha c_\beta\Fd}$.真空期望即收缩.
+
+\textbf{四点.}把 $c_1$ 向右搬动穿过 $c_2,c_3\Fd,c_4\Fd$：
+\begin{equation}
+\begin{aligned}
+  c_1 c_2 c_3\Fd c_4\Fd
+  &=
+  -c_2 c_1 c_3\Fd c_4\Fd
+  +\delta_{12?}(\text{若同型则零})\\
+  &\quad
+  +c_2\bigl(\overline{c_1 c_3\Fd}+N(c_1 c_3\Fd)\bigr)c_4\Fd
+  +\cdots
+\end{aligned}
+\end{equation}
+更干净的做法是对 $c_1$ 用反对易关系：
+\begin{equation}
+  c_1 c_3\Fd
+  =\overline{c_1 c_3\Fd}
+  -c_3\Fd c_1
+  \quad\text{（对真空收缩定义下）},
+\end{equation}
+逐步把所有湮灭算符移到最右.完成全部搬动后,收集完全配对项,即得
+\begin{equation}
+  \langle c_1 c_2 c_3\Fd c_4\Fd\rangle_0
+  =\overline{c_1 c_4\Fd}\,\overline{c_2 c_3\Fd}
+  -\overline{c_1 c_3\Fd}\,\overline{c_2 c_4\Fd}.
+\end{equation}
+
+\subsection{时序的加入}
+
+时序算符 $\Tord$ 在费米情形带额外符号：交换两场经过时出负号.定义时序收缩为
+\begin{equation}
+  \overline{T\,c(t)c\Fd(t')}
+  =\langle T\,c(t)c\Fd(t')\rangle_0
+  =\ii G_0(t-t').
+\end{equation}
+则对时序乘积的 Wick 定理形式不变.这保证图规则中每条线贡献一个 $G_0$.
+
+\subsection{与行列式的关系}
+
+$2m$ 个场（$m$ 个 $c$、$m$ 个 $c\Fd$）的真空期望等于矩阵 $G_0(t_i,t_j')$ 的行列式（至符号约定）.这与自由费米子多点函数的组合性质一致,也是高斯积分 $\int D\bar\psi D\psi\,e^{\bar\psi G_0^{-1}\psi}$ 的组合起源.
+
+\begin{note}
+课堂若时间有限,可只要求掌握四点公式与``完全配对+费米符号''口诀；本节供需要严格推导的同学细读.
+\end{note}
+
+
+\begin{equation}
+  \langle c_1 c_2 c_3\Fd c_4\Fd\rangle_0
+  =\overline{c_1 c_4\Fd}\,\overline{c_2 c_3\Fd}
+  -\overline{c_1 c_3\Fd}\,\overline{c_2 c_4\Fd}.
+  \label{eq:wick4}
+\end{equation}

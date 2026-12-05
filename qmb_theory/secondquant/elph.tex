@@ -1,11 +1,23 @@
 \section{电子声子耦合}
 \idx{电子声子耦合}{dianzishengzi}
+\idx{声子}{shengzi}
+\idx{Fröhlich}{Frohlich}
 
-\subsection{谐振子与声子}
+\subsection{离子振动的量子化}
 
-离子位移的简正模量子化后成为\term{声子}{shengzi}.对波矢 $\bq$、支指标 $\lambda$,玻色算符 $b_{\bq\lambda}$ 满足
+固体中离子在平衡位置 $\bR_\ell$ 附近做小振动.令位移为 $\bu_\ell$,在谐和近似下动能与势能二次型可通过简正模对角化.对波矢 $\bq$、支指标 $\lambda$,引入玻色算符 $b_{\bq\lambda}$,使得
 \begin{equation}
-  [b_{\bq\lambda},b_{\bq'\lambda'}\Fd]=\delta_{\bq\bq'}\delta_{\lambda\lambda'},
+  \bu_\ell
+  =\sum_{\bq\lambda}
+  \sqrt{\frac{\hbar}{2NM\omega_{\bq\lambda}}}
+  \boldsymbol{\epsilon}_{\bq\lambda}
+  e^{\ii\bq\cdot\bR_\ell}
+  \bigl(b_{\bq\lambda}+b_{-\bq\lambda}\Fd\bigr),
+  \label{eq:u_phonon}
+\end{equation}
+其中 $\boldsymbol{\epsilon}_{\bq\lambda}$ 为偏振矢量,$M$ 为离子质量,$N$ 为原胞数.正则对易关系 $[\bu,M\dot{\bu}]=\ii\hbar$ 等价于
+\begin{equation}
+  [b_{\bq\lambda},b_{\bq'\lambda'}\Fd]=\delta_{\bq\bq'}\delta_{\lambda\lambda'}.
 \end{equation}
 自由声子哈密顿量为
 \begin{equation}
@@ -13,29 +25,64 @@
   =\sum_{\bq\lambda}\hbar\omega_{\bq\lambda}
   \bigl(b_{\bq\lambda}\Fd b_{\bq\lambda}+\tfrac12\bigr).
 \end{equation}
-声学支在长波 $\omega_{\bq}\approx c_s|\bq|$;光学支有有限频率间隙.
+长波声学支 $\omega_{\bq}\approx c_s|\bq|$;光学支有有限间隙.
 
-\subsection{Fröhlich / 形变势型耦合}
+\subsection{从形变势到相互作用哈密顿量}
 
-电子感到离子位移引起的势扰动.在连续极限、纵声学支的简化模型中,常写
+电子感受到的晶格势随离子位移而变.设无扰动离子势为 $V_{\mathrm{ion}}(\br)=\sum_\ell v(\br-\bR_\ell)$,则一阶形变
+\begin{equation}
+  \delta V(\br)
+  =-\sum_\ell
+  \bu_\ell\cdot\nabla v(\br-\bR_\ell).
+\end{equation}
+在连续极限、纵声学支、形变势近似下,有效扰动可写为
+\begin{equation}
+  \delta V(\br)
+  =D\,\nabla\cdot\bu(\br),
+\end{equation}
+$D$ 为形变势常数.把 \eqref{eq:u_phonon} 代入并用电子场算符,二次量子化后得到
 \begin{equation}
   H_{\mathrm{ep}}
   =\frac{1}{\sqrt{V}}\sum_{\bk\bq\sigma}
   M_{\bq}\,
   c_{\bk+\bq,\sigma}\Fd c_{\bk\sigma}
-  \bigl(b_{\bq}+b_{-\bq}\Fd\bigr),
+  \bigl(b_{\bq}+b_{-\bq}\Fd\bigr).
+  \label{eq:Hep}
 \end{equation}
-其中矩阵元 $M_{\bq}$ 取决于耦合机制：
-\begin{itemize}
-  \item \textbf{形变势}：长波 $|M_{\bq}|\propto\sqrt{|\bq|}$;
-  \item \textbf{Fröhlich 极化耦合}（极性晶体）：$|M_{\bq}|\propto 1/|\bq|$.
-\end{itemize}
-物理上,$H_{\mathrm{ep}}$ 描述电子发射或吸收一个声子并转移动量 $\bq$.
+\textbf{矩阵元的来源.}形变势情形 $|M_{\bq}|\propto\sqrt{|\bq|}$（因为 $u\sim 1/\sqrt{\omega_q}$ 且 $\omega_q\propto q$,而 $\nabla\cdot u\sim q u$）.在极性晶体中,纵光学声子与电子的长程耦合给出 Fröhlich 矩阵元 $|M_{\bq}|\propto 1/|\bq|$.
 
-\subsection{有效相互作用与极化子}
+\textbf{过程读法.} $c_{\bk+\bq}\Fd c_{\bk}b_{\bq}$：电子从 $\bk$ 散射到 $\bk+\bq$ 并吸收一个 $\bq$ 声子；$c_{\bk+\bq}\Fd c_{\bk}b_{-\bq}\Fd$：发射一个 $-\bq$ 声子（等价于动量转移 $\bq$）.
 
-二阶微扰（或积分掉声子）可产生电子之间的推迟吸引相互作用,这是传统 BCS 图像中声子媒介配对的微观来源之一.单个电子被声子云裹挟则形成\term{极化子}{jihazi}：有效质量增大,谱中出现声子边带.严格处理需格林函数与自能（见第~\ref{ch:green}~章选读）.
+\subsection{二阶有效相互作用（推导概要）}
+
+把声子当作中间态,对电子子系统做二阶微扰（或等价地做 Schrieffer--Wolff / 路径积分积掉声子）.对两个电子的散射,
+\begin{equation}
+\begin{aligned}
+  V_{\mathrm{eff}}(\bq,\omega)
+  &=
+  |M_{\bq}|^2
+  \Bigl(
+  \frac{1}{\omega-\omega_{\bq}+\ii0^+}
+  -\frac{1}{\omega+\omega_{\bq}+\ii0^+}
+  \Bigr)\\
+  &=
+  \frac{2|M_{\bq}|^2\omega_{\bq}}{\omega^2-\omega_{\bq}^2+\ii0^+}.
+\end{aligned}
+\label{eq:Veff_ph}
+\end{equation}
+当能量转移 $|\omega|<\omega_{\bq}$ 时,$V_{\mathrm{eff}}$ 可为负——这是声子媒介吸引的微观来源,进入 BCS 图像时成为配对胶子.静态极限 $\omega=0$ 给出吸引 $-2|M|^2/\omega_{\bq}$.
+
+\subsection{极化子}
+
+单个电子被声子云裹挟形成\term{极化子}{jihazi}.弱耦合下,二阶自能
+\begin{equation}
+  \Sig(\bk,\omega)
+  =\sum_{\bq}
+  \frac{|M_{\bq}|^2}
+  {\omega-\varepsilon_{\bk-\bq}-\omega_{\bq}+\ii0^+}
+\end{equation}
+（发射声子通道；$T=0$）.在能带底展开,$\Re\Sig$ 给出质量增强 $m^*>m$,$\Im\Sig$ 在发射阈值以上给出衰宽.强耦合则需 canonical 变换（Lang--Firsov）或数值方法；有效跃迁被 Franck--Condon 因子指数压低.
 
 \begin{note}
-电子–声子耦合是“费米子 + 玻色子”混合体系的原型.二次量子化语言使两类算符可以写在同一哈密顿量里,后续图技术只需增加玻色传播子线.
+电子–声子耦合是费米子与玻色子共存的原型哈密顿量.图技术中只需增加玻色传播子线 $D_0(\bq,\omega)=2\omega_{\bq}/(\omega^2-\omega_{\bq}^2+\ii0^+)$ 与顶点 $M_{\bq}$.
 \end{note}

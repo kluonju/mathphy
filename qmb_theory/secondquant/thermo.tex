@@ -1,0 +1,39 @@
+\section{自由气体的二次量子化热力学}
+\idx{巨正则}{juguizheng}
+
+对自由费米子
+\begin{equation}
+  H_0-\mu N
+  =\sum_{\bk\sigma}
+  (\varepsilon_{\bk}-\mu)c_{\bk\sigma}\Fd c_{\bk\sigma}.
+\end{equation}
+因各模独立,巨配分函数
+\begin{equation}
+  Z
+  =\prod_{\bk\sigma}
+  \bigl(1+e^{-\beta(\varepsilon_{\bk}-\mu)}\bigr),
+\end{equation}
+（每个费米模只有 $n=0,1$.）故
+\begin{equation}
+  \Omega=-k_BT\ln Z
+  =-k_BT\sum_{\bk\sigma}
+  \ln\bigl(1+e^{-\beta(\varepsilon_{\bk}-\mu)}\bigr),
+\end{equation}
+占据数
+\begin{equation}
+  n_{\bk\sigma}
+  =-\frac{\partial\Omega}{\partial\varepsilon_{\bk}}
+  =\frac{1}{e^{\beta(\varepsilon_{\bk}-\mu)}+1}.
+\end{equation}
+\textbf{推导占据数的另一法：}
+\begin{equation}
+  n
+  =\frac{\Tr\,e^{-\beta K}c\Fd c}{\Tr\,e^{-\beta K}}
+  =\frac{0\cdot1+1\cdot e^{-\beta\xi}}{1+e^{-\beta\xi}}
+  =\frac{1}{e^{\beta\xi}+1},
+\end{equation}
+$\xi=\varepsilon-\mu$.玻色情形把 $+$ 换成 $-$,并允许 $n=0,1,2,\ldots$,得到
+\begin{equation}
+  n_B=\frac{1}{e^{\beta\xi}-1}.
+\end{equation}
+这些分布将进入有限温 Lindhard 函数与 Matsubara 求和.

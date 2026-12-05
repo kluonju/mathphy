@@ -1,0 +1,60 @@
+\section{Kubo 公式的密度矩阵推导}
+\idx{密度矩阵}{midujuzhen}
+
+\subsection{刘维尔方程}
+
+密度矩阵 $\rho(t)$ 满足
+\begin{equation}
+  \ii\hbar\partial_t\rho
+  =[H_0+H'(t),\rho].
+\end{equation}
+写 $\rho=\rho_0+\delta\rho$,$\rho_0$ 与 $H_0$ 对易.一阶
+\begin{equation}
+  \ii\hbar\partial_t\delta\rho
+  =[H_0,\delta\rho]+[H'(t),\rho_0].
+\end{equation}
+
+\subsection{相互作用绘景积分}
+
+令 $\delta\rho_I(t)=e^{\ii H_0 t/\hbar}\delta\rho(t)e^{-\ii H_0 t/\hbar}$,则
+\begin{equation}
+  \ii\hbar\partial_t\delta\rho_I
+  =[H_I'(t),\rho_0],
+\end{equation}
+故
+\begin{equation}
+  \delta\rho_I(t)
+  =-\frac{\ii}{\hbar}
+  \int_{-\infty}^{t}\mathrm{d}t'
+  [H_I'(t'),\rho_0].
+\end{equation}
+
+\subsection{期望值}
+
+\begin{equation}
+\begin{aligned}
+  \delta\langle B\rangle
+  &=\Tr\bigl(\delta\rho\,B\bigr)
+  =\Tr\bigl(\delta\rho_I B_I\bigr)\\
+  &=-\frac{\ii}{\hbar}
+  \int_{-\infty}^{t}\mathrm{d}t'
+  \Tr\bigl(
+  [H_I'(t'),\rho_0]B_I(t)
+  \bigr).
+\end{aligned}
+\end{equation}
+用 $\Tr([X,\rho_0]Y)=\Tr(\rho_0[Y,X])$,并取 $H'=-AF$,即得
+\begin{equation}
+  \delta\langle B\rangle
+  =\int_{-\infty}^{\infty}\mathrm{d}t'
+  \chie_{BA}(t-t')F(t'),
+\end{equation}
+与 \eqref{eq:kubo} 完全一致.这条路线强调：线性响应是开放体系密度矩阵的一阶响应,不仅是纯态薛定谔方程的结果.
+
+\subsection{涨落耗散的经典对应}
+
+经典情形下,对易子 $(1/\ii\hbar)[A,B]$ 换成泊松括号 $\{A,B\}$,Kubo 公式变成经典线性响应;高温极限与爱因斯坦关系、Nyquist 噪声等经典涨落耗散定理对接.
+
+\begin{note}
+考试/作业中任选``态矢量路线''或``密度矩阵路线''推导 Kubo 公式即可;两者应能互相转述.
+\end{note}

@@ -1,0 +1,48 @@
+\section{HF 与 KS 的并排比较}
+\idx{HF与KS}{HFyuKS}
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+ & Hartree--Fock & Kohn--Sham\\
+\hline
+基本变量 & 轨道/密度矩阵 & 密度 $n(\br)$\\
+动能 & 精确（单行列式） & $T_s[n]$ 精确（辅助体系）\\
+交换 & 非局域 $v_{\mathrm{x}}(\bx,\bxp)$ & 含在 $v_{\mathrm{xc}}=\delta E_{\mathrm{xc}}/\delta n$\\
+关联 & 无 & 形式上含于 $E_{\mathrm{xc}}$\\
+方程 & 积分--微分方程 & 通常为微分方程（半局域）\\
+标度 & $O(N^4)$ 量级（传统） & 接近 $O(N^3)$ 或更好\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{总能量表达式}
+
+HF：
+\begin{equation}
+  E_{\mathrm{HF}}
+  =\sum_i\varepsilon_i
+  -\frac12\sum_{ij}(J_{ij}-K_{ij}),
+\end{equation}
+因为本征值双重计算了相互作用.KS：
+\begin{equation}
+  E
+  =\sum_i\varepsilon_i
+  -E_{\mathrm{H}}[n]
+  +E_{\mathrm{xc}}[n]
+  -\int v_{\mathrm{xc}}n\,\dr
+  +\cdots,
+\end{equation}
+同样需要双计修正.两者结构平行：本征值之和不是总能量.
+
+\subsection{何时用哪个}
+
+\begin{itemize}
+  \item 需要精确交换、讨论自相互作用或作为波函数方法起点：HF/杂化；
+  \item 需要固体能带、几何优化、数百原子：KS-DFT；
+  \item 需要准粒子带隙：GW（在 KS 或 HF 参考上）往往优于半局域 KS 本征值.
+\end{itemize}
+
+\begin{note}
+不要把 KS 带隙直接等同实验光学/准粒子能隙；也不要把 HF 带隙（往往过大）当成精确关联结果.两者都是受控近似,适用域不同.
+\end{note}

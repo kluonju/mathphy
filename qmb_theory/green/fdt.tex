@@ -1,51 +1,90 @@
 \section{涨落耗散定理}
 \idx{涨落耗散定理}{zhangluohaosan}
 
-\subsection{响应与平衡涨落}
+\subsection{陈述}
 
-线性响应中,响应函数的虚部编码耗散.另一方面,平衡态算符涨落的频谱由动态结构因子（或对称关联函数）给出.\term{涨落耗散定理}{FDT}（FDT）把二者联系起来.
+线性响应中,响应函数 $\chie^{\mathrm{R}}_{BA}(\omega)$ 的虚部编码耗散；平衡态涨落谱 $S_{BA}(\omega)$ 编码同一组矩阵元的对称关联.涨落耗散定理（FDT）断言二者只差一个热因子.
 
-对一般算符 $A$、$B$,在频率空间（平衡态）一种常用写法是
+对厄米算符 $A,B$,一种常用约定是
 \begin{equation}
   \Im\,\chie^{\mathrm{R}}_{BA}(\omega)
   =\frac{1}{2\hbar}
   \bigl(1-e^{-\beta\hbar\omega}\bigr)
   S_{BA}(\omega),
-\label{eq:FDT_gen}
+  \label{eq:FDT_gen}
 \end{equation}
-其中 $S_{BA}$ 为相应涨落谱（具体预因子随 $S$ 的 $2\pi$ 约定略有不同）.密度通道见第~\ref{ch:response}~章.
-
-\subsection{与单粒子谱的联系}
-
-对费米子单粒子通道,谱函数 $A(\bk,\omega)$ 既决定推迟格林函数
+其中
 \begin{equation}
-  \Gret(\bk,\omega)
-  =\int_{-\infty}^{\infty}\dd\omega'
-  \frac{A(\bk,\omega')}{\omega-\omega'+\ii0^+},
+  S_{BA}(\omega)
+  =\int_{-\infty}^{\infty}\dd t\,
+  e^{\ii\omega t}
+  \langle A(t)B(0)\rangle.
 \end{equation}
-也决定平衡涨落.有限温下,占据与空穴分布由费米函数 $f(\omega)=1/(e^{\beta(\hbar\omega-\mu)}+1)$ 加权：
+（$2\pi$ 因子的约定随文献略有不同；物理内容不变.）
+
+\subsection{由 Lehmann 表示的证明}
+
+设本征态 $|n\rangle$,$H|n\rangle=E_n|n\rangle$,巨正则权重 $p_n=e^{-\beta(E_n-\mu N_n)}/Z$.矩阵元 $A_{nm}=\langle n|A|m\rangle$.
+
+\textbf{涨落谱.}
+\begin{equation}
+  S_{BA}(\omega)
+  =2\pi\sum_{nm}
+  p_n
+  B_{nm}A_{mn}
+  \delta\bigl(\omega-(E_m-E_n)/\hbar\bigr).
+\end{equation}
+
+\textbf{响应虚部.}由 Kubo 公式（第~\ref{ch:response}~章）的 Lehmann 形式,
+\begin{equation}
+\begin{aligned}
+  \chie^{\mathrm{R}}_{BA}(\omega)
+  &=\sum_{nm}p_n
+  \Bigl(
+  \frac{B_{nm}A_{mn}}{\hbar\omega-E_m+E_n+\ii0^+}
+  -\frac{A_{nm}B_{mn}}{\hbar\omega+E_m-E_n+\ii0^+}
+  \Bigr).
+\end{aligned}
+\end{equation}
+取虚部并用 $\Im(x+\ii0^+)^{-1}=-\pi\delta(x)$,得到
+\begin{equation}
+  \Im\,\chie^{\mathrm{R}}_{BA}(\omega)
+  =-\pi\sum_{nm}p_n
+  \bigl(
+  B_{nm}A_{mn}\delta(\hbar\omega-E_m+E_n)
+  -A_{nm}B_{mn}\delta(\hbar\omega+E_m-E_n)
+  \bigr).
+\end{equation}
+在第二项中交换哑指标 $n\leftrightarrow m$,并用 $p_m=p_n e^{-\beta(E_m-E_n)}$,整理得
+\begin{equation}
+  \Im\,\chie^{\mathrm{R}}_{BA}(\omega)
+  =-\frac{\pi}{\hbar}
+  \bigl(1-e^{-\beta\hbar\omega}\bigr)
+  \sum_{nm}p_n B_{nm}A_{mn}
+  \delta\bigl(\omega-(E_m-E_n)/\hbar\bigr).
+\end{equation}
+与 $S_{BA}$ 比较即得 FDT \eqref{eq:FDT_gen}（至约定的 $2\pi$ 因子）.
+
+\subsection{单粒子通道}
+
+对费米子谱函数,有限温下
 \begin{equation}
   n_{\bk}
-  =\int_{-\infty}^{\infty}\dd\omega\,A(\bk,\omega)\,f(\omega).
+  =\int\dd\omega\,A(\bk,\omega)f(\omega),
+  \qquad
+  1-n_{\bk}
+  =\int\dd\omega\,A(\bk,\omega)\bigl(1-f(\omega)\bigr).
 \end{equation}
-因此“测谱”与“测占据”是同一对象的不同投影.
-
-\subsection{推导要点}
-
-\begin{enumerate}
-  \item 用 Lehmann 表示同时写出 $\chie^{\mathrm{R}}$ 与 $S$；
-  \item 矩阵元相同,能量 $\delta$ 函数相同,差别仅在于热因子与对易子相对编序期望的组合；
-  \item 利用 $e^{-\beta E_n}/e^{-\beta E_m}=e^{-\beta(E_n-E_m)}$ 整理即得 FDT.
-\end{enumerate}
+“测谱”与“测占据”是同一 $A$ 的不同投影.密度通道的 FDT 见 \eqref{eq:FDT_chi}.
 
 \subsection{物理含义}
 
 \begin{itemize}
   \item 测量耗散（吸收）等价于探测相应算符的平衡涨落；
-  \item 经典高温极限 $\hbar\omega\ll k_BT$ 时,$\Im\,\chie\sim(\omega/2k_BT)S_{\mathrm{sym}}$；
-  \item 导电、磁化率、密度响应均可纳入同一框架.
+  \item 经典高温极限 $\hbar\omega\ll k_BT$ 时,$\Im\chie\sim(\omega/2k_BT)S_{\mathrm{sym}}$,回到爱因斯坦关系型表述；
+  \item 导电、磁化率、介电函数均可纳入同一框架.
 \end{itemize}
 
 \begin{note}
-FDT 是平衡统计与线性响应之间的桥梁.电子液中,由 $S(q,\omega)$ 得 $\Im\,\chie$,再经 Kramers--Kronig 得实部,从而构造介电函数 $\varepsilon(q,\omega)$.
+FDT 是平衡统计与线性响应之间的桥梁.它不依赖相互作用的细节,只依赖平衡与因果.因此任何近似（Lindhard、RPA、…）都必须接受 FDT 与求和规则的检验.
 \end{note}

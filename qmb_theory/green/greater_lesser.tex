@@ -1,0 +1,30 @@
+\section{大于/小于格林函数与平衡分布}
+\idx{大于小于格林函数}{dayuxiaoyu}
+
+除 $G^{\mathrm{R},A}$ 外,常定义
+\begin{equation}
+\begin{aligned}
+  G^{>}(t,t')
+  &=-\ii\langle c(t)c\Fd(t')\rangle,\\
+  G^{<}(t,t')
+  &=+\ii\langle c\Fd(t')c(t)\rangle.
+\end{aligned}
+\end{equation}
+平衡时它们由谱函数与分布函数决定：
+\begin{equation}
+  G^{<}(\omega)=2\pi\ii A(\omega)f(\omega),
+  \qquad
+  G^{>}(\omega)=-2\pi\ii A(\omega)\bigl(1-f(\omega)\bigr).
+\end{equation}
+\textbf{推导：}对 Lehmann 表示按 $t>t'$ 或 $t<t'$ 分开,插入热权重,认出费米函数.
+
+推迟/超前与大于/小于的关系：
+\begin{equation}
+  G^{\mathrm{R}}=G^{>}-G^{<}
+  \quad\text{（对费米子,至 $\theta$ 与符号约定）}.
+\end{equation}
+非平衡理论（Keldysh）把这些分量组织在轮廓上;平衡时它们全部由 $A$ 与 $f$ 决定,回到 FDT.
+
+\begin{note}
+若只做平衡谱学,掌握 $A$ 与 $G^{\mathrm{R}}$ 即可;若将来做量子输运,需要 $G^{<}$ 语言.
+\end{note}

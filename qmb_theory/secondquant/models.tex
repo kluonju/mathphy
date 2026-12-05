@@ -1,0 +1,45 @@
+\section{格点模型：从布洛赫到 Hubbard}
+\idx{Hubbard模型}{Hubbard}
+\idx{紧束缚}{jinshufu}
+
+连续空间库仑气与晶格上的有效模型是凝聚态的两条主线.本节给出由布洛赫/Wannier 基进入 Hubbard 模型的标准步骤.
+
+\subsection{布洛赫与 Wannier}
+
+周期势中单粒子本征态为布洛赫波 $\psi_{n\bk}(\br)=e^{\ii\bk\cdot\br}u_{n\bk}(\br)$.对孤立能带 $n$,定义 Wannier 函数
+\begin{equation}
+  w_{\bR}(\br)
+  =\frac{1}{\sqrt{N}}
+  \sum_{\bk}
+  e^{-\ii\bk\cdot\bR}\psi_{n\bk}(\br),
+\end{equation}
+局域在格点 $\bR$ 附近.场算符可按 Wannier 基展开
+\begin{equation}
+  \psi_\sigma(\br)
+  =\sum_{\bR}w_{\bR}(\br)c_{\bR\sigma}.
+\end{equation}
+
+\subsection{紧束缚与 Hubbard}
+
+把动能与相互作用投影到该带,得到
+\begin{equation}
+  H
+  =-\sum_{\bR\bR'\sigma}t_{\bR\bR'}
+  c_{\bR\sigma}\Fd c_{\bR'\sigma}
+  +\frac12\sum_{\substack{\bR_i\\ \sigma\sigma'}}
+  U_{\bR_1\bR_2\bR_3\bR_4}
+  c_{\bR_1\sigma}\Fd c_{\bR_2\sigma'}\Fd
+  c_{\bR_4\sigma'}c_{\bR_3\sigma}.
+\end{equation}
+若只保留近邻跃迁 $t$ 与同址排斥 $U$,即得\term{Hubbard 模型}{Hubbard}
+\begin{equation}
+  H=-t\sum_{\langle ij\rangle\sigma}
+  \bigl(c_{i\sigma}\Fd c_{j\sigma}+\hc\bigr)
+  +U\sum_i n_{i\uparrow}n_{i\downarrow}.
+  \label{eq:hubbard}
+\end{equation}
+\textbf{物理内容.}$t$ 描述巡游,$U$ 描述局域双占惩罚.半满、$U\gg t$ 时系统倾向莫特绝缘与反铁磁；$U\to0$ 回到紧束缚金属.它是强关联物理的最小模型,本课程正课以连续空间与弱耦合图技术为主,但二次量子化语言对 \eqref{eq:hubbard} 完全适用.
+
+\begin{example}[原子极限]
+$t=0$ 时 $H=U\sum_i n_{i\uparrow}n_{i\downarrow}$.本征态由各格点占据数刻画：空、单占（能量 $0$）、双占（能量 $U$）.有限 $t$ 再在此基础上做微扰或投影（如 $t$-$J$ 模型）.
+\end{example}

@@ -1,0 +1,63 @@
+\chapter{选读：核心公式一览（附推导索引）}
+\label{ch:formulas}
+
+下列公式是正课主干的``最小完备集''.括号中给出正文推导所在位置.
+
+\section{二次量子化}
+\begin{equation}
+  \{\psi_\sigma(\br),\psi_{\sigma'}\Fd(\brp)\}=\delta_{\sigma\sigma'}\delta(\br-\brp)
+  \quad\text{（第~\ref{ch:secondquant}~章）}.
+\end{equation}
+\begin{equation}
+  V=\frac{1}{2V}\sum_{\bq\neq0}v_{\bq}(\hat n_{\bq}\hat n_{-\bq}-\hat N),
+  \quad v_{\bq}=4\pi e^2/q^2.
+\end{equation}
+
+\section{格林函数}
+\begin{equation}
+  A=-\frac1\pi\Im G^{\mathrm{R}},
+  \qquad
+  \int A=1,
+  \qquad
+  G=[G_0^{-1}-\Sig]^{-1}.
+\end{equation}
+
+\section{HF / DFT}
+\begin{equation}
+  \bigl(h_0+v_{\mathrm{H}}-v_{\mathrm{x}}\bigr)\phi_i=\varepsilon_i\phi_i,
+  \qquad
+  \bigl(h_0+v_{\mathrm{H}}+v_{\mathrm{xc}}\bigr)\phi_i=\varepsilon_i\phi_i.
+\end{equation}
+\begin{equation}
+  v_{\mathrm{xc}}=\frac{\delta E_{\mathrm{xc}}}{\delta n}.
+\end{equation}
+
+\section{线性响应}
+\begin{equation}
+  \chie_{BA}(t)=-\frac{\ii}{\hbar}\theta(t)\langle[B(t),A(0)]\rangle.
+\end{equation}
+\begin{equation}
+  \int_0^\infty\mathrm{d}\omega\,\omega(-\Im\chie_{nn})=\pi n q^2/m.
+\end{equation}
+\begin{equation}
+  \chie_0(q,\omega)=\frac1V\sum_{\bk\sigma}\frac{f_k-f_{k+q}}{\hbar\omega+\varepsilon_k-\varepsilon_{k+q}+\ii0^+}.
+\end{equation}
+\begin{equation}
+  \varepsilon_{\mathrm{RPA}}=1-v_q\chie_0,
+  \qquad
+  \omega_p=\sqrt{4\pi n e^2/m}.
+\end{equation}
+
+\begin{note}
+考试闭卷时,优先保证能\emph{推导}以上公式,而不是只默写最终结果.
+\end{note}
+
+
+\section{两周复习日程（示例）}
+\begin{enumerate}
+  \item 第 1--2 天：二次量子化代数与库仑写法，完成章末题 2--4;
+  \item 第 3--5 天：Lehmann、Wick、Dyson，默写谱求和规则;
+  \item 第 6--8 天：HF 变分与 HK/KS，手推交换自能检验点;
+  \item 第 9--11 天：Kubo、f-sum、Lindhard、RPA 等离激元;
+  \item 第 12--14 天：综合项目推进与公式一览自测.
+\end{enumerate}

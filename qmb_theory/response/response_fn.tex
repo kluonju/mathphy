@@ -1,36 +1,38 @@
 \section{线性响应函数}
 \idx{线性响应函数}{xianxiangyinghanshu}
+\idx{Kramers-Kronig}{KramersKronig}
 
-\subsection{一般性质}
+\subsection{因果性与解析性}
 
-平移、时间均匀体系中 $\chie=\chie(\bq,\omega)$ 满足：
-\begin{itemize}
-  \item \textbf{因果性}：$\chie^{\mathrm{R}}(\bq,\omega)$ 在上半平面解析；
-  \item \textbf{Kramers--Kronig 关系}：
-  \begin{equation}
-    \Re\,\chie(\omega)
-    =\frac{1}{\pi}\mathcal{P}
-    \int_{-\infty}^{\infty}
-    \mathrm{d}\omega'
-    \frac{\Im\,\chie(\omega')}{\omega'-\omega};
-  \end{equation}
-  \item \textbf{涨落耗散}：$\Im\,\chie$ 与动态结构因子成正比；
-  \item \textbf{求和规则}：由双对易子给出,例如密度通道的 f-sum rule
-  \begin{equation}
-    \int_0^{\infty}\mathrm{d}\omega\,
-    \omega\,\bigl(-\Im\,\chie_{nn}(\bq,\omega)\bigr)
-    =\pi n\frac{q^2}{m}.
-  \end{equation}
-\end{itemize}
+因 $\theta(t-t')$,$\chie^{\mathrm{R}}(\omega)$ 在上半平面解析.由此得 Kramers--Kronig 关系：
+\begin{equation}
+\begin{aligned}
+  \Re\,\chie(\omega)
+  &=\frac{1}{\pi}\mathcal{P}
+  \int_{-\infty}^{\infty}
+  \mathrm{d}\omega'
+  \frac{\Im\,\chie(\omega')}{\omega'-\omega},\\
+  \Im\,\chie(\omega)
+  &=-\frac{1}{\pi}\mathcal{P}
+  \int_{-\infty}^{\infty}
+  \mathrm{d}\omega'
+  \frac{\Re\,\chie(\omega')}{\omega'-\omega}.
+\end{aligned}
+\end{equation}
+\textbf{推导概要.}对上半平面解析且足够快衰减的函数,围道积分给出实轴上实部与虚部的主值关系.
 
-\subsection{不同通道}
+\subsection{通道}
 
 \begin{itemize}
-  \item 密度--密度 $\chie_{nn}$：介电函数、屏蔽、等离激元；
-  \item 电流--电流：电导率（Kubo--Greenwood）；
-  \item 自旋--自旋：磁化率、磁激发.
+  \item 密度--密度 $\chie_{nn}$：介电函数、屏蔽、等离激元、压缩率；
+  \item 电流--电流 $\chie_{jj}$：电导率（Kubo--Greenwood）；
+  \item 自旋--自旋：磁化率、磁振子.
 \end{itemize}
 
 \begin{definition}[广义极化率]
 线性响应函数定量描述“单位外场引起多大的诱导期望值”,并由平衡态动力学关联完全决定.
 \end{definition}
+
+\subsection{稳定性}
+
+对稳定性/钝性体系,$\omega\Im\chie(\omega)$ 满足确定的符号条件（耗散非负）.例如密度通道在适当约定下 $-\Im\chie_{nn}(\omega)>0$ 对 $\omega>0$.这与谱权重正定性一致.

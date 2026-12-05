@@ -1,0 +1,35 @@
+\section{静态 Lindhard 函数的积分概要}
+\idx{静态Lindhard}{jingtaiLindhard}
+
+对 \eqref{eq:lindhard_def} 取 $\omega=0$、$T=0$、顺磁三维.把求和换积分,
+\begin{equation}
+  \chie_0(q,0)
+  =2\int\frac{\mathrm{d}^3k}{(2\pi)^3}
+  \frac{\theta(k_F-k)-\theta(k_F-|\bk+\bq|)}
+  {\varepsilon_{\bk}-\varepsilon_{\bk+\bq}}.
+\end{equation}
+分母 $\varepsilon_{\bk}-\varepsilon_{\bk+\bq}=-(\hbar^2/m)(\bk\cdot\bq+q^2/2)$.利用恒等式
+\begin{equation}
+  \frac{\theta(k_F-k)-\theta(k_F-|\bk+\bq|)}{\varepsilon_{\bk}-\varepsilon_{\bk+\bq}}
+  =\int_0^1\mathrm{d}\lambda\,
+  \delta\bigl(\varepsilon_{\bk+\lambda\bq}-\varepsilon_F\bigr)
+  \frac{\partial\varepsilon_{\bk+\lambda\bq}}{\partial\lambda}
+  \Big/\frac{\partial\varepsilon}{\partial\lambda}\cdots
+\end{equation}
+（更常用的是直接在球坐标对 $\mu=\hat k\cdot\hat q$ 积分.）对 $\mu$ 积分产生对数,对 $k$ 从 $0$ 到 $k_F$ 再积分,最终整理为无量纲函数 $F(x)$ 如 \eqref{eq:Fstd}.
+
+\textbf{小 $q$ 展开.}
+\begin{equation}
+  F(x)=1-\frac{x^2}{3}-\frac{x^4}{15}+\cdots
+  \qquad(x\to0),
+\end{equation}
+与费米气体可压缩性一致.\textbf{大 $q$.}
+\begin{equation}
+  F(x)\sim\frac{2}{3x^2}+\cdots
+  \qquad(x\to\infty),
+\end{equation}
+对应局域响应的渐近.
+
+\begin{note}
+完整的动态 Lindhard 函数 $\chie_0(q,\omega)$ 的实部、虚部在连续区内外有冗长但标准的闭式（见 Giuliani--Vignale 附录）.课程要求掌握定义 \eqref{eq:lindhard_def}、静态 $F(x)$、连续区边界与长波极限；动态闭式作为查阅材料.
+\end{note}

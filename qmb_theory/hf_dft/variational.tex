@@ -1,0 +1,35 @@
+\section{变分原理、Ritz 方法与平均场的位置}
+\idx{变分原理}{bianfanyuanli}
+
+\subsection{Ritz 变分}
+
+对任意归一试探态 $|\Phi\rangle$,
+\begin{equation}
+  E[\Phi]=\langle\Phi|H|\Phi\rangle\ge E_0,
+\end{equation}
+等号当且仅当 $|\Phi\rangle$ 为基态（非简并时）.证明：按能本征基展开,$E[\Phi]=\sum_n|c_n|^2 E_n\ge E_0$.
+
+\subsection{受限流形上的变分}
+
+HF 把试探态限制在 Slater 流形;BCS 限制在配对独态;Gutzwiller 再投影.受限变分给出的不是精确基态,但是该流形上的最优近似,且能量仍是上界.
+
+\subsection{从变分到有效单粒子方程的一般结构}
+
+若试探态由一组轨道 $\{\phi_i\}$ 参数化,则
+\begin{equation}
+  \frac{\delta E}{\delta\phi_i^*}
+  =\lambda\text{ 约束}
+\end{equation}
+给出有效本征方程 $F[\{\phi\}]\phi_i=\varepsilon_i\phi_i$.HF、KS、Hartree、甚至某些时间依赖变分（TDHF、TDDFT）都属此类.
+
+\subsection{与格林函数截断的关系}
+
+变分 HF $\Leftrightarrow$ 自能取瞬时 Fock 算符.更一般的 $\Phi$-可导近似把能量泛函 $\Phi[G]$ 对 $G$ 变分得 $\Sig=\delta\Phi/\delta G$,从而把``变分''与``图截断''统一.这是现代守恒近似的思想核心.
+
+\begin{example}[两电子单三重态]
+在两电子、两个空间轨道的最小模型中,手推 HF（或配置相互作用）能量,可清楚看到交换积分 $K$ 如何劈裂单重与三重.这是课堂最值得算的小例子之一.
+\end{example}
+
+\subsection{DFT 变分的微妙处}
+
+HK/KS 的变分是对密度,而不是对任意波函数.Levy 约束搜索把 $F[n]$ 定义为在固定密度的波函数类上的最小.因此 DFT 变分与 Ritz 变分有共同精神,但可行域与变量不同——这也是为何 $E_{\mathrm{xc}}$ 难以精确得到.

@@ -1,50 +1,78 @@
 \section{Feynman 图}
 \idx{Feynman图}{Feynman}
 
-\subsection{微扰展开的图示}
+\subsection{从 Dyson 级数到 Wick 收缩}
 
-把相互作用绘景演化算符按 Dyson 级数展开后,每一项用 Wick 定理变成 $G_0$ 线与相互作用顶点的乘积.用图表示：
+相互作用绘景中,基态到基态的振幅或格林函数的微扰展开含
+\begin{equation}
+  U_I(t,t_0)
+  =\Tord\exp\Bigl(
+  -\frac{\ii}{\hbar}\int_{t_0}^{t}\mathrm{d}t'\,V_I(t')
+  \Bigr)
+  =\sum_{n=0}^\infty
+  \frac{(-\ii/\hbar)^n}{n!}
+  \int\mathrm{d}t_1\cdots\mathrm{d}t_n\,
+  \Tord\,V_I(t_1)\cdots V_I(t_n).
+\end{equation}
+每个 $V_I$ 是四个场算符（库仑）或电子--声子顶点.对自由真空取期望值时,Wick 定理把它们变成收缩乘积.
+
+\subsection{图元}
+
 \begin{itemize}
-  \item 有向实线：自由传播子 $G_0$（向上粒子、向下空穴）；
-  \item 虚线或波浪线：相互作用（瞬时库仑、声子等）；
-  \item 顶点：动量、频率、自旋守恒.
+  \item 有向实线：自由传播子 $G_0$（箭头表示粒子数流向；向上/向右常表示粒子,向下/向左表示空穴）；
+  \item 虚线或波浪线：瞬时相互作用 $v_{\bq}$,或声子 $D_0$；
+  \item 顶点：空间（动量）与时间（频率）守恒,自旋守恒.
 \end{itemize}
 
-\subsection{零温规则要点}
+\subsection{零温规则（一套常用约定）}
 
-约定随教材略有出入,一套常见零温规则是：
+对动量--频率空间的连通图：
 \begin{enumerate}
-  \item 每条 $G_0$ 线：$\ii G_0(k)$；
-  \item 每条相互作用：$ -\ii v_{\bq}$（或等价约定）；
-  \item 每个顶点：$(2\pi)^4\delta^{(4)}(\sum k)$；
-  \item 内部动量：$\int\mathrm{d}^4k/(2\pi)^4$；
-  \item 每个费米圈：额外 $(-1)$；等时线取 $t\to t^+$；
-  \item 对称因子：图的自同构群阶的倒数.
+  \item 每条电子线贡献 $G_0(k)$,$k=(\bk,\omega)$；
+  \item 每条库仑线贡献 $- \ii v_{\bq}$（或与总体 $\ii$ 因子一致的等价约定）；
+  \item 每个顶点附带 $(2\pi)^4\delta^{(4)}(\sum k_{\mathrm{in}}-\sum k_{\mathrm{out}})$；
+  \item 对内部四动量积分 $\int\mathrm{d}^4k/(2\pi)^4$；
+  \item 每个闭合费米圈贡献额外因子 $(-1)$；
+  \item 等时线取 $t\to t^+$（避免占据数歧义）；
+  \item 对称因子为图的自同构群阶的倒数.
 \end{enumerate}
-有限温：把 $\int\mathrm{d}\omega/2\pi$ 换成 $\beta^{-1}\sum_n$,并把 $G_0(\omega)$ 换成 $\mathcal{G}_0(\ii\omega_n)$.
+不同教材对 $\ii$ 的位置约定不同,但同一本书内必须自洽.有限温把 $\int\mathrm{d}\omega/2\pi$ 换成 $\beta^{-1}\sum_n$,并把 $G_0$ 换成 Matsubara $\mathcal{G}_0$.
 
-\subsection{连通图与连锁集群}
+\subsection{连锁集群与连通图}
 
-热力学势与基态能移由连通真空图决定；单粒子 $G$ 的修正来自带两条外腿的连通图.连锁集群给出
+真空振幅的全级数等于连通真空图的指数：
 \begin{equation}
   \langle\Phi_0|U|\Phi_0\rangle
-  =\exp\bigl(\langle\Phi_0|U|\Phi_0\rangle_{\ell}\bigr),
-  \qquad
-  \ln(Z/Z_0)
-  =\text{连通真空图}.
+  =\exp\bigl(\langle\Phi_0|U|\Phi_0\rangle_c\bigr).
 \end{equation}
+因此热力学势/基态能移只需计算连通真空图.单粒子格林函数的修正来自带两条外腿的连通图；其中不能由切断一条 $G_0$ 分成两块的,称为单粒子不可约（1PI）,其和为自能.
 
-\subsection{自能图}
+\subsection{一阶自能图：Hartree 与 Fock}
 
-一阶：Hartree（密度泡）与 Fock（交换）.二阶短程相互作用常含日落图
+对接触或库仑相互作用,一阶 1PI 图有两类：
+\begin{enumerate}
+  \item \textbf{Hartree（直接）}：密度泡.均匀电子气中若扣除 $\bq=0$ 背景,Hartree 常数移动可被化学势吸收.
+  \item \textbf{Fock（交换）}：交换动量 $\bq$ 的折叠线.给出
+  \begin{equation}
+    \Sig^{\mathrm{x}}(\bk)
+    =-\int\frac{\mathrm{d}^3q}{(2\pi)^3}
+    v_{\bq}\,n_{\bk-\bq},
+  \end{equation}
+  对费米海 $n_{\bk}=\theta(k_F-k)$ 可积出闭式（第~\ref{ch:hf-dft}~章）.
+\end{enumerate}
+
+\begin{example}[二阶日落图结构]
+短程相互作用的二阶自能含
 \begin{equation}
   \Sig^{(2)}(k)
-  \sim
+  \propto
   \sum_{k_1k_2}
-  |V|^2\,
-  G_0(k_1)G_0(k_2)G_0(k-k_1+k_2).
+  |V|^2
+  G_0(k_1)G_0(k_2)G_0(k-k_1+k_2),
 \end{equation}
+对应“发射一个相互作用量子再吸收”的过程.对库仑线还需考虑屏蔽插入等拓扑.
+\end{example}
 
 \begin{note}
-图既是计算处方,也是过程叙事：哪条线是粒子/空穴、何时交换动量.读图能力决定能否判断长波/低能主导过程.
+图既是计算处方,也是过程叙事.读图时先问：哪些线是粒子/空穴？哪个动量在软极限占主导？费米面附近的相空间如何限制虚部？
 \end{note}

@@ -1,0 +1,45 @@
+\section{准粒子与费米液体要点}
+\idx{准粒子}{zhunlizi}
+\idx{费米液体}{Feimiluiti}
+
+\subsection{从谱函数到准粒子}
+
+一般谱函数 $A(\bk,\omega)$ 可含相干峰与非相干背景.若在化学势附近存在权重为 $Z_{\bk}$ 的窄峰,则称准粒子.由 Dyson 方程,
+\begin{equation}
+  Z_{\bk}
+  =\Bigl(
+  1-\partial_\omega\Re\Sig^{\mathrm{R}}(\bk,\omega)
+  \big|_{\omega=\varepsilon_{\bk}^{\mathrm{qp}}}
+  \Bigr)^{-1}.
+\end{equation}
+
+\textbf{推导 $Z$ 的来源.}把 $\Sig^{\mathrm{R}}(\omega)\approx\Sig(\varepsilon^{\mathrm{qp}})+(\omega-\varepsilon^{\mathrm{qp}})\partial_\omega\Sig+\cdots$ 代入
+\begin{equation}
+  G^{\mathrm{R}}
+  =\bigl[\omega-\varepsilon_{\bk}-\Sig^{\mathrm{R}}(\omega)\bigr]^{-1},
+\end{equation}
+极点处 residual 正是 $Z$.占用数在费米面的跃变满足
+\begin{equation}
+  n_{k_F^-}-n_{k_F^+}
+  =Z_{k_F}
+\end{equation}
+（Luttinger 定理相关语境下的精确结果之一）.
+
+\subsection{费米液体自能的低频结构}
+
+三维正常费米液体中,相空间论证给出
+\begin{equation}
+  \Im\Sig^{\mathrm{R}}(k_F,\omega)
+  \propto
+  -(\omega-\mu)^2
+  \qquad(|\omega-\mu|\ll\varepsilon_F).
+\end{equation}
+\textbf{要点.}衰宽远小于激发能量,准粒子在费米面附近长寿命.一维或热点情形可出现非费米液体标度.
+
+\subsection{Landau 参数（预告）}
+
+宏观上,费米液体用一组朗道参数 $F_\ell^{s,a}$ 描述：有效质量
+\begin{equation}
+  \frac{m^*}{m}=1+\frac{F_1^s}{3},
+\end{equation}
+压缩率与自旋磁化率分别被 $F_0^s$、$F_0^a$ 重整.微观上这些参数可由顶角函数在费米面的极限给出（选读附录）.正课只需建立：\textbf{格林函数准粒子 $\Leftrightarrow$ 朗道准粒子} 在正常三维金属中通常一致.

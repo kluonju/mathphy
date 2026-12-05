@@ -7,20 +7,29 @@
 \end{flushright}
 
 \begin{introduction}
-\item 简介
-\item Hartree--Fock 方程
+\item 简介：Hartree、交换与关联
+\item Hartree--Fock 方程的变分推导
 \item 交换作用和关联作用
-\item 密度泛函理论基本定理
+\item Hohenberg--Kohn 定理与绝热连接
 \item Kohn--Sham 方程
-\item 局域密度近似和广义梯度近似
+\item LDA 与 GGA
 \end{introduction}
 
-当相互作用不可忽略但又不至完全破坏准粒子图像时,平均场是最自然的第一步.本章建立 Hartree--Fock 方程,辨析交换与关联,再进入 Hohenberg--Kohn / Kohn--Sham 密度泛函理论及 LDA/GGA.必读文献~\cite{kohn1999}；教材与参考见~\cite{fabrizio2022,giuliani2005,gross1991,hohenberg1964,kohnsham1965}.
+当相互作用不可忽略但又不至完全破坏准粒子图像时,平均场是最自然的第一步.本章完整推导 HF 方程与均匀气交换自能,辨析交换与关联,再给出 HK 定理证明、绝热连接与 KS 方程,并讨论 LDA/GGA.必读~\cite{kohn1999};亦见~\cite{fabrizio2022,giuliani2005,gross1991,hohenberg1964,kohnsham1965}.
 
 \input{intro_hf.tex}
+\input{variational.tex}
 \input{hf.tex}
+\input{hf_gas.tex}
+\input{exchange_calc.tex}
+\input{unitary.tex}
 \input{exchange.tex}
 \input{dft_theorems.tex}
+\input{levy.tex}
+\input{adiabatic_long.tex}
 \input{ks.tex}
+\input{janak.tex}
+\input{compare.tex}
+\input{oep.tex}
 \input{lda_gga.tex}
 \input{exercises.tex}

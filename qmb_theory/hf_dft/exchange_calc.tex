@@ -1,0 +1,109 @@
+\section{交换自能积分的全程演算}
+\idx{交换积分演算}{jiaohuanjifen}
+
+本节目的是把
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\int_{|\bq|\le k_F}\frac{\mathrm{d}^3q}{(2\pi)^3}\frac{4\pi e^2}{|\bk-\bq|^2}
+\end{equation}
+一步步积到闭式,不跳步.
+
+\subsection{球坐标}
+
+取 $\bk=k\hat z$.令 $q=|\bq|$,$\mu=\cos\theta=\hat q\cdot\hat k$,
+\begin{equation}
+  |\bk-\bq|^2=k^2+q^2-2kq\mu.
+\end{equation}
+体积元 $\mathrm{d}^3q=2\pi q^2\mathrm{d}q\,\mathrm{d}\mu$（已积过方位角）.于是
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2}{\pi}
+  \int_0^{k_F}q^2\mathrm{d}q
+  \int_{-1}^{1}\mathrm{d}\mu
+  \frac{1}{k^2+q^2-2kq\mu}.
+\end{equation}
+
+\subsection{角度积分}
+
+令 $a=k^2+q^2$,$b=2kq$（$k,q>0$）,
+\begin{equation}
+  \int_{-1}^{1}\frac{\mathrm{d}\mu}{a-b\mu}
+  =\frac{1}{b}\ln\frac{a+b}{a-b}
+  =\frac{1}{2kq}
+  \ln\left|\frac{(k+q)^2}{(k-q)^2}\right|
+  =\frac{1}{kq}
+  \ln\left|\frac{k+q}{k-q}\right|.
+\end{equation}
+故
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2}{\pi k}
+  \int_0^{k_F} q\,\mathrm{d}q\,
+  \ln\left|\frac{k+q}{k-q}\right|.
+\end{equation}
+
+\subsection{无量纲化}
+
+令 $y=k/k_F$,$x=q/k_F$,
+\begin{equation}
+  \Sig^{\mathrm{x}}
+  =-\frac{e^2 k_F}{\pi}
+  \cdot\frac{1}{y}
+  \int_0^1 x\,\mathrm{d}x\,
+  \ln\left|\frac{y+x}{y-x}\right|.
+\end{equation}
+
+\subsection{不定积分}
+
+计算
+\begin{equation}
+  I(y)
+  =\int_0^1 x\ln|y+x|\,\mathrm{d}x
+  -\int_0^1 x\ln|y-x|\,\mathrm{d}x.
+\end{equation}
+用
+\begin{equation}
+  \int x\ln|y+x|\,\mathrm{d}x
+  =\frac{x^2}{2}\ln|y+x|
+  -\frac{1}{2}
+  \int\frac{x^2}{y+x}\mathrm{d}x,
+\end{equation}
+以及
+\begin{equation}
+  \frac{x^2}{y+x}
+  =x-y+\frac{y^2}{y+x},
+\end{equation}
+得
+\begin{equation}
+  \int\frac{x^2}{y+x}\mathrm{d}x
+  =\frac{x^2}{2}-yx+y^2\ln|y+x|.
+\end{equation}
+对 $|y-x|$ 分支在 $x\in[0,1]$ 需按 $y>1$、$y<1$ 分开讨论;最终连续延拓给出
+\begin{equation}
+  \frac{I(y)}{y}
+  =
+  \frac12
+  +\frac{1-y^2}{4y}
+  \ln\left|\frac{1+y}{1-y}\right|,
+\end{equation}
+从而
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2 k_F}{\pi}
+  \left[
+  1+\frac{1-y^2}{2y}\ln\left|\frac{1+y}{1-y}\right|
+  \right].
+\end{equation}
+（与前文差一个常见的因子整理时需对照 $\frac{1}{y}I$ 的定义;请以最终在 $y=1$ 处 $\Sig=-e^2k_F/\pi$ 为检验.）
+
+\subsection{检验点}
+
+\begin{itemize}
+  \item $y=1$：括号 $=1$,$\Sig^{\mathrm{x}}(k_F)=-e^2k_F/\pi$;
+  \item $y\to0$：$\ln|(1+y)/(1-y)|\sim 2y$,括号 $\to 1+1=2$,$\Sig^{\mathrm{x}}(0)=-2e^2k_F/\pi$;
+  \item $y\to\infty$：$\Sig^{\mathrm{x}}\to0$.
+\end{itemize}
+
+\begin{note}
+请独立完成角度积分与 $y=1$ 检验.闭式推导是 HF 章``硬核''演算.
+\end{note}

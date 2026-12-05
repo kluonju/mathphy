@@ -1,48 +1,90 @@
 \section{Dyson 方程}
+\label{sec:dyson}
 \idx{Dyson方程}{Dyson}
 \idx{自能}{zineng}
 
-\subsection{单粒子不可约与自能}
+\subsection{自能的定义}
 
-在 $G$ 的微扰展开中,一个带两条外腿的连通图若\textbf{不能}通过切断一条 $G_0$ 线分成两块,则称为单粒子不可约（1PI）.\term{自能}{zineng} $\Sig$ 定义为全部 1PI 图之和（外腿 $G_0$ 已去掉）：
+在 $G$ 的微扰展开中,带两条外腿的连通图若\textbf{不能}通过切断\textbf{一条} $G_0$ 线分成两块,则称为单粒子不可约（1PI）.\term{自能}{zineng} $\Sig$ 是全部 1PI 图之和（外腿上的 $G_0$ 因子已剥除）：
 \begin{equation}
   \Sig
   =\text{全部 1PI 自能图}.
 \end{equation}
-一阶即 Hartree 泡与 Fock 交换；更高阶含极化插入、顶点修正等.
 
-\subsection{从几何级数到积分方程}
+\subsection{几何级数求和}
 
-任意连通 $G$ 图可唯一地写成：一条外 $G_0$,接一段 $\Sig$,再接全 $G$.因而
+任意连通的两点图可唯一分解为：外腿 $G_0$,接一段 $\Sig$,再接下一段“穿衣”传播子 $G$（或迭代地接 $G_0+\cdots$）.因此
 \begin{equation}
+\begin{aligned}
   G
-  =G_0+G_0\Sig G_0+G_0\Sig G_0\Sig G_0+\cdots
-  =G_0+G_0\Sig G,
+  &=G_0+G_0\Sig G_0+G_0\Sig G_0\Sig G_0+\cdots\\
+  &=G_0+G_0\Sig\bigl(G_0+G_0\Sig G_0+\cdots\bigr)\\
+  &=G_0+G_0\Sig G.
+\end{aligned}
 \label{eq:Dyson}
 \end{equation}
-即 \term{Dyson 方程}{Dyson}.在平移不变体系的频率--动量空间,
+这就是 \term{Dyson 方程}{Dyson}.在平移不变体系的频率--动量空间,乘积变为普通乘法,
 \begin{equation}
-  G(k)=G_0(k)+G_0(k)\Sig(k)G(k)
+  G(k)=G_0(k)+G_0(k)\Sig(k)G(k).
+\end{equation}
+\textbf{代数求解：}右边提出 $G$,
+\begin{equation}
+  G(k)-G_0(k)\Sig(k)G(k)=G_0(k)
   \quad\Rightarrow\quad
-  G(k)=\bigl[G_0(k)^{-1}-\Sig(k)\bigr]^{-1}.
+  \bigl[1-G_0(k)\Sig(k)\bigr]G(k)=G_0(k),
+\end{equation}
+故
+\begin{equation}
+  G(k)
+  =\bigl[G_0(k)^{-1}-\Sig(k)\bigr]^{-1}.
+  \label{eq:Dyson_inv}
 \end{equation}
 对自由色散 $\varepsilon_{\bk}$（取 $\hbar=1$）,
 \begin{equation}
+  G_0^{-1}(k)=\omega-\varepsilon_{\bk}+\ii0^+\cdots,
+\end{equation}
+从而
+\begin{equation}
   \Gret(\bk,\omega)
   =\frac{1}{\omega-\varepsilon_{\bk}-\Sig^{\mathrm{R}}(\bk,\omega)+\ii0^+}.
+  \label{eq:G_sigma}
 \end{equation}
-自能实部重整化准粒子能量,虚部给出衰宽：
+
+\subsection{准粒子极点}
+
+若在实轴附近 $\Sig^{\mathrm{R}}(\bk,\omega)$ 变化缓慢,则 \eqref{eq:G_sigma} 的极点近似满足
 \begin{equation}
-  \varepsilon_{\bk}^{\mathrm{qp}}
-  =\varepsilon_{\bk}+\Re\Sig^{\mathrm{R}}(\bk,\varepsilon_{\bk}^{\mathrm{qp}}),
-  \qquad
+  \omega
+  =\varepsilon_{\bk}+\Re\Sig^{\mathrm{R}}(\bk,\omega).
+\end{equation}
+定义准粒子能量 $\varepsilon_{\bk}^{\mathrm{qp}}$ 为该方程的解,并定义衰宽
+\begin{equation}
   \Gamma_{\bk}
   =-2\Im\Sig^{\mathrm{R}}(\bk,\varepsilon_{\bk}^{\mathrm{qp}}).
 \end{equation}
+谱函数在弱阻尼时呈洛伦兹型
+\begin{equation}
+  A(\bk,\omega)
+  \approx
+  \frac{1}{\pi}
+  \frac{\Gamma_{\bk}/2}
+  {(\omega-\varepsilon_{\bk}^{\mathrm{qp}})^2+(\Gamma_{\bk}/2)^2}
+  \times Z_{\bk},
+\end{equation}
+其中重正化因子
+\begin{equation}
+  Z_{\bk}
+  =\Bigl(
+  1-\partial_\omega\Re\Sig^{\mathrm{R}}(\bk,\omega)
+  \big|_{\varepsilon_{\bk}^{\mathrm{qp}}}
+  \Bigr)^{-1}
+  \in(0,1]
+\end{equation}
+给出极点权重.费米液体中 $Z_{k_F}>0$ 且 $\Gamma\sim(\omega-\mu)^2$.
 
-\subsection{坐标空间形式}
+\subsection{坐标空间的积分方程}
 
-一般地 $\Sig$ 与 $G$ 是积分核,
+一般非均匀体系中 $\Sig$ 与 $G$ 是积分核：
 \begin{equation}
   \int\mathrm{d}2\,
   \bigl[
@@ -51,20 +93,25 @@
   G(2,1')
   =\delta(1,1'),
 \end{equation}
-其中 $G_0^{-1}(1,2)=\bigl(\ii\partial_{t_1}-h_0(\br_1)\bigr)\delta(1,2)$.
+其中 $1=(\br_1,t_1,\sigma_1)$,且
+\begin{equation}
+  G_0^{-1}(1,2)
+  =\bigl(\ii\partial_{t_1}-h_0(\br_1)\bigr)\delta(1,2).
+\end{equation}
+这与由运动方程引入“质量算符”的定义一致.
 
-\subsection{骨架展开与自洽}
+\subsection{骨架展开与守恒近似}
 
 \begin{itemize}
-  \item \textbf{非自洽}：$\Sig=\Sig[G_0]$,计算简单但守恒律可能破坏；
-  \item \textbf{自洽}：$\Sig=\Sig[G]$（骨架图穿衣）,需迭代；
-  \item \textbf{守恒近似}（Baym--Kadanoff）：$\Sig=\delta\Phi/\delta G$,保证粒子数、动量、能量等守恒.
+  \item \textbf{非自洽}：$\Sig=\Sig[G_0]$,算低阶图即可,但可能破坏守恒律；
+  \item \textbf{自洽}：$\Sig=\Sig[G]$（骨架图中的线全部穿衣）,需迭代求解；
+  \item \textbf{Baym--Kadanoff 守恒近似}：存在泛函 $\Phi[G]$ 使 $\Sig=\delta\Phi/\delta G$,则粒子数、动量、能量等守恒律自动满足.
 \end{itemize}
 
 \begin{theorem}[形式结构]
-在平移不变、平衡体系中,单粒子传播子完全由自能通过 Dyson 方程确定；近似的核心在于如何截断 $\Sig$ 的图内容,而非改变该形式结构本身.
+在平移不变、平衡体系中,单粒子传播子完全由自能通过 Dyson 方程确定；近似的核心在于如何截断 $\Sig$ 的图内容,而非改变 \eqref{eq:Dyson_inv} 这一形式结构.
 \end{theorem}
 
 \begin{note}
-Dyson 只管单粒子通道.密度/自旋响应需要顶点与 Bethe--Salpeter 方程；把集体模式（如等离激元）误认为 $G$ 的极点,是概念错误——集体极点在屏蔽相互作用 $W$ 或密度响应 $\chie$ 上.
+Dyson 只管单粒子通道.等离激元、激子等集体模式是密度/顶点通道的极点,出现在 $\chie$ 或屏蔽相互作用 $W$ 上,而不是 $G$ 的极点.把集体模式误读为单粒子极点是常见概念错误.
 \end{note}

@@ -1,0 +1,69 @@
+\section{均匀电子气中的 HF：积分细节}
+\idx{交换自能}{jiaohuazineng}
+
+本节把 \eqref{eq:Sigx_int} 积到 \eqref{eq:Sigx_closed},并讨论能量.
+
+\subsection{角度积分}
+
+取 $\bk$ 沿 $z$ 轴,$v_{\bk-\bq}=4\pi e^2/|\bk-\bq|^2$.令 $q=|\bq|$,$\mu=\cos\theta=\hat{\bk}\cdot\hat{\bq}$,
+\begin{equation}
+  |\bk-\bq|^2=k^2+q^2-2kq\mu.
+\end{equation}
+对费米球 $|\bq|\le k_F$ 积分：
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2}{(2\pi)^2}
+  \int_0^{k_F}q^2\mathrm{d}q
+  \int_{-1}^{1}\mathrm{d}\mu\,
+  \frac{2}{k^2+q^2-2kq\mu}.
+\end{equation}
+内层
+\begin{equation}
+  \int_{-1}^{1}\frac{\mathrm{d}\mu}{a-b\mu}
+  =\frac{1}{b}\ln\frac{a+b}{a-b},
+  \qquad
+  a=k^2+q^2,\ b=2kq,
+\end{equation}
+故
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2}{2\pi k}
+  \int_0^{k_F}q\,\mathrm{d}q\,
+  \ln\left|\frac{k+q}{k-q}\right|.
+\end{equation}
+（在 $q\sim k$ 需主值理解.）
+
+\subsection{径向积分}
+
+令 $y=k/k_F$,$x=q/k_F$,
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2 k_F}{2\pi}
+  \cdot\frac{2}{y}
+  \int_0^1 x\,\mathrm{d}x\,
+  \ln\left|\frac{y+x}{y-x}\right|.
+\end{equation}
+分部积分或查表得
+\begin{equation}
+  \Sig^{\mathrm{x}}(k)
+  =-\frac{e^2 k_F}{\pi}
+  \left[
+  1+\frac{1-y^2}{2y}\ln\left|\frac{1+y}{1-y}\right|
+  \right],
+\end{equation}
+与 \eqref{eq:Sigx_closed} 一致.特别地 $y=1$ 时括号为 $1$,得 $\Sig^{\mathrm{x}}(k_F)=-e^2k_F/\pi$;$y=0$ 时极限为 $-2e^2k_F/\pi$.
+
+\subsection{每粒子交换能}
+
+\begin{equation}
+  \frac{E_{\mathrm{x}}}{N}
+  =\frac{1}{n}
+  \int\frac{\mathrm{d}^3k}{(2\pi)^3}
+  \,\theta(k_F-k)\,\Sig^{\mathrm{x}}(k)
+  =-\frac{3}{4}\frac{e^2 k_F}{\pi}.
+\end{equation}
+用 $r_s$ 表示：$E_{\mathrm{x}}/N=-(3/2\pi)(9\pi/4)^{1/3}/r_s\,\mathrm{Ry}$.
+
+\begin{example}[带宽问题]
+HF 带宽 $W_{\mathrm{HF}}=\varepsilon_F+\Sig(k_F)-\Sig(0)$ 大于裸 $\varepsilon_F$,且费米速度奇异.实验金属带宽更接近能带计算+关联修正,而不是裸 HF.这强调：交换必须伴随屏蔽/关联才能描述金属.
+\end{example}

@@ -1,17 +1,63 @@
-\section*{选读：Matsubara 格林函数}
-\addcontentsline{toc}{section}{选读：Matsubara 格林函数}
+\section*{选读：Matsubara 格林函数与频率求和}
+\addcontentsline{toc}{section}{选读：Matsubara 格林函数与频率求和}
 \idx{Matsubara}{Matsubara}
 
-有限温平衡常用虚时 $\tau\in[0,\beta\hbar]$,定义
+\subsection{虚时演化}
+
+有限温平衡用算符
 \begin{equation}
-  \mathcal{G}(\bk,\tau)
-  =-\bigl\langle T_\tau\,
-  c_{\bk}(\tau)c_{\bk}\Fd(0)
-  \bigr\rangle,
+  c(\tau)
+  =e^{(H-\mu N)\tau/\hbar}c\,e^{-(H-\mu N)\tau/\hbar},
+  \qquad
+  \tau\in[0,\beta\hbar].
 \end{equation}
-并展开为 Matsubara 频率 $\ii\omega_n$（费米子 $\omega_n=(2n+1)\pi/\beta\hbar$）.自由传播子
+定义
+\begin{equation}
+  \mathcal{G}(\tau)
+  =-\langle T_\tau c(\tau)c\Fd(0)\rangle.
+\end{equation}
+费米子反周期边界 $\mathcal{G}(\tau+\beta\hbar)=-\mathcal{G}(\tau)$ 来自迹的循环性质：把 $e^{-\beta K}$ 绕一圈时,费米场经过奇置换.
+
+\subsection{Fourier 级数}
+
+\begin{equation}
+  \mathcal{G}(\ii\omega_n)
+  =\int_0^{\beta\hbar}\mathrm{d}\tau\,
+  e^{\ii\omega_n\tau}\mathcal{G}(\tau),
+  \qquad
+  \omega_n=(2n+1)\pi/(\beta\hbar).
+\end{equation}
+自由气体
 \begin{equation}
   \mathcal{G}_0(\bk,\ii\omega_n)
   =\frac{1}{\ii\omega_n-(\varepsilon_{\bk}-\mu)/\hbar}.
 \end{equation}
-解析延拓 $\ii\omega_n\to\omega+\ii0^+$ 回到推迟函数.频率求和与围道积分是有限温图技术的标准工具；细节见~\cite{mahan2008,fabrizio2022}.本课程正课以零温/推迟语言为主,需要有限温计算时再启用本节记号.
+
+\subsection{频率求和的围道技巧}
+
+典型求和
+\begin{equation}
+  S
+  =\frac{1}{\beta\hbar}\sum_n
+  g(\ii\omega_n).
+\end{equation}
+若 $g(z)$ 以 $1/z^2$ 衰减,可用费米函数 $\beta\hbar f(z)$ 的极点（在 Matsubara 频率）把求和化为
+\begin{equation}
+  S
+  =-\sum_{\text{poles of }g}
+  \mathrm{Res}\bigl[f(z)g(z)\bigr].
+\end{equation}
+\textbf{例.} $g(z)=1/(z-\xi/\hbar)$ 给出 $f(\xi)$.这是从虚频回到分布函数的标准路径.
+
+\subsection{解析延拓}
+
+推迟函数由 $\mathcal{G}(\ii\omega_n)\to G^{\mathrm{R}}(\omega)$ 经 $\ii\omega_n\to\omega+\ii0^+$ 得到.数值上常用 Padé 或最大熵；解析上则依赖谱表示
+\begin{equation}
+  \mathcal{G}(\ii\omega_n)
+  =\int_{-\infty}^{\infty}\mathrm{d}\omega\,
+  \frac{A(\omega)}{\ii\omega_n-\omega}.
+\end{equation}
+
+\begin{note}
+正课以实频推迟语言为主.涉及有限温自能、自由能图或有限温 Lindhard 时,启用本节~\cite{mahan2008,fabrizio2022}.
+\end{note}

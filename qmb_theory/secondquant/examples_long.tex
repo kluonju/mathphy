@@ -1,0 +1,40 @@
+\section{演算长例：从 Hubbard 原子到有效自旋交换}
+\idx{超交换}{chaojiaohuan}
+
+\subsection{两格点、半满、强 $U$}
+
+取
+\begin{equation}
+  H=-t\sum_\sigma(c_{1\sigma}\Fd c_{2\sigma}+\hc)
+  +U\sum_{i=1}^2 n_{i\uparrow}n_{i\downarrow}.
+\end{equation}
+$t=0$ 时,半满基态是每个格点单占,能量 $0$;双占态能量 $U$.
+
+\subsection{二阶虚拟过程}
+
+有限 $t$ 允许电子跳到邻站形成虚双占再跳回.对两电子总自旋单态与三联态,中间态能量分母不同.
+
+\textbf{单态通道：}可经双占中间态,二阶能量降低 $\sim -4t^2/U$（计数自旋与路径）.
+
+\textbf{三联态：}Pauli 原理禁止两电子同自旋成双占,二阶降低更弱或为零（在此最小模型）.
+
+因此低能有效哈密顿量是反铁磁海森堡交换
+\begin{equation}
+  H_{\mathrm{eff}}
+  =J\mathbf{S}_1\cdot\mathbf{S}_2,
+  \qquad
+  J=\frac{4t^2}{U}>0.
+\end{equation}
+
+\subsection{推导提纲}
+
+\begin{enumerate}
+  \item 把 Hilbert 空间分成单占子空间 $\mathcal{P}$ 与双占子空间 $\mathcal{Q}$;
+  \item 用投影算符形式的二阶有效哈密顿量
+  $H_{\mathrm{eff}}=PHP-PHQ(QHQ)^{-1}QHP$;
+  \item 在半满单占子空间计算矩阵元,映射到自旋算符.
+\end{enumerate}
+
+\begin{note}
+此例展示二次量子化如何连接到量子磁学.它不在 32 学时主干的考试核心,但强烈建议学有余力者完整算一遍.
+\end{note}

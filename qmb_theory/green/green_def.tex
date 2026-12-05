@@ -1,10 +1,15 @@
 \section{格林函数}
 \idx{推迟格林函数}{tuichigelin}
 \idx{谱函数}{puhanshu}
+\idx{Lehmann表示}{Lehmann}
 
-\subsection{零温 retarded / advanced 格林函数}
+\subsection{为什么需要格林函数}
 
-对费米算符,零温 retarded、advanced 格林函数定义为
+多体波函数自由度随 $N$ 指数增长,而实验测量的是谱、占据、响应等少体关联.单粒子\term{格林函数}{gelinhanshu}正是“在 $(\br,t)$ 加入一个粒子（或空穴）,在 $(\brp,t')$ 再取走”的振幅；它的极点与谱权重给出准粒子,它的频率积分给出密度矩阵.
+
+\subsection{推迟、超前与时序格林函数}
+
+对费米算符,零温（或平衡态平均 $\langle\cdot\rangle$）定义
 \begin{equation}
 \begin{aligned}
   \Gret_{\alpha\beta}(t,t')
@@ -14,84 +19,157 @@
   &=\ii\theta(t'-t)
   \bigl\langle\bigl\{c_\alpha(t),c_\beta\Fd(t')\bigr\}\bigr\rangle.
 \end{aligned}
+\label{eq:GRGA}
 \end{equation}
-平衡且时间平移不变时,$G=G(t-t')$.Fourier 变换
+$\theta$ 函数保证因果：$\Gret$ 只在 $t>t'$ 非零.平衡且时间平移不变时 $G=G(t-t')$.Fourier 变换
 \begin{equation}
   \Gret(\omega)
-  =\int_{-\infty}^{\infty}\dd t\,e^{\ii\omega t}\Gret(t)
+  =\int_{-\infty}^{\infty}\dd t\,e^{\ii\omega(t-t')}\Gret(t-t')
 \end{equation}
-在上半平面解析.
-
-平面波、自旋对角时写 $G_\sigma(\bk,t)$.密度均匀体系中
+因 $\theta(t)$ 的积分表示
 \begin{equation}
-  G_\sigma(\bk,\omega)
-  =\bigl[
-  \omega-\varepsilon_{\bk}/\hbar
-  -\Sig_\sigma(\bk,\omega)/\hbar
-  \bigr]^{-1}
+  \theta(t)
+  =\int_{-\infty}^{\infty}\frac{\mathrm{d}\nu}{2\pi\ii}
+  \frac{e^{\ii\nu t}}{\nu-\ii0^+}
+  \label{eq:theta_rep}
 \end{equation}
-（Dyson 形式；$\Sig$ 为自能）.
-
-\subsection{时序格林函数}
+而在上半平面解析（对实频率取 $\omega+\ii0^+$）.
 
 零温时序（Feynman）格林函数
 \begin{equation}
   G_{\alpha\beta}(t,t')
   =-\ii\bigl\langle\Tord\,c_\alpha(t)c_\beta\Fd(t')\bigr\rangle
+  \label{eq:Gtimeord}
 \end{equation}
-在微扰展开中最方便：Wick 定理直接作用于编序乘积.它与 $\Gret$/$\Gadv$ 在频率空间通过谱函数相联系,但解析性质不同,不可混用.
+在微扰展开中最方便：Wick 定理直接作用于编序乘积.它与 $\Gret/\Gadv$ 通过谱函数联系,但解析性质不同.
 
-\subsection{Lehmann 表示}
+平面波、自旋对角时写 $G_\sigma(\bk,t)$.相互作用体系中 Dyson 形式为
+\begin{equation}
+  G_\sigma(\bk,\omega)
+  =\bigl[
+  \omega-\varepsilon_{\bk}/\hbar
+  -\Sig_\sigma(\bk,\omega)/\hbar
+  \bigr]^{-1},
+\end{equation}
+其中 $\Sig$ 为自能（第~\ref{sec:dyson}~节）.
 
-设 $H$ 的本征态为 $|N,n\rangle$,能量 $E_{N,n}$.零温、粒子数 $N$ 的基态记为 $\ketN$.在频率空间,
+\subsection{Lehmann 表示：完整推导}
+
+设 $H$ 的共同本征态（粒子数 $N$ 固定的扇区）为 $|N,n\rangle$,$H|N,n\rangle=E_{N,n}|N,n\rangle$.零温下体系处于 $N$ 粒子基态 $\ketN$,能量 $E_N$.考虑对角元 $G^R(\bk,\omega)$（略自旋）.
+
+\textbf{第一步：插入完备性.}海森堡算符 $c_{\bk}(t)=e^{\ii Ht/\hbar}c_{\bk}e^{-\ii Ht/\hbar}$.对 $t>0$,
+\begin{equation}
+\begin{aligned}
+  \langle\{c_{\bk}(t),c_{\bk}\Fd(0)\}\rangle
+  &=\langle c_{\bk}(t)c_{\bk}\Fd\rangle
+  +\langle c_{\bk}\Fd c_{\bk}(t)\rangle\\
+  &=\sum_n
+  e^{-\ii(E_{N+1,n}-E_N)t/\hbar}
+  \bigl|\langle N+1,n|c_{\bk}\Fd\ketN\rangle\bigr|^2\\
+  &\quad
+  +\sum_n
+  e^{-\ii(E_N-E_{N-1,n})t/\hbar}
+  \bigl|\langle N-1,n|c_{\bk}\ketN\rangle\bigr|^2,
+\end{aligned}
+\end{equation}
+其中第一项插入了 $N+1$ 粒子完备性,第二项插入了 $N-1$ 粒子完备性.
+
+\textbf{第二步：乘上 $-\ii\theta(t)$ 并做 Fourier 变换.}利用
+\begin{equation}
+  -\ii\int_0^{\infty}\dd t\,
+  e^{\ii\omega t}e^{-\ii\Omega t}
+  =\frac{1}{\omega-\Omega+\ii0^+},
+\end{equation}
+（因为在积分中取 $\omega\to\omega+\ii0^+$ 以保证收敛）得到
 \begin{equation}
 \begin{aligned}
   \Gret(\bk,\omega)
   &=\sum_n
   \frac{
-  \bigl|\langle N+1,n|c_{\bk\sigma}\Fd\ketN\bigr|^2
+  \bigl|\langle N+1,n|c_{\bk}\Fd\ketN\rangle\bigr|^2
   }{\omega-(E_{N+1,n}-E_N)/\hbar+\ii0^+}\\
   &\quad
   +\sum_n
   \frac{
-  \bigl|\langle N-1,n|c_{\bk\sigma}\ketN\bigr|^2
+  \bigl|\langle N-1,n|c_{\bk}\ketN\rangle\bigr|^2
   }{\omega-(E_N-E_{N-1,n})/\hbar+\ii0^+}.
 \end{aligned}
 \label{eq:lehmannG}
 \end{equation}
-\textbf{推导要点}：把 $\theta(t)$ 写成积分表示,插入 $e^{-\ii Ht/\hbar}$ 的完备本征分解,并对时间做 Fourier 变换；粒子项来自 $c\Fd\ketN$ 投影到 $N+1$ 粒子激发,空穴项来自 $c\ketN$ 投影到 $N-1$.
+第一项为粒子激发（向费米面之上加一个电子）,第二项为空穴激发.
 
-由 \eqref{eq:lehmannG} 立刻得到\term{谱函数}{puhanshu}
+\textbf{有限温.}把对基态的平均换成巨正则平均 $\sum_n e^{-\beta(E_n-\mu N_n)}/Z$,并在矩阵元中保留 $N$ 可变的全体本征态,结构相同,只是权重变成 Boltzmann 因子.
+
+\subsection{谱函数与求和规则}
+
+定义\term{谱函数}{puhanshu}
 \begin{equation}
   A(\bk,\omega)
-  =-\frac{1}{\pi}\Im\,\Gret(\bk,\omega)
-  \ge0,
+  =-\frac{1}{\pi}\Im\,\Gret(\bk,\omega).
+  \label{eq:Adef}
 \end{equation}
-并满足求和规则
+由 \eqref{eq:lehmannG} 与 Sokhotski--Plemelj 公式
 \begin{equation}
-  \int_{-\infty}^{\infty}\dd\omega\,A(\bk,\omega)=1.
+  \frac{1}{x+\ii0^+}
+  =\mathcal{P}\frac{1}{x}-\ii\pi\delta(x),
 \end{equation}
-零温占据数为
+立刻看到 $A(\bk,\omega)$ 是一组正权重的 $\delta$ 峰之和,故
 \begin{equation}
-  n_{\bk\sigma}
-  =\langle c_{\bk\sigma}\Fd c_{\bk\sigma}\rangle
-  =\int_{-\infty}^{\mu/\hbar}
-  \dd\omega\,A(\bk,\omega).
+  A(\bk,\omega)\ge0.
 \end{equation}
-ARPES 等实验在适当近似下探测的正是谱函数 $A(\bk,\omega)$.
+\textbf{求和规则的证明.}把 \eqref{eq:lehmannG} 对 $\omega$ 积分：每个洛伦兹/$\delta$ 贡献权重之和
+\begin{equation}
+\begin{aligned}
+  \int_{-\infty}^{\infty}\dd\omega\,A(\bk,\omega)
+  &=\sum_n\bigl|\langle N+1,n|c\Fd\ketN\rangle\bigr|^2
+  +\sum_n\bigl|\langle N-1,n|c\ketN\rangle\bigr|^2\\
+  &=\langle\{c_{\bk},c_{\bk}\Fd\}\rangle
+  =1.
+\end{aligned}
+\label{eq:Asum}
+\end{equation}
+更一般地,对任意局域正交模 $\{c_\alpha,c_\alpha\Fd\}=1$ 都有 $\int A_{\alpha\alpha}=1$.
+
+\textbf{占据数.}零温下
+\begin{equation}
+  n_{\bk}
+  =\langle c_{\bk}\Fd c_{\bk}\rangle
+  =\int_{-\infty}^{\mu/\hbar}\dd\omega\,A(\bk,\omega),
+\end{equation}
+因为空穴项的谱支位于 $\omega<\mu/\hbar$（相对化学势约定下）.有限温则
+\begin{equation}
+  n_{\bk}
+  =\int_{-\infty}^{\infty}\dd\omega\,A(\bk,\omega)\,f(\omega),
+  \qquad
+  f(\omega)=\frac{1}{e^{\beta(\hbar\omega-\mu)}+1}.
+\end{equation}
+ARPES 在突然近似下测量的是 $A(\bk,\omega)$ 被占据因子调制后的结果.
+
+\subsection{Kramer--Kronig 与谱表示}
+
+由上半平面解析性,
+\begin{equation}
+  \Gret(\bk,\omega)
+  =\int_{-\infty}^{\infty}\dd\omega'
+  \frac{A(\bk,\omega')}{\omega-\omega'+\ii0^+}.
+  \label{eq:GfromA}
+\end{equation}
+其实部与虚部满足 Kramers--Kronig 关系.这与响应函数的因果结构平行（第~\ref{ch:response}~章）.
 
 \subsection{自由传播子}
 
-无相互作用时 $\Sig=0$,
+无相互作用时 $\Sig=0$,本征态即平面波填充的费米海.Lehmann 只留下一个 $\delta$：
+\begin{equation}
+  A_0(\bk,\omega)=\delta(\omega-\varepsilon_{\bk}/\hbar),
+\end{equation}
+从而
 \begin{equation}
   G_0^{\mathrm{R}}(\bk,\omega)
-  =\frac{1}{\omega-\varepsilon_{\bk}/\hbar+\ii0^+\,\sgn(\varepsilon_{\bk}-\mu)},
+  =\frac{1}{\omega-\varepsilon_{\bk}/\hbar+\ii0^+\,\sgn(\varepsilon_{\bk}-\mu)}.
 \end{equation}
-谱函数退化为
-\begin{equation}
-  A_0(\bk,\omega)=\delta(\omega-\varepsilon_{\bk}/\hbar).
-\end{equation}
-时域上（$T=0$,相对化学势量能量）
+（粒子区 $\varepsilon>\mu$ 取 $+\ii0^+$,空穴区取等价约定使谱函数为正 $\delta$.）
+
+时域上（$T=0$）
 \begin{equation}
   G_0(\bk,t)
   =-\ii e^{-\ii\varepsilon_{\bk}t/\hbar}
@@ -99,8 +177,14 @@ ARPES 等实验在适当近似下探测的正是谱函数 $A(\bk,\omega)$.
   \theta(t)\theta(\varepsilon_{\bk}-\mu)
   -\theta(-t)\theta(\mu-\varepsilon_{\bk})
   \bigr].
+  \label{eq:G0t}
 \end{equation}
+\textbf{验证：}对 $t>0$ 只传播费米面以上的粒子；对 $t<0$ 只传播费米面以下的空穴.这正是 Pauli 阻塞的体现.
+
+\begin{example}[从运动方程求自由传播子]
+自由海森堡方程 $\ii\hbar\partial_t c_{\bk}(t)=\varepsilon_{\bk}c_{\bk}(t)$ 给出 $c_{\bk}(t)=e^{-\ii\varepsilon_{\bk}t/\hbar}c_{\bk}$.代入 \eqref{eq:GRGA} 并做 Fourier 变换,同样得到 $G_0^{\mathrm{R}}$.有相互作用时,运动方程耦合更高阶关联,需截断或自能参数化.
+\end{example}
 
 \begin{note}
-记住三分法：\textbf{推迟}格林函数管因果与响应；\textbf{时序}格林函数管零温图技术；\textbf{Matsubara}格林函数管有限温平衡（选读）.三者由同一谱函数通过不同积分核相互转换.
+记住三分法：\textbf{推迟}格林函数管因果、谱与响应；\textbf{时序}格林函数管零温图技术；\textbf{Matsubara}格林函数管有限温平衡（选读）.三者由同一谱函数通过不同积分核转换.
 \end{note}

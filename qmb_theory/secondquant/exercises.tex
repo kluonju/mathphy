@@ -1,17 +1,23 @@
 \begin{problemset}
 \renewcommand{\theenumi}{\thechapter.\arabic{enumi}}
 \renewcommand{\labelenumi}{\theenumi.}
-\item 由费米反对易关系证明：$n_\alpha^2=n_\alpha$,且 $c_\alpha\Fd c_\alpha\Fd=0$.并解释其与泡利原理的关系.
+\item 由费米反对易关系显式证明 $n_\alpha^2=n_\alpha$ 与 $c_\alpha\Fd c_\alpha\Fd=0$.再证明若 $|\phi\rangle$ 被 $c_\alpha\Fd$ 作用两次则范数为零,从而解释泡利原理.
 
-\item 证明场算符满足 $\{\psi_\sigma(\br),\psi_{\sigma'}\Fd(\brp)\}=\delta_{\sigma\sigma'}\delta(\br-\brp)$,由此推导 $\hat n(\br)$ 的对易关系 $[\hat n(\br),\psi_\sigma(\brp)]=-\delta(\br-\brp)\psi_\sigma(\brp)$.
+\item 完成场算符反对易关系 \eqref{eq:field_ac} 的证明,并由此推导 $[\hat n(\br),\psi_\sigma(\brp)]=-\delta(\br-\brp)\psi_\sigma(\brp)$ 与 $[\hat n(\br),\hat n(\brp)]=0$.
 
-\item 从一阶量子化单体算符出发,详细写出动能在平面波基下的二次量子化形式.
+\item 从一阶量子化单体算符出发,按本节 Laplace 展开思路,详细写出动能在平面波基下二次量子化的每一步.
 
-\item 验证库仑相互作用可写成
-  $V=\frac{1}{2V}\sum_{\bq\neq0}v_{\bq}(\hat n_{\bq}\hat n_{-\bq}-\hat N)$,
-  并说明 $-\hat N$ 的来源.
+\item 验证库仑相互作用可写成 \eqref{eq:Vnn},并说明 $-\hat N$ 的来源.特别检查：若忘记减去 $\hat N$,自作用能如何发散？
 
-\item 对一维光学声子（Einstein 模 $\omega_0$）与局域电子的简化耦合 $H_{\mathrm{ep}}=g\sum_i n_i(b_i+b_i\Fd)$,定性讨论小极化子图像：为什么有效跃迁被指数压低？
+\item 用海森堡方程计算自由费米气中 $c_{\bk\sigma}(t)$,再对含 \eqref{eq:Vcoulomb} 的相互作用写出 $[c_{\bk\sigma},V]$ 的前几步（不必算完所有指标重排）.
 
-\item （选做）计算三维 jellium 的 $r_s$ 与 $k_F a_B$ 的换算关系,并估计金属铝（取典型密度）的 $r_s$ 量级.
+\item 由形变势图像说明为什么声学支耦合 $|M_q|\propto\sqrt{q}$.再从 \eqref{eq:Veff_ph} 讨论何时有效相互作用为吸引.
+
+\item （选做）计算三维 jellium 的 $k_F a_B$ 与 $r_s$ 的换算,并估计 $r_s=4$ 时 $\varepsilon_F$ 与 $e^2/a$ 的比值量级.
+
+\item 详细证明：对费米真空,$c_{\alpha_1}\Fd\cdots c_{\alpha_N}\Fd\vac$ 在指标递增时归一,并写出任意置换的符号因子.
+\item 由场算符推导 $[\hat n_{\bq},c_{\bk\sigma}]=-c_{\bk-\bq,\sigma}$（写明离散动量约定）,再计算 $[\hat n_{\bq},T]$.
+\item 把库仑矩阵元从实空间积分做到 $v_q=4\pi e^2/q^2$,写出每一步变量替换.
+\item 从两格点 Hubbard 模型出发,用投影方法大纲推出 $J=4t^2/U$ 的因子来源（允许只算单态通道）.
+
 \end{problemset}

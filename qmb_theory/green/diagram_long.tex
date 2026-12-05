@@ -1,0 +1,63 @@
+\section{图规则细表与一、二阶图计算}
+\idx{图规则}{gutuguize}
+
+\subsection{零温实频约定（本书）}
+
+我们采用：
+\begin{enumerate}
+  \item 电子线：$G_0(\bk,\omega)=[\omega-\varepsilon_{\bk}/\hbar+\ii0^+\sgn(\varepsilon_{\bk}-\mu)]^{-1}$;
+  \item 库仑线：$-v_{\bq}=-4\pi e^2/q^2$（在适当总体因子下）;
+  \item 每个顶点：$(2\pi)^4\delta$ 守恒；
+  \item 费米圈：$(-1)$;
+  \item 频率--动量积分：$\int\mathrm{d}\omega\mathrm{d}^3k/(2\pi)^4$.
+\end{enumerate}
+具体 $\ii$ 的安置以最终 $G$ 的谱函数非负为准；若与某教材差一个 $\ii$,应整本书一致地改.
+
+\subsection{一阶 Hartree}
+
+Hartree 图对应
+\begin{equation}
+  \Sig^{\mathrm{H}}
+  =v_{\bq=0}n,
+\end{equation}
+在 jellium 中与背景抵消.非均匀体系中它就是 $v_{\mathrm{H}}(\br)$.
+
+\subsection{一阶 Fock}
+
+\begin{equation}
+  \Sig^{\mathrm{x}}(\bk)
+  =-\int\frac{\mathrm{d}^3q}{(2\pi)^3}
+  v_{\bq}\,n_{\bk-\bq}.
+\end{equation}
+\textbf{计算费米球：}即第~\ref{ch:hf-dft}~章的交换自能积分.
+
+\subsection{二阶：直接与交换气泡}
+
+二阶真空能与自能含若干拓扑.对短程 $U$,日落自能
+\begin{equation}
+  \Sig^{(2)}(\bk,\omega)
+  =U^2
+  \int
+  \frac{\mathrm{d}^3k_1}{(2\pi)^3}
+  \frac{\mathrm{d}^3k_2}{(2\pi)^3}
+  \frac{
+  n_{k_1}(1-n_{k_2})(1-n_{k_1-k_2+\bk})
+  +(1-n_{k_1})n_{k_2}n_{k_1-k_2+\bk}
+  }{
+  \omega-\varepsilon_{k_1}+\varepsilon_{k_2}+\varepsilon_{k_1-k_2+\bk}+\ii0^+\cdots
+  }
+\end{equation}
+（示意结构）.虚部在能壳上给出衰宽的相空间.
+
+\subsection{连通性检查表}
+
+画完图后自问：
+\begin{itemize}
+  \item 是否连通？真空泡是否已与分母相消？
+  \item 是否 1PI？若可切断一条 $G_0$ 分成两块,则属于 Dyson 迭代而非 $\Sig$ 的骨架；
+  \item 对称因子是否正确？（两个等价顶点交换等）
+\end{itemize}
+
+\begin{example}[数对称因子]
+两个相同气泡串在库仑线上：自同构群阶为 $2$,对称因子 $1/2$.这与环图自由能公式中的 $\frac12\mathrm{Tr}\ln(1-v\Pi)$ 一致.
+\end{example}

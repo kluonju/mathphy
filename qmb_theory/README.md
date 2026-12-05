@@ -12,7 +12,7 @@ latexmk -xelatex main.tex
 ```
 
 需要：TeX Live（或等价发行版）、`xelatex`、`biber`、中文字体（ctex 默认即可）。
-产物为 `main.pdf`。
+产物为 `main.pdf`（当前约 100+ 页讲义）。
 
 清理辅助文件：
 

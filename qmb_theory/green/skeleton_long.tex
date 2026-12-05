@@ -1,0 +1,28 @@
+\section{骨架图、穿衣与自洽循环}
+\idx{骨架图}{gujiatu}
+
+\subsection{重复计算问题}
+
+若自能图的内部电子线用 $G_0$,而 Dyson 又用 $\Sig$ 串联 $G_0$,则某些拓扑会被重复计数.骨架（skeleton）展开要求：$\Sig$ 的图中所有电子线都是全格林函数 $G$,且图本身不可约.
+
+\subsection{自洽循环}
+
+\begin{enumerate}
+  \item 猜 $G$（或 $\Sig$）;
+  \item 用骨架公式由 $G$ 构造 $\Sig[G]$;
+  \item 由 Dyson 更新 $G=[G_0^{-1}-\Sig]^{-1}$;
+  \item 迭代至收敛.
+\end{enumerate}
+HF 是最简单的自洽：$\Sig$ 瞬时且线性依赖于密度矩阵.
+
+\subsection{$\Phi$-可导}
+
+若存在泛函 $\Phi[G]$ 使 $\Sig=\delta\Phi/\delta G$,则近似自动满足一组守恒律与热力学一致性（Baym）.环图 $\Phi$ 给出 RPA/GW 类近似;更复杂的梯子图对应 T-matrix 等.
+
+\subsection{计算复杂度与物理选择}
+
+全频自洽 GW 成本高;许多固体计算用一次性 $G_0W_0$.课程强调：\textbf{自洽与否、骨架与否}改变的不仅是数值,也可能改变守恒与谱权分布.
+
+\begin{note}
+正课要求能陈述骨架自洽的逻辑;具体 GW 实现留给计算物理专题.
+\end{note}

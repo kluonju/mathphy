@@ -1,18 +1,29 @@
 \section{简介}
 \idx{平均场}{pingjunchang}
+\idx{交换}{jiaohuan}
+\idx{关联}{guanlian}
 
-精确求解一般库仑多体问题几乎不可能.实用路线是：
+精确求解一般库仑多体问题几乎不可能.实用路线有三条彼此纠缠的线索：
 \begin{enumerate}
-  \item 选择一个受限制的试探态族（如 Slater 行列式）；
-  \item 在该族上变分最小化能量；
-  \item 或寻找一个等效单体问题,使其密度等于真实基态密度.
+  \item \textbf{变分}：在受限制的试探态族（如单一 Slater 行列式）上最小化能量；
+  \item \textbf{图/自能截断}：在微扰级数中保留特定拓扑（如 HF 保留一阶 1PI）；
+  \item \textbf{变量替换}：把基本变量从多体波函数换成密度 $n(\br)$（DFT）.
 \end{enumerate}
-Hartree 方法用乘积波函数,忽略交换；Fock 引入反对称化,得到 HF.DFT 则根本改变变量：从波函数转向密度 $n(\br)$.
 
-三类效应常被区分：
+三类能量贡献常被区分：
 \begin{itemize}
-  \item \textbf{经典库仑（Hartree）能}：由平均电荷密度产生的静电能量；
-  \item \textbf{交换（exchange）}：Pauli 原理导致的同自旋电子相互回避,降低库仑惩罚；
-  \item \textbf{关联（correlation）}：超出 HF 的动力学关联,进一步关联不同电子的运动.
+  \item \textbf{Hartree（经典库仑）能}：由平均电荷密度产生的静电自能
+  \begin{equation}
+    E_{\mathrm{H}}[n]
+    =\frac{e^2}{2}
+    \int\dr\,\drp\,
+    \frac{n(\br)n(\brp)}{|\br-\brp|};
+  \end{equation}
+  \item \textbf{交换}：Pauli 原理导致同自旋电子相互回避（交换孔）,降低库仑惩罚；HF 在单行列式层面精确包含它；
+  \item \textbf{关联}：超出单一 Slater 行列式的一切动力学关联.
 \end{itemize}
-HF 精确包含交换（在单一行列式层面）,但完全忽略关联.DFT 形式上把交换与关联都塞进交换关联泛函 $E_{\mathrm{xc}}[n]$,近似的质量决定计算精度.
+HF 完全忽略关联；DFT 形式上把交换与关联打包进 $E_{\mathrm{xc}}[n]$,近似质量决定精度.
+
+\begin{note}
+同一物理可以有三种语言：波函数（CI/耦联簇）、格林函数（自能/顶点）、密度泛函.本章先走变分 HF,再走 HK/KS.读 Kohn 演讲~\cite{kohn1999}有助于理解“为什么密度够用”.
+\end{note}

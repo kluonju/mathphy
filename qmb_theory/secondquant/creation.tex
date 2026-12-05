@@ -1,6 +1,7 @@
 \section{产生湮灭算符和基本性质}
 \idx{产生算符}{chanshengsuanfu}
 \idx{湮灭算符}{yanmiesuanfu}
+\idx{二次量子化}{erciliangzihua}
 
 \subsection{定义与代数}
 
@@ -9,87 +10,206 @@
   [b_\alpha,b_\beta\Fd]=\delta_{\alpha\beta},
   \qquad
   [b_\alpha,b_\beta]=[b_\alpha\Fd,b_\beta\Fd]=0;
+  \label{eq:bose_alg}
 \end{equation}
 费米子满足反对易关系
 \begin{equation}
   \{c_\alpha,c_\beta\Fd\}=\delta_{\alpha\beta},
   \qquad
   \{c_\alpha,c_\beta\}=\{c_\alpha\Fd,c_\beta\Fd\}=0.
+  \label{eq:fermi_alg}
 \end{equation}
-粒子数算符 $n_\alpha=a_\alpha\Fd a_\alpha$（$a$ 代表 $b$ 或 $c$）的本征值为占据数.
+粒子数算符 $n_\alpha=a_\alpha\Fd a_\alpha$（$a$ 代表 $b$ 或 $c$）.
 
-对费米子,若约定模式按固定次序排列,则
+\textbf{由代数推导 $n_\alpha$ 的谱.}对费米子,用 \eqref{eq:fermi_alg}：
 \begin{equation}
-  c_\alpha\lvert\{n\}\rangle
-  =(-1)^{S_\alpha}\sqrt{n_\alpha}\,\lvert n_\alpha-1\rangle,
-  \qquad
-  c_\alpha\Fd\lvert\{n\}\rangle
-  =(-1)^{S_\alpha}\sqrt{1-n_\alpha}\,\lvert n_\alpha+1\rangle,
+  n_\alpha^2
+  =c_\alpha\Fd c_\alpha c_\alpha\Fd c_\alpha
+  =c_\alpha\Fd\bigl(1-c_\alpha\Fd c_\alpha\bigr)c_\alpha
+  =c_\alpha\Fd c_\alpha
+  =n_\alpha,
 \end{equation}
-其中 $S_\alpha=\sum_{\beta<\alpha}n_\beta$ 是相位因子,用以保持整体反对称.
+其中用到 $c_\alpha c_\alpha=0$.故 $n_\alpha(n_\alpha-1)=0$,本征值只能是 $0$ 或 $1$.
+对玻色子,标准构造是：真空 $b_\alpha\vac=0$,归一化态
+\begin{equation}
+  |n_\alpha\rangle
+  =\frac{(b_\alpha\Fd)^{n_\alpha}}{\sqrt{n_\alpha!}}\vac,
+\end{equation}
+并验证 $b_\alpha|n\rangle=\sqrt{n}|n-1\rangle$,$b_\alpha\Fd|n\rangle=\sqrt{n+1}|n+1\rangle$.
 
-\subsection{场算符与密度}
+对费米子,若约定模式按固定全序排列,则
+\begin{equation}
+\begin{aligned}
+  c_\alpha|\{n\}\rangle
+  &=(-1)^{S_\alpha}\sqrt{n_\alpha}\,|n_\alpha-1\rangle,\\
+  c_\alpha\Fd|\{n\}\rangle
+  &=(-1)^{S_\alpha}\sqrt{1-n_\alpha}\,|n_\alpha+1\rangle,
+\end{aligned}
+\end{equation}
+其中相位 $S_\alpha=\sum_{\beta<\alpha}n_\beta$ 保证：把 $c_\alpha\Fd$ 穿过更小指标的占据费米子时,每次贡献一个负号,从而整体反对称.
 
-在坐标表象中,
+\begin{example}[费米符号]
+两模系统,先在模 $1$ 上产生再在模 $2$ 上产生：
+\begin{equation}
+  c_2\Fd c_1\Fd\vac
+  =-c_1\Fd c_2\Fd\vac,
+\end{equation}
+因为 $\{c_1\Fd,c_2\Fd\}=0$.这与 Slater 行列式交换两行出负号完全一致.
+\end{example}
+
+\subsection{场算符：定义与反对易关系的证明}
+
+在坐标表象中定义场算符
 \begin{equation}
   \psi_\sigma(\br)
   =\sum_\alpha \phi_\alpha(\br)\,c_{\alpha\sigma},
   \qquad
   \psi_\sigma\Fd(\br)
   =\sum_\alpha \phi_\alpha^*(\br)\,c_{\alpha\sigma}\Fd,
+  \label{eq:field_def}
 \end{equation}
-并满足
+其中 $\phi_\alpha(\br)=\langle\br|\alpha\rangle$.我们证明
 \begin{equation}
   \{\psi_\sigma(\br),\psi_{\sigma'}\Fd(\brp)\}
   =\delta_{\sigma\sigma'}\delta(\br-\brp).
+  \label{eq:field_ac}
 \end{equation}
-粒子密度与粒子数算符为
+
+\textbf{证明.}把 \eqref{eq:field_def} 代入左边：
+\begin{equation}
+\begin{aligned}
+  \{\psi_\sigma(\br),\psi_{\sigma'}\Fd(\brp)\}
+  &=\sum_{\alpha\beta}
+  \phi_\alpha(\br)\phi_\beta^*(\brp)
+  \{c_{\alpha\sigma},c_{\beta\sigma'}\Fd\}\\
+  &=\delta_{\sigma\sigma'}
+  \sum_{\alpha}
+  \phi_\alpha(\br)\phi_\alpha^*(\brp)
+  =\delta_{\sigma\sigma'}\delta(\br-\brp),
+\end{aligned}
+\end{equation}
+最后一步用了单粒子完备性 $\sum_\alpha|\alpha\rangle\langle\alpha|=1$ 在坐标表象中的核.同理
+\begin{equation}
+  \{\psi_\sigma(\br),\psi_{\sigma'}(\brp)\}=0.
+\end{equation}
+
+粒子密度与总粒子数
 \begin{equation}
   \hat n(\br)=\sum_\sigma\psi_\sigma\Fd(\br)\psi_\sigma(\br),
   \qquad
   \hat N=\int\dr\,\hat n(\br)
   =\sum_{\alpha\sigma}c_{\alpha\sigma}\Fd c_{\alpha\sigma}.
 \end{equation}
+\textbf{密度与场的对易关系}（推导）：
+\begin{equation}
+\begin{aligned}
+  [\hat n(\br),\psi_\sigma(\brp)]
+  &=\sum_{\sigma'}
+  \bigl[
+  \psi_{\sigma'}\Fd(\br)\psi_{\sigma'}(\br),
+  \psi_\sigma(\brp)
+  \bigr]\\
+  &=\sum_{\sigma'}
+  \psi_{\sigma'}\Fd(\br)
+  \bigl\{\psi_{\sigma'}(\br),\psi_\sigma(\brp)\bigr\}
+  -\sum_{\sigma'}
+  \bigl\{\psi_{\sigma'}\Fd(\br),\psi_\sigma(\brp)\bigr\}
+  \psi_{\sigma'}(\br).
+\end{aligned}
+\end{equation}
+第一项因 $\{\psi,\psi\}=0$ 而消失；第二项用 \eqref{eq:field_ac} 得
+\begin{equation}
+  [\hat n(\br),\psi_\sigma(\brp)]
+  =-\delta(\br-\brp)\psi_\sigma(\brp).
+  \label{eq:n_psi}
+\end{equation}
+直观上：$\psi_\sigma(\brp)$ 在 $\brp$ 处湮灭一个粒子,故与密度的对易子带一个负的 $\delta$ 函数.
+
 平面波基 $\phi_{\bk}(\br)=V^{-1/2}e^{\ii\bk\cdot\br}$ 下,
 \begin{equation}
   \psi_\sigma(\br)
   =\frac{1}{\sqrt{V}}\sum_{\bk}
   e^{\ii\bk\cdot\br}c_{\bk\sigma},
 \end{equation}
-密度起伏的 Fourier 分量（Giuliani--Vignale 常用记号）为
+密度起伏的 Fourier 分量定义为
 \begin{equation}
   \hat n_{\bq}
+  =\int\dr\,e^{-\ii\bq\cdot\br}\hat n(\br)
   =\sum_{\bk\sigma}
-  c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}
-  =\int\dr\,e^{-\ii\bq\cdot\br}\hat n(\br).
+  c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}.
+  \label{eq:nq}
 \end{equation}
+\textbf{验证第二式}：把 $\hat n(\br)=\sum_\sigma\psi_\sigma\Fd\psi_\sigma$ 与平面波展开代入,对 $\br$ 积分产生 $\delta_{\bk',\bk+\bq}$,即得.
 
-\subsection{单体算符的二次量子化}
+\subsection{单体算符的二次量子化：完整推导}
 
-一阶量子化中单体算符 $A=\sum_{i=1}^N a(i)$.在 Fock 空间中,
+\textbf{命题.}一阶量子化单体算符 $A=\sum_{i=1}^N a(i)$ 在 Fock 空间中表示为
 \begin{equation}
   A=\sum_{\alpha\beta}
   \langle\alpha|a|\beta\rangle\,c_\alpha\Fd c_\beta.
+  \label{eq:A2nd}
 \end{equation}
-推导要点：在 $N$ 粒子反对称态上,把 $a(1)$ 夹在两 Slater 行列式之间,用 Laplace 展开与轨道正交性,只留下单粒子矩阵元；再用产生湮灭算符重写占据数的升降.动能与外势因此成为
+
+\textbf{推导.}取两组占据数确定的 Fermi 组态 $|\Phi\rangle=c_{\alpha_1}\Fd\cdots c_{\alpha_N}\Fd\vac$ 与 $|\Phi'\rangle=c_{\beta_1}\Fd\cdots c_{\beta_N}\Fd\vac$（指标已按全序排好）.在坐标表象中它们是 Slater 行列式.矩阵元
 \begin{equation}
-  T=\sum_{\bk\sigma}\frac{\hbar^2k^2}{2m}
-  c_{\bk\sigma}\Fd c_{\bk\sigma},
-  \qquad
+  \langle\Phi'|A|\Phi\rangle
+  =\sum_{i=1}^N
+  \langle\Phi'|a(i)|\Phi\rangle.
+\end{equation}
+由于全同性,每一项相等,故 $=N\langle\Phi'|a(1)|\Phi\rangle$.把 Slater 行列式按第一行（粒子 $1$）做 Laplace 展开：
+\begin{equation}
+\begin{aligned}
+  &\langle\Phi'|a(1)|\Phi\rangle\\
+  &=\frac{1}{N!}
+  \sum_{P,Q}\mathrm{sgn}(P)\mathrm{sgn}(Q)
+  \int\dd\bx_1\cdots\dd\bx_N\,
+  \phi_{\beta_{Q1}}^*(\bx_1)
+  a(1)\phi_{\alpha_{P1}}(\bx_1)
+  \prod_{j=2}^N
+  \phi_{\beta_{Qj}}^*(\bx_j)\phi_{\alpha_{Pj}}(\bx_j).
+\end{aligned}
+\end{equation}
+对 $\bx_2,\ldots,\bx_N$ 积分并用轨道正交性,只有当 $\{\alpha_{P2},\ldots,\alpha_{PN}\}$ 与 $\{\beta_{Q2},\ldots,\beta_{QN}\}$ 为同一集合时才非零.此时剩下的是单粒子矩阵元 $\langle\beta|a|\alpha\rangle$,而排列符号给出费米符号.把结果改写回产生湮灭语言：改变一个占据（$\beta\leftarrow\alpha$）正对应 $c_\beta\Fd c_\alpha$ 的矩阵元.对所有组态成立后,即得算符等式 \eqref{eq:A2nd}.
+
+特殊情形：
+\begin{equation}
+\begin{aligned}
+  T
+  &=\sum_{\bk\sigma}\frac{\hbar^2k^2}{2m}
+  c_{\bk\sigma}\Fd c_{\bk\sigma},\\
   V_{\mathrm{ext}}
-  =\sum_{\bk\bk'\sigma}
+  &=\sum_{\bk\bk'\sigma}
   \tilde v_{\mathrm{ext}}(\bk-\bk')
-  c_{\bk\sigma}\Fd c_{\bk'\sigma}.
+  c_{\bk\sigma}\Fd c_{\bk'\sigma},
+\end{aligned}
+\end{equation}
+其中 $\tilde v_{\mathrm{ext}}(\bq)=V^{-1}\int\dr\,e^{-\ii\bq\cdot\br}v_{\mathrm{ext}}(\br)$.
+
+在场算符语言中,同一结果写为
+\begin{equation}
+  A
+  =\sum_\sigma\int\dr\,\drp\,
+  \psi_\sigma\Fd(\br)
+  \langle\br|a|\brp\rangle
+  \psi_\sigma(\brp).
+\end{equation}
+若 $a=-\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}(\br)$（对角坐标核）,则
+\begin{equation}
+  A
+  =\sum_\sigma\int\dr\,
+  \psi_\sigma\Fd(\br)
+  \Bigl(-\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}(\br)\Bigr)
+  \psi_\sigma(\br).
 \end{equation}
 
-\subsection{二体相互作用}
+\subsection{二体相互作用：完整推导}
 
-二体算符 $V=\frac12\sum_{i\neq j}v(\br_i-\br_j)$ 的二次量子化形式为
+\textbf{命题.}二体算符 $V=\frac12\sum_{i\neq j}v(\br_i-\br_j)$ 的二次量子化形式为
 \begin{equation}
   V=\frac12\sum_{\alpha\beta\gamma\delta}
   \langle\alpha\beta|v|\gamma\delta\rangle
   c_\alpha\Fd c_\beta\Fd c_\delta c_\gamma,
-\label{eq:V2nd}
+  \label{eq:V2nd}
 \end{equation}
 其中
 \begin{equation}
@@ -98,16 +218,40 @@
   \phi_\alpha^*(\br)\phi_\beta^*(\brp)
   v(\br-\brp)
   \phi_\gamma(\br)\phi_\delta(\brp).
+  \label{eq:Vmat}
 \end{equation}
-算符顺序取 $c\Fd c\Fd c\,c$,以使费米子符号与行列式展开一致.
+算符顺序取 $c\Fd c\Fd c\,c$（先写两个产生、再写两个湮灭时指标为 $\alpha\beta\delta\gamma$ 的习惯写法）,以使费米符号与行列式展开一致.
 
-对平移不变的库仑作用 $v(\br)=e^2/r$,平面波矩阵元只在动量守恒时非零.令
+\textbf{推导要点.}与单体情形类似,在两个 Slater 行列式之间插入 $\frac12\sum_{i\neq j}v(i,j)$.由全同性可化为 $\frac{N(N-1)}{2}$ 乘上只作用在粒子 $1,2$ 上的矩阵元.对粒子 $1,2$ 做 $2\times2$ 的 Laplace 型展开,并用剩余 $N-2$ 个轨道的正交性,得到
 \begin{equation}
-  v_{\bq}=\int\dr\,e^{-\ii\bq\cdot\br}\frac{e^2}{r}
-  =\frac{4\pi e^2}{q^2}
-  \qquad(q\neq0),\label{eq:vq}
+  \langle\Phi'|V|\Phi\rangle
+  =\frac12\sum_{\alpha\beta\gamma\delta}
+  \langle\alpha\beta|v|\gamma\delta\rangle
+  \langle\Phi'|c_\alpha\Fd c_\beta\Fd c_\delta c_\gamma|\Phi\rangle.
 \end{equation}
-则（自旋守恒、忽略 $q=0$ 项时）
+（若 $\Phi,\Phi'$ 的占据差多于两个轨道,矩阵元为零——与二体算符的选择定则一致.）这确立了 \eqref{eq:V2nd}.
+
+对平移不变库仑作用 $v(\br)=e^2/|\br|$,平面波矩阵元只在动量守恒时非零.计算
+\begin{equation}
+\begin{aligned}
+  &\langle\bk_1\sigma_1,\bk_2\sigma_2|v|\bk_3\sigma_3,\bk_4\sigma_4\rangle\\
+  &=\frac{1}{V^2}
+  \int\dr\,\drp\,
+  e^{-\ii\bk_1\cdot\br}e^{-\ii\bk_2\cdot\brp}
+  \frac{e^2}{|\br-\brp|}
+  e^{\ii\bk_3\cdot\br}e^{\ii\bk_4\cdot\brp}
+  \delta_{\sigma_1\sigma_3}\delta_{\sigma_2\sigma_4}.
+\end{aligned}
+\end{equation}
+令 $\bR=(\br+\brp)/2$,$\bs=\br-\brp$,对 $\bR$ 积分得 $(2\pi)^3\delta(\bk_1+\bk_2-\bk_3-\bk_4)$（有限体积下为 $V\delta_{\bk_1+\bk_2,\bk_3+\bk_4}$）.对 $\bs$ 积分给出
+\begin{equation}
+  v_{\bq}
+  =\int\dr\,e^{-\ii\bq\cdot\br}\frac{e^2}{r}
+  =\frac{4\pi e^2}{q^2}
+  \qquad(q\neq0),
+  \label{eq:vq}
+\end{equation}
+其中 $\bq=\bk_1-\bk_3$.于是（自旋守恒）
 \begin{equation}
   V=\frac{1}{2V}\sum_{\bq\neq0}v_{\bq}
   \sum_{\substack{\bk\bk'\\ \sigma\sigma'}}
@@ -115,14 +259,22 @@
   c_{\bk'-\bq,\sigma'}\Fd
   c_{\bk',\sigma'}
   c_{\bk,\sigma}.
-\label{eq:Vcoulomb}
+  \label{eq:Vcoulomb}
 \end{equation}
-等价地,
+\textbf{与密度写法的等价.}由 \eqref{eq:nq},
+\begin{equation}
+  \hat n_{\bq}\hat n_{-\bq}
+  =\sum_{\substack{\bk\bk'\\ \sigma\sigma'}}
+  c_{\bk\sigma}\Fd c_{\bk+\bq,\sigma}
+  c_{\bk'\sigma'}\Fd c_{\bk'-\bq,\sigma'}.
+\end{equation}
+把右边的算符排成 $c\Fd c\Fd c\,c$ 时,需把中间的 $c$ 与 $c\Fd$ 反对易一次,产生额外的对角项 $\sum_{\bk\sigma}c_{\bk\sigma}\Fd c_{\bk\sigma}=\hat N$（当动量匹配时）.仔细处理 $q=0$ 与自作用后,得到
 \begin{equation}
   V=\frac{1}{2V}\sum_{\bq\neq0}v_{\bq}
-  \bigl(\hat n_{\bq}\hat n_{-\bq}-\hat N\bigr),
+  \bigl(\hat n_{\bq}\hat n_{-\bq}-\hat N\bigr).
+  \label{eq:Vnn}
 \end{equation}
-其中 $-\hat N$ 来自 $i=j$ 自作用的扣除.
+其中 $-\hat N$ 来自 $i=j$ 自作用的扣除：原始 $\frac12\sum_{i\neq j}$ 不含自能,而 $\hat n_{\bq}\hat n_{-\bq}$ 的算符乘积含自作用贡献.
 
 \begin{example}[自由费米气]
 无相互作用时
@@ -132,19 +284,48 @@
   \qquad
   \varepsilon_{\bk}=\frac{\hbar^2k^2}{2m}.
 \end{equation}
-零温基态为费米海：$n_{\bk\sigma}=\theta(k_F-k)$,密度
+零温基态为费米海：$n_{\bk\sigma}=\theta(k_F-k)$.密度
 \begin{equation}
-  n=\frac{N}{V}=\frac{k_F^3}{3\pi^2}
-  \quad\Rightarrow\quad
-  k_F=(3\pi^2 n)^{1/3}.
+  n=\frac{N}{V}=\frac{1}{V}\sum_{\bk\sigma}\theta(k_F-k)
+  \xrightarrow{V\to\infty}
+  2\int_{|\bk|<k_F}\frac{\mathrm{d}^3k}{(2\pi)^3}
+  =\frac{k_F^3}{3\pi^2},
+\end{equation}
+故 $k_F=(3\pi^2 n)^{1/3}$.每粒子动能
+\begin{equation}
+  \frac{\langle T\rangle}{N}
+  =\frac{3}{5}\varepsilon_F,
+  \qquad
+  \varepsilon_F=\frac{\hbar^2k_F^2}{2m}.
 \end{equation}
 \end{example}
 
-\subsection{运动方程}
+\subsection{运动方程与关联层级}
 
 海森堡运动方程
 \begin{equation}
   \ii\hbar\partial_t c_{\bk\sigma}(t)
-  =[c_{\bk\sigma}(t),H]
+  =[c_{\bk\sigma}(t),H].
 \end{equation}
-在含 \eqref{eq:Vcoulomb} 时,右边产生三个算符的乘积,从而关联函数满足 Martin--Schwinger 无穷层级.平均场截断（用密度平均值替换算符）即导向 Hartree--Fock.
+取 $H=T+V$ 如 \eqref{eq:Vcoulomb}.动能部分给出
+\begin{equation}
+  [c_{\bk\sigma},T]=\varepsilon_{\bk}c_{\bk\sigma}.
+\end{equation}
+相互作用部分：用 $[A,BC]=[A,B]C+B[A,C]$ 及费米反对易,得到
+\begin{equation}
+\begin{aligned}
+  [c_{\bk\sigma},V]
+  &=\frac{1}{V}\sum_{\bq\neq0}v_{\bq}
+  \sum_{\bk'\sigma'}
+  c_{\bk+\bq,\sigma}\Fd
+  c_{\bk'-\bq,\sigma'}
+  c_{\bk',\sigma'}
+  +\text{（指标重排的等价项）}.
+\end{aligned}
+\end{equation}
+右边是三个算符的乘积.因此单粒子格林函数的运动方程会耦合到两点以上的关联函数,再写下一点方程又耦合到更高阶——这就是 Martin--Schwinger 层级.平均场截断把三点函数替换为密度平均值乘两点函数,即导向 Hartree--Fock（第~\ref{ch:hf-dft}~章）.
+
+\begin{note}
+“二次量子化与表象无关”：先选便于求解 $H_0$ 的基（平面波、布洛赫、Wannier）,再用场算符写相互作用；图技术中的动量标签即来自该选择.变换
+$c_\alpha=\sum_\beta U_{\alpha\beta}c'_\beta$ 在 $U$ 酉时保持代数 \eqref{eq:fermi_alg}.
+\end{note}

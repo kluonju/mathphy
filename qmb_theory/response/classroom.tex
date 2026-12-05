@@ -1,0 +1,64 @@
+\section{课堂推导：从对易子到 f-sum 的逐步演算}
+\idx{课堂推导}{ketangtuidao}
+
+本节把 f-sum 证明拆成课堂可逐步书写的演算.
+
+\subsection{步骤 1：一阶量子化密度}
+
+\begin{equation}
+  \hat n_{\bq}
+  =\sum_{i=1}^N e^{-\ii\bq\cdot\br_i}.
+\end{equation}
+
+\subsection{步骤 2：与动量的对易}
+
+\begin{equation}
+  [e^{-\ii\bq\cdot\br},p_j]
+  =\hbar q_j e^{-\ii\bq\cdot\br},
+\end{equation}
+因为在坐标表象 $p_j=-\ii\hbar\partial_j$,直接作用在平面波相位上.
+
+\subsection{步骤 3：与动能的对易}
+
+\begin{equation}
+\begin{aligned}
+  [\hat n_{\bq},T]
+  &=\sum_i\frac{1}{2m}[\hat n_{\bq},\bp_i^2]
+  =\sum_i\frac{1}{2m}
+  \bigl(
+  [\hat n_{\bq},\bp_i]\cdot\bp_i
+  +\bp_i\cdot[\hat n_{\bq},\bp_i]
+  \bigr).
+\end{aligned}
+\end{equation}
+代入 $[\hat n_{\bq},\bp_i]=\hbar\bq\,e^{-\ii\bq\cdot\br_i}$,整理得
+\begin{equation}
+  [\hat n_{\bq},T]
+  =\sum_i e^{-\ii\bq\cdot\br_i}
+  \Bigl(
+  \frac{\hbar\bq\cdot\bp_i}{m}
+  +\frac{\hbar^2 q^2}{2m}
+  \Bigr).
+\end{equation}
+
+\subsection{步骤 4：再与 $n_{-\bq}$ 对易}
+
+计算 $[[n_{\bq},T],n_{-\bq}]$.只有相位因子与 $p$ 的对易留下 $c$-数：
+\begin{equation}
+  [[n_{\bq},T],n_{-\bq}]
+  =\frac{N\hbar^2 q^2}{m}.
+\end{equation}
+势能若只依赖坐标,与 $n$ 对易,不出现.
+
+\subsection{步骤 5：接到谱矩}
+
+响应函数 Lehmann 虚部的 $\omega$ 一阶矩等于（至约定系数）双对易子的期待值,于是
+\begin{equation}
+  \int_0^\infty\mathrm{d}\omega\,
+  \omega\bigl(-\Im\chie_{nn}(q,\omega)\bigr)
+  =\pi n\frac{q^2}{m}.
+\end{equation}
+
+\begin{note}
+建议在黑板/笔记上不看讲义独立完成步骤 2--4.这是本课程``必须会手推''的推导之一.
+\end{note}

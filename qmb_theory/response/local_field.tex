@@ -1,0 +1,26 @@
+\section{局域场因子概要}
+\idx{局域场因子}{juyuchang}
+
+RPA 取 $\chie_{\mathrm{irr}}=\chie_0$.更一般地写
+\begin{equation}
+  \chie_{\mathrm{irr}}
+  =\frac{\chie_0}{1+v_q G(q,\omega)\chie_0},
+\end{equation}
+其中 $G(q,\omega)$ 为局域场因子,描述交换关联孔对扰动的反馈.
+
+\subsection{静态极限}
+
+许多近似给出 $G(q,0)$ 的插值：小 $q$ 由压缩率/自旋磁化率比固定,大 $q$ 由对关联 $g(0)$ 约束.STLS 等经典方案即属此类.
+
+\subsection{与 DFT 核的关系}
+
+静态密度响应的逆
+\begin{equation}
+  \chie^{-1}
+  =\chie_0^{-1}-v_q-f_{\mathrm{xc}},
+\end{equation}
+其中 $f_{\mathrm{xc}}=\delta^2 E_{\mathrm{xc}}/\delta n\delta n$ 为交换关联核.与局域场语言 $G$ 可互相翻译.这把第~\ref{ch:hf-dft}~章与本章接通.
+
+\begin{example}[为何需要局域场因子]
+RPA 使 $g(0)$ 在金属密度下变为负（不物理）.合适的 $G(q)$ 可硬化短距排斥,改善对关联.
+\end{example}

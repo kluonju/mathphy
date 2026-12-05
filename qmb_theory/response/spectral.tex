@@ -1,20 +1,24 @@
 \section{谱函数表示}
 \idx{求和规则}{qiuheguize}
 \idx{动态结构因子}{dongtaijiegou}
+\idx{f求和规则}{fsum}
 
-\subsection{Lehmann 表示与耗散}
+\subsection{Lehmann 表示}
 
-对厄米算符 $A$、$B$,
+对厄米算符 $A,B$,
 \begin{equation}
+\begin{aligned}
   \chie_{AB}(\omega)
-  =\sum_{nm}
+  &=\sum_{nm}
   \frac{e^{-\beta E_n}}{Z}
-  \left(
-  \frac{A_{nm}B_{mn}}{\hbar\omega-E_m+E_n+\ii0^+}
+  \Biggl(
+  \frac{A_{nm}B_{mn}}{\hbar\omega-E_m+E_n+\ii0^+}\\
+  &\qquad
   -\frac{B_{nm}A_{mn}}{\hbar\omega+E_m-E_n+\ii0^+}
-  \right).
+  \Biggr).
+\end{aligned}
 \end{equation}
-$\Im\,\chie$ 由 $\delta(\hbar\omega-E_m+E_n)$ 给出,对应吸收.因果性蕴含 Kramers--Kronig 关系.
+虚部由 $\delta(\hbar\omega-E_m+E_n)$ 给出,对应共振吸收/发射.
 
 \subsection{涨落耗散（密度通道）}
 
@@ -32,36 +36,64 @@ $\Im\,\chie$ 由 $\delta(\hbar\omega-E_m+E_n)$ 给出,对应吸收.因果性蕴�
 \begin{equation}
   -\frac{\hbar}{n\pi}\Im\,\chie_{nn}(\bq,\omega)
   =\bigl(1-e^{-\beta\hbar\omega}\bigr)S(\bq,\omega).
-\label{eq:FDT_chi}
+  \label{eq:FDT_chi}
 \end{equation}
-零温 $\omega>0$ 时 $-\Im\,\chie_{nn}/(n\pi)=S/\hbar$.静态结构因子
+零温 $\omega>0$ 时 $-\Im\chie_{nn}/(n\pi)=S/\hbar$.静态结构因子 $S(\bq)=\int_0^\infty\mathrm{d}\omega\,S(\bq,\omega)$ 可由 X 射线/中子散射测量.
+
+\subsection{f-sum rule：完整推导}
+
+考虑动能 $T=\sum_i\bp_i^2/(2m)$ 与密度 Fourier 分量 $\hat n_{\bq}=\sum_i e^{-\ii\bq\cdot\br_i}$（一阶量子化暂时更方便）.
+
+\textbf{第一步：}计算双对易子.先有
 \begin{equation}
-  S(\bq)
-  =\int_0^{\infty}\mathrm{d}\omega\,S(\bq,\omega).
+  [\hat n_{\bq},p_{i,j}]
+  =\hbar q_j e^{-\ii\bq\cdot\br_i},
 \end{equation}
+因为 $[e^{-\ii\bq\cdot\br},p_j]=\hbar q_j e^{-\ii\bq\cdot\br}$.再计算
+\begin{equation}
+\begin{aligned}
+  \bigl[[\hat n_{\bq},T],\hat n_{-\bq}\bigr]
+  &=\sum_i\frac{1}{2m}
+  \bigl[[\hat n_{\bq},\bp_i^2],\hat n_{-\bq}\bigr]\\
+  &=\frac{N\hbar^2 q^2}{m}.
+\end{aligned}
+\label{eq:doublecomm}
+\end{equation}
+（势能若只依赖坐标,与 $n_{\bq}$ 对易,不进入双对易子.）
 
-\subsection{f-sum rule 与压缩率求和规则}
-
-双对易子 $[[n_{\bq},T], n_{-\bq}]=N\hbar^2 q^2/m$ 给出
+\textbf{第二步：}把 $\chie_{nn}$ 的 Lehmann 虚部对 $\omega$ 加权积分.利用
+\begin{equation}
+  \int_0^{\infty}\mathrm{d}\omega\,
+  \omega\bigl(-\Im\chie_{nn}(\bq,\omega)\bigr)
+  =\frac{\pi}{2\hbar}
+  \bigl\langle
+  \bigl[[\hat n_{\bq},H],\hat n_{-\bq}\bigr]
+  \bigr\rangle
+\end{equation}
+（因子随 $\chie$ 定义略有出入；与 \eqref{eq:kubo} 一致时）并代入 \eqref{eq:doublecomm},得
 \begin{equation}
   \int_0^{\infty}\mathrm{d}\omega\,
   \omega\bigl(-\Im\,\chie_{nn}(\bq,\omega)\bigr)
   =\pi n\frac{q^2}{m}.
-\label{eq:fsum}
+  \label{eq:fsum}
 \end{equation}
-长波静态
+这就是 f-sum rule：它把光谱的一阶矩钉死在与相互作用无关的普适值上.任何近似（Lindhard、RPA、…）都应尽可能满足它.
+
+\subsection{压缩率求和规则}
+
+长波静态密度响应与等温压缩率相联系：
 \begin{equation}
-  \lim_{q\to0}\chie_{nn}(q,0)
-  =-n^2 K
-  \quad\text{（需注意 proper / improper 通道；见下一节）}.
-\label{eq:compr_sum}
+  \lim_{q\to0}\chie_{\mathrm{irr}}(q,0)
+  =-n^2 K_T.
 \end{equation}
+注意必须使用\textbf{不可约}响应（下一节）：全响应 $\chie_{nn}$ 因 $v_q$ 发散而在 $q\to0$ 趋于 $0$.
 
-\subsection{电流响应与电导}
+\subsection{连续性方程与电导}
 
-电流--电流响应 $\chie_{jj}$ 在 $q\to0$ 给出电导率.规范不变性要求纵向 $\chie_{jj}$ 与 $\chie_{nn}$ 由连续性方程相联系：
+由 $[\hat n,H]$ 与流算符的连续性,
 \begin{equation}
   \omega^2\chie_{nn}(q,\omega)
   =q^2\chie_{jj}^{L}(q,\omega)
   +\frac{n q^2}{m}.
 \end{equation}
+金属的 Drude 权重、绝缘体的正则谱权由此进入.

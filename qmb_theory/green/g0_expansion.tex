@@ -1,0 +1,45 @@
+\section{时序格林函数的微扰展开式}
+\idx{微扰展开}{weiraozhankai}
+
+\subsection{公式}
+
+零温下,对 $H=H_0+V$,
+\begin{equation}
+  G_{\alpha\beta}(t,t')
+  =
+  \frac{
+  -\ii
+  \bigl\langle
+  \Phi_0\big|
+  \Tord\,
+  c_\alpha(t)c_\beta\Fd(t')
+  U_I(\infty,-\infty)
+  \big|
+  \Phi_0
+  \bigr\rangle
+  }{
+  \bigl\langle
+  \Phi_0\big|
+  U_I(\infty,-\infty)
+  \big|
+  \Phi_0
+  \bigr\rangle
+  },
+  \label{eq:G_pert}
+\end{equation}
+其中分子分母中的场算符均按 $H_0$ 演化,平均值对 $H_0$ 基态 $|\Phi_0\rangle$ 取.
+
+\subsection{推导纲要}
+
+\begin{enumerate}
+  \item 用 Gell-Mann--Low 把相互作用基态写成 $U_I|\Phi_0\rangle$；
+  \item 把海森堡算符（全 $H$）改写为相互作用绘景算符夹在 $U_I$ 之间；
+  \item 分子分母同除 $\langle\Phi_0|U_I|\Phi_0\rangle$ 以消去真空图的发散相因子；
+  \item 对 $U_I$ 做 Dyson 级数,再用 Wick 定理.
+\end{enumerate}
+
+连锁集群定理保证：分子中的不连通真空泡与分母相消,只留下与外腿相连的连通图.这就是``只算连通图''规则的来源.
+
+\begin{example}[一阶]
+$n=1$ 项给出 Hartree 与 Fock 自能插入一条 $G_0$ 线的图,与 Dyson 方程一阶截断一致.
+\end{example}

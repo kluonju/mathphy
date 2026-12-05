@@ -1,0 +1,26 @@
+\section{运动方程与高阶关联}
+\idx{运动方程}{yundongfangcheng}
+
+\subsection{海森堡方程到 Dyson 形式}
+
+由 $\ii\hbar\partial_t c_{\alpha}(t)=[c_{\alpha}(t),H]$,对时序格林函数求导,得到
+\begin{equation}
+  \ii\hbar\partial_t G(1,1')
+  =\hbar\delta(1,1')
+  +\langle\Tord\,[c(1),H]c\Fd(1')\rangle.
+\end{equation}
+若 $H=H_0+V$ 且 $V$ 为二体,右边出现三点（实际上四点减收缩）关联函数.定义质量算符/自能核 $\Sig$ 使
+\begin{equation}
+  \langle\Tord\,[c,V]c\Fd\rangle
+  =\int\Sig(1,2)G(2,1')\,\mathrm{d}2,
+\end{equation}
+则重新整理即得 Dyson 方程.这一路线不依赖图,但截断三点函数的方案（如 HF、GW）仍需物理输入.
+
+\subsection{HF 作为最简单截断}
+
+把三点函数用 Wick 的精神写成 $G\cdot G$ 的反对称化乘积,自能退化为瞬时 Hartree--Fock 自能
+\begin{equation}
+  \Sig_{\mathrm{HF}}(1,2)
+  =\delta(t_1-t_2)\bigl[v_{\mathrm{H}}(\br_1)\delta(\br_1-\br_2)-v_{\mathrm{x}}(\bx_1,\bx_2)\bigr].
+\end{equation}
+这与第~\ref{ch:hf-dft}~章变分结果一致,说明``变分 HF''与``运动方程最低阶截断''是同一近似的两张面孔.

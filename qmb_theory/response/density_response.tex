@@ -2,9 +2,8 @@
 \idx{密度响应}{miduxiangying}
 \idx{介电函数}{jiedianhanshu}
 
-\subsection{密度--密度响应}
+\subsection{定义}
 
-定义
 \begin{equation}
   \chie(\bq,\omega)
   \equiv\chie_{nn}(\bq,\omega)
@@ -14,49 +13,78 @@
   \bigl\langle
   \bigl[\hat n_{\bq}(t),\hat n_{-\bq}(0)\bigr]
   \bigr\rangle.
-\label{eq:chinndef}
+  \label{eq:chinndef}
 \end{equation}
-若外加标势使
+若
 \begin{equation}
   H'(t)
   =\frac{1}{V}\sum_{\bq}
-  \hat n_{-\bq}\,
-  v_{\mathrm{ext}}(\bq,t),
+  \hat n_{-\bq}\,v_{\mathrm{ext}}(\bq,t),
 \end{equation}
-则诱导密度
+则
 \begin{equation}
   \delta n(\bq,\omega)
-  =\chie(\bq,\omega)\,
-  v_{\mathrm{ext}}(\bq,\omega).
+  =\chie(\bq,\omega)\,v_{\mathrm{ext}}(\bq,\omega).
 \end{equation}
 
-\subsection{Proper / improper 极化与介电函数}
+\subsection{Proper 与 improper：推导}
 
-电子气中总势 $=$ 外势 $+$ Hartree 诱导势.定义\textbf{不可约}（proper）密度响应 $\chie_{\mathrm{irr}}$ 为对\textit{总}势的响应：
+电子气中,粒子感受的总势为外势加 Hartree 诱导势：
 \begin{equation}
-  \delta n=\chie_{\mathrm{irr}}\,v_{\mathrm{tot}},
+  v_{\mathrm{tot}}
+  =v_{\mathrm{ext}}+v_{\bq}\delta n,
   \qquad
-  v_{\mathrm{tot}}=v_{\mathrm{ext}}+v_{\bq}\delta n.
+  v_{\bq}=\frac{4\pi e^2}{q^2}.
 \end{equation}
-从而
+定义\textbf{不可约}（proper）响应 $\chie_{\mathrm{irr}}$ 为对\textit{总势}的响应：
+\begin{equation}
+  \delta n=\chie_{\mathrm{irr}}\,v_{\mathrm{tot}}.
+  \label{eq:irr_def}
+\end{equation}
+把 $v_{\mathrm{tot}}$ 代入：
+\begin{equation}
+  \delta n
+  =\chie_{\mathrm{irr}}v_{\mathrm{ext}}
+  +\chie_{\mathrm{irr}}v_{\bq}\delta n.
+\end{equation}
+解出 $\delta n$：
+\begin{equation}
+  \delta n
+  =\frac{\chie_{\mathrm{irr}}}
+  {1-v_{\bq}\chie_{\mathrm{irr}}}
+  v_{\mathrm{ext}}.
+\end{equation}
+与 $\delta n=\chie\,v_{\mathrm{ext}}$ 比较得
 \begin{equation}
   \chie
   =\frac{\chie_{\mathrm{irr}}}
   {1-v_{\bq}\chie_{\mathrm{irr}}}.
+  \label{eq:chi_irr}
 \end{equation}
-\term{介电函数}{jiedianhanshu}定义为
+
+\subsection{介电函数}
+
+定义
 \begin{equation}
   \varepsilon(\bq,\omega)
   =\frac{v_{\mathrm{ext}}}{v_{\mathrm{tot}}}
   =1-v_{\bq}\chie_{\mathrm{irr}}(\bq,\omega).
+  \label{eq:eps_def}
+\end{equation}
+\textbf{验证：}由 $v_{\mathrm{tot}}=v_{\mathrm{ext}}+v_{\bq}\delta n$ 与 \eqref{eq:irr_def},
+\begin{equation}
+  v_{\mathrm{tot}}
+  =v_{\mathrm{ext}}+v_{\bq}\chie_{\mathrm{irr}}v_{\mathrm{tot}}
+  \quad\Rightarrow\quad
+  v_{\mathrm{tot}}(1-v_{\bq}\chie_{\mathrm{irr}})=v_{\mathrm{ext}}.
 \end{equation}
 屏蔽相互作用
 \begin{equation}
-  W(\bq,\omega)
-  =\frac{v_{\bq}}{\varepsilon(\bq,\omega)}.
+  W=\frac{v_{\bq}}{\varepsilon}
+  =\frac{v_{\bq}}{1-v_{\bq}\chie_{\mathrm{irr}}}.
 \end{equation}
-集体模式（等离激元）满足 $\varepsilon(\bq,\omega)=0$.
+集体模式（等离激元）满足 $\varepsilon(\bq,\omega)=0$,即 $1=v_{\bq}\chie_{\mathrm{irr}}$.
 
 \begin{note}
-因 $v_q$ 在 $q\to0$ 发散,全响应 $\chie_{nn}(q\to0,0)\to0$,压缩率求和规则必须作用于不可约响应（或 $\varepsilon(q,0)$ 的适当组合）.混淆 proper / improper 是常见概念错误.
+$q\to0$ 时 $v_q\to\infty$,故全响应 $\chie_{nn}\to0$,而 $\chie_{\mathrm{irr}}$ 保持有限并进入压缩率求和规则.混淆 proper/improper 会导致错误的热力学极限.
 \end{note}

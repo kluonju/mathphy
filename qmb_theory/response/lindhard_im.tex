@@ -1,0 +1,40 @@
+\section{Lindhard 虚部与连续区：逐步推导}
+\idx{朗道阻尼}{langdaozuni}
+
+\subsection{虚部公式}
+
+对 \eqref{eq:lindhard_def} 用 Sokhotski--Plemelj,
+\begin{equation}
+  \Im\chie_0(q,\omega)
+  =-\frac{\pi}{V}
+  \sum_{\bk\sigma}
+  \bigl(f_{\bk}-f_{\bk+\bq}\bigr)
+  \delta\bigl(\hbar\omega+\varepsilon_{\bk}-\varepsilon_{\bk+\bq}\bigr).
+\end{equation}
+零温下 $f=\theta(k_F-k)$,故只有``一个在费米面内、一个在外''的对贡献.
+
+\subsection{连续区边界的几何}
+
+固定 $q$,令 $\bk$ 在费米球内、$\bk+\bq$ 在球外（$\omega>0$）.能量差
+\begin{equation}
+  \Delta\varepsilon
+  =\frac{\hbar^2}{m}\bigl(\bk\cdot\bq+q^2/2\bigr)
+\end{equation}
+的取值范围：$\bk\cdot\bq$ 在 $-k_F q$ 与 $k_F q$ 之间（还受 $\bk+\bq$ 在球外约束）.极值给出
+\begin{equation}
+  \omega_{\pm}(q)
+  =\frac{\hbar}{m}\Bigl(qk_F\pm\frac{q^2}{2}\Bigr).
+\end{equation}
+对 $q\le 2k_F$,下界取 $\max\{0,\omega_-(q)\}$;对 $q>2k_F$,$\omega$ 落在 $[\omega_-,\omega_+]$.
+
+\subsection{朗道阻尼的物理图像}
+
+等离激元色散 $\omega(q)$ 若落入连续区,就可衰变成真实粒子--空穴对,谱上表现为 $\Im\chie\neq0$ 的有限宽度——这就是朗道阻尼.小 $q$ 时 $\omega_p$ 高于 $\omega_+$,故无阻尼；增大 $q$ 后进入连续区被阻尼.
+
+\subsection{静态极限的主值积分}
+
+$\omega=0$ 时虚部在 $T=0$ 消失（除可能的 $q$ 点集）,实部由主值积分给出,即 $F(x)$ 的来源.有限温下费米函数光滑,连续区边缘被热展宽.
+
+\begin{example}[二维]
+二维费米圆给出不同的 $F_{2\mathrm{D}}(x)$,并在 $q=2k_F$ 处对 $\chie_0$ 本身出现平方根奇异（比三维更强）.这与二维 CDW/Kohn 反常的讨论密切相关.
+\end{example}

@@ -1,0 +1,28 @@
+\section{精确交换与优化有效势（OEP）概要}
+\idx{OEP}{OEP}
+
+\subsection{问题}
+
+KS 框架要求交换关联势是乘性局域势 $v_{\mathrm{xc}}(\br)$.若取精确交换能量
+\begin{equation}
+  E_{\mathrm{x}}[\{\phi_i\}]
+  =-\frac12\sum_{ij}^{\mathrm{occ}}K_{ij},
+\end{equation}
+它是轨道泛函,对密度的泛函导不是简单的 HF 非局域算符.
+
+\subsection{OEP 方程}
+
+优化有效势方法寻找局域势 $v_{\mathrm{x}}(\br)$,使 KS 轨道在该势下给出的 $E_{\mathrm{x}}$ 最小.得到积分方程（OEP 方程）联系 $v_{\mathrm{x}}$ 与轨道.近似如 KLI 可简化求解.
+
+\subsection{与 HF 的比较}
+
+\begin{itemize}
+  \item HF：非局域算符,轨道是 HF 轨道；
+  \item EXX-OEP：局域势,总能量接近 HF,但有不同的本征谱；
+  \item 半局域 GGA：$E_{\mathrm{x}}$ 进一步近似,计算最便宜.
+\end{itemize}
+杂化泛函可视为在 KS 框架中混入一部分精确交换的实用折中.
+
+\begin{example}[原子]
+轻原子的 EXX 往往显著改善自相互作用误差,占用能更接近实验电离能趋势.固体中纯 EXX 带隙常偏大,需配关联或屏蔽交换（如 HSE）.
+\end{example}

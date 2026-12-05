@@ -1,0 +1,68 @@
+\section{RPA 介电函数的推导与应用}
+\idx{RPA推导}{RPAtuidao}
+
+大纲把 Lindhard 作为必修；RPA 是其最直接的相互作用推广,课堂通常紧接讲授.本节给出完整推导.
+
+\subsection{自洽有效场}
+
+设外势 $v_{\mathrm{ext}}(q,\omega)$ 诱导密度 $\delta n$.电子还感受到 Hartree 势 $v_q\delta n$.若用自由响应 $\chie_0$ 响应\textit{总势},则
+\begin{equation}
+  \delta n
+  =\chie_0(q,\omega)\bigl(v_{\mathrm{ext}}+v_q\delta n\bigr).
+  \label{eq:rpa_self}
+\end{equation}
+\textbf{解 \eqref{eq:rpa_self}.}
+\begin{equation}
+  \delta n-\chie_0 v_q\delta n
+  =\chie_0 v_{\mathrm{ext}}
+  \quad\Rightarrow\quad
+  \delta n
+  =\frac{\chie_0}{1-v_q\chie_0}v_{\mathrm{ext}}.
+\end{equation}
+故
+\begin{equation}
+  \chie_{\mathrm{RPA}}
+  =\frac{\chie_0}{1-v_q\chie_0},
+  \qquad
+  \varepsilon_{\mathrm{RPA}}
+  =1-v_q\chie_0.
+\end{equation}
+这等价于对裸库仑线做气泡链求和.
+
+\subsection{等离激元条件}
+
+令 $\varepsilon_{\mathrm{RPA}}(q,\omega)=0$,即
+\begin{equation}
+  1=v_q\chie_0(q,\omega).
+\end{equation}
+\textbf{长波展开.}对 $\omega\gg q v_F$,由 f-sum 或直接展开 Lindhard,
+\begin{equation}
+  \chie_0(q,\omega)
+  \approx
+  \frac{n q^2}{m\omega^2}
+  \Bigl(
+  1+\frac{3}{5}\frac{q^2 v_F^2}{\omega^2}+\cdots
+  \Bigr).
+\end{equation}
+代入 $v_q=4\pi e^2/q^2$ 得
+\begin{equation}
+  \omega^2
+  =\omega_p^2+\frac{3}{5}q^2 v_F^2+\cdots,
+  \qquad
+  \omega_p^2=\frac{4\pi n e^2}{m}.
+\end{equation}
+
+\subsection{Thomas--Fermi 屏蔽}
+
+静态长波：$\chie_0(q,0)\approx-\partial n/\partial\mu=-N(0)$,
+\begin{equation}
+  \varepsilon(q,0)
+  \approx1+\frac{q_{\mathrm{TF}}^2}{q^2},
+  \qquad
+  q_{\mathrm{TF}}^2=4\pi e^2 N(0)=\frac{4k_F}{\pi a_B}.
+\end{equation}
+势的实空间形式变为 Yukawa 型 $e^{-q_{\mathrm{TF}}r}/r$（在该近似下）.完整 Lindhard 静态屏蔽则保留 $2k_F$ 振荡.
+
+\begin{example}[检验 f-sum]
+RPA 保持 f-sum rule,因为大 $\omega$ 渐近 $\chie_{\mathrm{RPA}}\sim\chie_0\sim nq^2/(m\omega^2)$ 与自由气体相同.这是 RPA 作为保守近似的优点之一.
+\end{example}

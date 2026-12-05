@@ -1,24 +1,46 @@
 \section{交换作用和关联作用}
 \idx{交换作用}{jiaohuazuoyong}
 \idx{关联作用}{guanlianzuoyong}
+\idx{交换孔}{jiaohuakong}
 
-\subsection{交换孔}
+\subsection{对关联函数与交换孔}
 
-由于反对称性,同自旋电子的对关联函数在短距离被压制,形成\term{交换孔}{jiaohuakong}.其效果是减少电子相互靠近的概率,从而降低相互作用能.HF 精确描述这一效应（在单行列式级别）.对均匀电子气,交换能密度可解析求出,并成为 LDA 的重要输入.
-
-\subsection{关联：超越 HF}
-
-\term{关联}{guanlian}指 HF 之外的一切：不同自旋电子的库仑回避、动力学屏蔽、虚激发造成的能量降低等.关联能
+定义自旋分辨对关联函数 $g_{\sigma\sigma'}(\br,\brp)$（均匀体系依赖 $|\br-\brp|$）使得找到两个电子的联合概率与 $n_\sigma n_{\sigma'}g$ 成正比.泡利原理迫使
 \begin{equation}
-  E_{\mathrm{c}}=E_{\mathrm{exact}}-E_{\mathrm{HF}}
+  g_{\sigma\sigma}(r\to0)=0
+  \quad\text{（同自旋）}.
 \end{equation}
-（对给定外势的基态）.关联虽然往往只占总量的一小部分,但对化学键、能隙、磁性与相变等可能起决定作用.
+同自旋电子在短距被排开,等效于每个电子周围出现一个电荷亏空——\term{交换孔}{jiaohuakong}.HF 的交换能正是该孔与电子的静电相互作用能.
 
-\subsection{语言对照}
+对均匀电子气,HF 给出的同自旋 $g$ 可显式写出；其积分满足
+\begin{equation}
+  n\int\mathrm{d}^3r\,\bigl[g_{\sigma\sigma}(r)-1\bigr]=-1,
+\end{equation}
+即孔恰好屏蔽掉一个同自旋电子的电荷（在该自旋通道）.
 
-\begin{itemize}
-  \item 在图语言中：HF 对应自能的一阶 Hartree+Fock 图；关联来自更高阶与屏蔽梯子/气泡等过程.
-  \item 在波函数语言中：关联对应把单一 Slater 行列式扩展为多组态叠加（CI、耦联簇等）.
-  \item 在 DFT 语言中：交换与关联被打包进 $E_{\mathrm{xc}}[n]$,不再单独构造多体波函数.
-\end{itemize}
-理解这三者的分工,有助于判断何时 HF 已足够、何时必须引入关联,以及 DFT 近似可能在何处失效（如强关联莫特体系）.
+\subsection{关联：定义与量级}
+
+定义关联能
+\begin{equation}
+  E_{\mathrm{c}}
+  =E_{\mathrm{exact}}-E_{\mathrm{HF}}
+\end{equation}
+（同一外势下的基态）.关联包括：异自旋电子的库仑回避、动力学屏蔽、零点等离子涨落等.绝对量上 $|E_{\mathrm{c}}|$ 往往小于 $|E_{\mathrm{x}}|$,但对结合能差、能隙、磁性临界行为可起决定作用.
+
+\subsection{三种语言的对照}
+
+\begin{center}
+\begin{tabular}{ll}
+\hline
+语言 & 交换 / 关联如何出现\\
+\hline
+波函数 & 单行列式含交换；多组态/CI 含关联\\
+图技术 & 一阶 HF 自能；更高阶与屏蔽气泡/梯子为关联\\
+DFT & 二者打包进 $E_{\mathrm{xc}}[n]$,靠近似泛函\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{example}[氦原子]
+空间对称的自旋单态基态没有“同自旋交换孔”,但异自旋关联仍显著降低能量.HF 已给出合理的第一近似,精确值需要关联（如 Hylleraas 展开）.
+\end{example}

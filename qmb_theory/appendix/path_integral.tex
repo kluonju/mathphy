@@ -145,3 +145,35 @@
 \end{equation}
 把问题化为“电子在涨落标势中运动”。鞍点即 Hartree；涨落给出 RPA 型屏蔽。等离激元亦可由此作为辅助场的集体模式出现。
 \end{example}
+
+
+\section{从 Trotter 公式到路径积分的步骤}
+
+对单粒子,
+\begin{equation}
+  \langle x_f|e^{-\ii HT/\hbar}|x_i\rangle
+  =\lim_{N\to\infty}
+  \int\mathrm{d}x_1\cdots\mathrm{d}x_{N-1}
+  \prod_{k=0}^{N-1}
+  \langle x_{k+1}|e^{-\ii H\epsilon/\hbar}|x_k\rangle,
+\end{equation}
+$\epsilon=T/N$,$x_0=x_i$,$x_N=x_f$.插入动量完备性并把 $H=p^2/2m+V(x)$ 在短时内拆开,得到
+\begin{equation}
+  \langle x_{k+1}|e^{-\ii H\epsilon/\hbar}|x_k\rangle
+  \approx
+  \sqrt{\frac{m}{2\pi\ii\hbar\epsilon}}
+  \exp\Bigl(
+  \frac{\ii\epsilon}{\hbar}
+  \bigl[
+  \tfrac{m}{2}\bigl(\frac{x_{k+1}-x_k}{\epsilon}\bigr)^2
+  -V(x_k)
+  \bigr]
+  \Bigr).
+\end{equation}
+连续极限即 $\int Dx\,e^{\ii S[x]/\hbar}$.多体情形用相干态或格点场完成类似 Trotter 分解,得到泛函积分.
+
+\begin{note}
+选读本章的目标不是替代正课格林函数路线,而是提供另一条``把 $e^{-\beta H}$ 写成积分''的语言,便于以后学有效作用量与相变.
+\end{note}
+
+\input{coherent_extra.tex}

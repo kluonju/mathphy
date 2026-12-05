@@ -1,0 +1,63 @@
+\section{绝热连接的逐步推导}
+\idx{绝热连接}{juereilianjie}
+
+\subsection{标度相互作用族}
+
+定义
+\begin{equation}
+  H_\lambda
+  =T+\lambda V_{\mathrm{ee}}+V_\lambda,
+  \qquad
+  0\le\lambda\le1,
+\end{equation}
+其中 $V_\lambda=\int v_\lambda(\br)\hat n(\br)$ 如此选取,使基态密度 $n_\lambda(\br)=n(\br)$ 对一切 $\lambda$ 保持不变.$\lambda=0$ 为 KS 辅助体系（若 $V_0=v_{\mathrm{KS}}$）,$\lambda=1$ 为真实体系.
+
+\subsection{Hellmann--Feynman}
+
+\begin{equation}
+  \frac{\mathrm{d}E_\lambda}{\mathrm{d}\lambda}
+  =
+  \Bigl\langle
+  \Psi_\lambda\Big|
+  \frac{\partial H_\lambda}{\partial\lambda}
+  \Big|
+  \Psi_\lambda
+  \Bigr\rangle
+  =
+  \langle\Psi_\lambda|V_{\mathrm{ee}}|\Psi_\lambda\rangle
+  +\int\frac{\partial v_\lambda}{\partial\lambda}n\,\dr.
+\end{equation}
+
+\subsection{分离 Hartree 与孔}
+
+写
+\begin{equation}
+  \langle V_{\mathrm{ee}}\rangle_\lambda
+  =E_{\mathrm{H}}[n]
+  +\frac{e^2}{2}
+  \int\dr\,\drp\,
+  \frac{n(\br)n(\brp)}{|\br-\brp|}
+  \bigl(g_\lambda(\br,\brp)-1\bigr).
+\end{equation}
+对 $\lambda$ 从 $0$ 到 $1$ 积分 $E_\lambda$,并与 $E_0=T_s+\int v_{\mathrm{KS}}n$ 比较,经过标准整理（把 $\int(\partial v_\lambda/\partial\lambda)n$ 与势能差对消）得到
+\begin{equation}
+  E_{\mathrm{xc}}[n]
+  =\frac{e^2}{2}
+  \int_0^1\mathrm{d}\lambda
+  \int\dr\,\drp\,
+  \frac{n(\br)n(\brp)}{|\br-\brp|}
+  \bigl(g_\lambda-1\bigr).
+\end{equation}
+
+\subsection{交换关联孔的坐标标度}
+
+均匀气孔 $\bar n_{\mathrm{xc}}(r;n)$ 只依赖密度.LDA 取
+\begin{equation}
+  \bar n_{\mathrm{xc}}^{\mathrm{LDA}}(\br,\brp)
+  =\bar n_{\mathrm{xc}}^{\mathrm{unif}}\bigl(|\br-\brp|;n(\br)\bigr).
+\end{equation}
+GGA 则让孔的范围随 $|\nabla n|$ 变形.求和规则 $\int\bar n_{\mathrm{xc}}=-1$ 必须尽量保持,否则会出现严重自相互作用误差.
+
+\begin{example}[纯交换绝热]
+若忽略关联,只取 $\lambda$ 积分中的交换孔（来自 Slater 行列式的 $g$),可定义精确交换泛函 $E_{\mathrm{x}}[n]$;其势是优化有效势（OEP）,而非简单的 Slater 平均.
+\end{example}

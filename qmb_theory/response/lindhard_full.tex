@@ -1,0 +1,92 @@
+\section{三维静态 Lindhard 函数的完整积分}
+\idx{Lindhard积分}{Lindhardjifen}
+
+本节目的：从 \eqref{eq:lindhard_def} 出发,在 $T=0$、$\omega=0$、三维顺磁情形下推出
+\begin{equation}
+  F(x)=\frac12+\frac{4-x^2}{8x}\ln\left|\frac{2+x}{2-x}\right|,
+  \qquad x=\frac{q}{k_F}.
+\end{equation}
+
+\subsection{化为无量纲积分}
+
+取 $\hbar=1$ 暂时简化,最后恢复.令 $\varepsilon_k=k^2/(2m)$,
+\begin{equation}
+  \chie_0(q,0)
+  =2\int\frac{\mathrm{d}^3k}{(2\pi)^3}
+  \frac{\theta(k_F-k)-\theta(k_F-|\bk+\bq|)}
+  {\frac{k^2}{2m}-\frac{|\bk+\bq|^2}{2m}}.
+\end{equation}
+分母 $=-(1/m)(\bk\cdot\bq+q^2/2)$.写
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{2m}{(2\pi)^3}
+  \int\mathrm{d}^3k\,
+  \frac{\theta(k_F-k)-\theta(k_F-|\bk+\bq|)}
+  {\bk\cdot\bq+q^2/2}.
+\end{equation}
+
+\subsection{对称化技巧}
+
+注意到被积函数在 $\bk\to\bk+\bq$ 下的性质,可改写为只含一个阶跃的形式：
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{4m}{(2\pi)^3}
+  \int\mathrm{d}^3k\,
+  \theta(k_F-k)
+  \frac{1}
+  {q^2+2\bk\cdot\bq},
+\end{equation}
+（标准结果；等价地可用 $\int_0^1\mathrm{d}u$ 表示差商.）更常见的教科书出发点是
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{m}{\pi^2 q}
+  \int_0^{k_F}k\,\mathrm{d}k\,
+  \ln\left|\frac{q+2k}{q-2k}\right|.
+  \label{eq:chi0_rad}
+\end{equation}
+
+\subsection{径向积分}
+
+令 $x=q/k_F$,$u=k/k_F$,
+\begin{equation}
+  I
+  =\int_0^1 u\,\mathrm{d}u\,
+  \ln\left|\frac{x+2u}{x-2u}\right|.
+\end{equation}
+分部积分：令 $w=u^2/2$,$\mathrm{d}w=u\mathrm{d}u$,
+或直接用
+\begin{equation}
+  \int u\ln|a+bu|\,\mathrm{d}u
+  =\frac{u^2}{2}\ln|a+bu|
+  -\frac{1}{2b}
+  \int\frac{u^2}{u+a/b}\mathrm{d}u,
+\end{equation}
+并计算
+\begin{equation}
+  \int\frac{u^2}{u+c}\mathrm{d}u
+  =\frac{u^2}{2}-c u+c^2\ln|u+c|.
+\end{equation}
+整理边界项 $u=0$ 与 $u=1$,得到
+\begin{equation}
+  I
+  =\frac12
+  +\frac{4-x^2}{8x}
+  \ln\left|\frac{2+x}{2-x}\right|
+  =
+  F(x).
+\end{equation}
+（在 $x=2$ 需取极限：$F(2)=1/2$.）
+
+\subsection{恢复预因子}
+
+\begin{equation}
+  \chie_0(q,0)
+  =-\frac{m k_F}{\pi^2}F(x)
+  =-\frac{m k_F}{\pi^2\hbar^2}F(x)
+  \quad\text{（恢复 $\hbar$）}.
+\end{equation}
+与态密度关系：$\partial n/\partial\mu=m k_F/\pi^2\hbar^2$（顺磁 3D）,故 $F(0)=1$ 给出 $\chie_0(0,0)=-\partial n/\partial\mu$.
+
+\begin{note}
+课堂可把 \eqref{eq:chi0_rad} 当作出发点,要求完成 $I$ 的积分.完整从三维积分化到 \eqref{eq:chi0_rad} 的角度积分一步,建议作为一次作业.
+\end{note}

@@ -1,0 +1,54 @@
+\section{解析延拓、Kramers--Kronig 与谱表示的统一}
+\idx{解析延拓}{jiexiyantuo}
+
+\subsection{从实时关联到复频}
+
+定义一般推迟对易子关联
+\begin{equation}
+  C_{BA}^{\mathrm{R}}(t)
+  =-\ii\theta(t)\langle[B(t),A(0)]\rangle.
+\end{equation}
+其 Fourier 变换 $C_{BA}^{\mathrm{R}}(z)$ 在上半平面全纯.对实轴
+\begin{equation}
+  C_{BA}^{\mathrm{R}}(\omega+\ii0^+)
+  =C'(\omega)+\ii C''(\omega).
+\end{equation}
+
+\subsection{Kramers--Kronig 的围道证明}
+
+取上半平面的大半圆加实轴缩口绕过极点.若 $|z|\to\infty$ 时 $C(z)=O(1/z)$,则
+\begin{equation}
+  C(z)
+  =\frac{1}{\pi}
+  \int_{-\infty}^{\infty}
+  \mathrm{d}\omega'
+  \frac{C''(\omega')}{\omega'-z}.
+\end{equation}
+取 $z=\omega+\ii0^+$,分开实虚部即得 KK 关系.对格林函数,$C''$ 与谱函数 $A$ 成正比;对密度响应,$C''$ 与 $-\Im\chie$ 成正比.
+
+\subsection{Hilbert 变换的数值要点}
+
+由 $A(\omega)$ 重建 $\Re G(\omega)$ 是主值积分,数值上常用
+\begin{equation}
+  \Re G(\omega)
+  =\mathcal{P}\int\frac{A(\omega')}{\omega-\omega'}\mathrm{d}\omega'
+\end{equation}
+的梯形权重或 cosine 变换技巧.这与 ARPES 数据分析、光学 KK 分析同源.
+
+\subsection{有限温的解析延拓非适定性}
+
+Matsubara 数据 $\mathcal{G}(\ii\omega_n)$ 只在离散虚频点已知.延拓到实频等价于反 Laplace 变换,对噪声极度敏感.因此理论课强调谱表示的\emph{结构},而把数值延拓留给专门工具.
+
+\begin{example}[自由气体检验]
+$A=\delta(\omega-\varepsilon)$,则
+\begin{equation}
+  \Re G(\omega)=\mathcal{P}\frac{1}{\omega-\varepsilon},
+  \qquad
+  \Im G=-\pi\delta(\omega-\varepsilon),
+\end{equation}
+满足 KK.任何自洽程序应在无相互作用极限回到这一点.
+\end{example}
+
+\subsection{多点函数的谱表示}
+
+两点函数的 Lehmann 可推广到多点:插入多组中间态,得到多复频率的解析结构（物理叶、管状域等）.这超出本课程,但解释了为何``频率解析性质''是现代多体理论的中心语言之一~\cite{mahan2008,fabrizio2022}.

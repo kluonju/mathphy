@@ -2,48 +2,102 @@
 \idx{Hohenberg-Kohn定理}{HohenbergKohn}
 \idx{密度泛函理论}{DFT}
 
-\subsection{Hohenberg--Kohn 定理}
+\subsection{问题设定}
+
+考虑 $N$ 个电子在外势 $v_{\mathrm{ext}}(\br)$ 中的非相对论哈密顿量
+\begin{equation}
+  H
+  =T+V_{\mathrm{ee}}+V_{\mathrm{ext}},
+  \qquad
+  V_{\mathrm{ext}}
+  =\int\dr\,v_{\mathrm{ext}}(\br)\hat n(\br),
+\end{equation}
+$V_{\mathrm{ee}}$ 为电子--电子相互作用.基态密度 $n(\br)=\langle\Psi|\hat n(\br)|\Psi\rangle$.DFT 的核心问题是：能否以 $n$ 为基本变量重建基态能量与可观测量？
+
+\subsection{Hohenberg--Kohn 第一定理}
 
 \begin{theorem}[HK-1]
-在非简并基态下,外势 $v_{\mathrm{ext}}(\br)$（至多相差一个常数）由基态粒子密度 $n(\br)$ 唯一决定.因而所有基态可观测量都是 $n$ 的泛函~\cite{hohenberg1964}.
+在非简并基态下,外势 $v_{\mathrm{ext}}(\br)$（至多相差一个无关紧要的常数）由基态密度 $n(\br)$ 唯一决定.因而基态波函数及所有基态可观测量都是 $n$ 的泛函~\cite{hohenberg1964}.
 \end{theorem}
+
+\textbf{证明（反证法）.}设两个相差非常数的势 $v$ 与 $v'$ 给出同一基态密度 $n$,对应基态 $|\Psi\rangle$、$|\Psi'\rangle$ 与能量 $E$、$E'$.因势不同,$|\Psi\rangle\neq|\Psi'|$.由变分原理,
+\begin{equation}
+\begin{aligned}
+  E
+  &=\langle\Psi|H|\Psi\rangle
+  <\langle\Psi'|H|\Psi'\rangle
+  =E'
+  +\int\dr\,\bigl(v(\br)-v'(\br)\bigr)n(\br),\\
+  E'
+  &=\langle\Psi'|H'|\Psi'\rangle
+  <\langle\Psi|H'|\Psi\rangle
+  =E
+  +\int\dr\,\bigl(v'(\br)-v(\br)\bigr)n(\br).
+\end{aligned}
+\end{equation}
+两式相加得 $E+E'<E+E'$,矛盾.故不存在这样的 $v\neq v'+const$.于是映射 $v\mapsto n$ 可逆,波函数 $|\Psi[n]\rangle$ 是密度的泛函,从而一切基态期待值亦然.
+
+\subsection{Hohenberg--Kohn 第二定理}
 
 \begin{theorem}[HK-2]
-存在能量泛函 $E[n]$,对给定粒子数,其最小值在真实基态密度处取得,且最小值为基态能.
+存在能量泛函 $E_v[n]$,对给定粒子数,其在真实基态密度处取极小,且极小值等于基态能.
 \end{theorem}
 
-\textbf{HK-1 证明提纲}（反证）：若两个相差非常数的势 $v$、$v'$ 给出同一密度 $n$,则对应基态 $|\Psi\rangle$、$|\Psi'\rangle$ 不同.由变分
+\textbf{构造.}定义普适泛函
 \begin{equation}
-  E<E'+\int(v-v')n,
-  \qquad
-  E'<E+\int(v'-v)n,
+  F[n]
+  =\langle\Psi[n]|T+V_{\mathrm{ee}}|\Psi[n]\rangle,
 \end{equation}
-相加得 $E+E'<E+E'$,矛盾.故势由密度唯一确定,波函数从而一切可观测量都是 $n$ 的泛函.
-
-于是可写
+则
 \begin{equation}
-  E[n]
-  =T[n]+E_{\mathrm{H}}[n]+E_{\mathrm{xc}}[n]
-  +\int v_{\mathrm{ext}}(\br)n(\br)\,\dr.
+  E_v[n]
+  =F[n]+\int\dr\,v(\br)n(\br).
 \end{equation}
+对任意试探密度 $n'$（对应某势的基态密度,后由 Levy 约束搜索推广）,变分原理给出 $E_v[n']\ge E_v[n]$.
 
-\subsection{绝热连接}
+把 $F$ 拆成
+\begin{equation}
+  F[n]
+  =T[n]+E_{\mathrm{H}}[n]+E_{\mathrm{xc}}[n],
+\end{equation}
+其中 $E_{\mathrm{H}}$ 为经典 Hartree 项,$E_{\mathrm{xc}}$ 由上式定义剩余——这就是交换关联泛函.HK 保证它存在,但不给出显式.
 
-将相互作用标为 $\lambda v$（$0\le\lambda\le1$）,同时调节外势使密度 $n(\br)$ 保持不变.Hellmann--Feynman 给出
+\subsection{绝热连接：交换关联的精确积分表示}
+
+将相互作用强度标为 $\lambda v_{\mathrm{ee}}$（$0\le\lambda\le1$）,同时调节外势 $v_\lambda$ 使密度 $n(\br)$ 保持不变.令 $E_\lambda$ 为相应基态能.Hellmann--Feynman 定理给出
+\begin{equation}
+  \frac{\mathrm{d}E_\lambda}{\mathrm{d}\lambda}
+  =\langle\Psi_\lambda|V_{\mathrm{ee}}|\Psi_\lambda\rangle
+  +\int\dr\,\frac{\partial v_\lambda}{\partial\lambda}n(\br).
+\end{equation}
+与 Hartree 项比较并积分 $\lambda$ 从 $0$ 到 $1$,得到
 \begin{equation}
   E_{\mathrm{xc}}[n]
-  =\frac12
+  =\frac{e^2}{2}
   \int_0^1\mathrm{d}\lambda
   \int\dr\,\drp\,
-  \frac{e^2 n(\br)n(\brp)}{|\br-\brp|}
-  \bigl[g_\lambda(\br,\brp)-1\bigr].
+  \frac{n(\br)n(\brp)}{|\br-\brp|}
+  \bigl[g_\lambda(\br,\brp)-1\bigr],
+  \label{eq:adiab}
 \end{equation}
-定义耦合常数平均孔后,$E_{\mathrm{xc}}$ 可理解为交换关联孔的静电能,并满足
+其中 $g_\lambda$ 是耦合常数为 $\lambda$ 时的对关联函数.定义耦合常数平均孔
 \begin{equation}
-  \int\drp\,\bar n_{\mathrm{xc}}(\br,\brp)=-1.
+  \bar n_{\mathrm{xc}}(\br,\brp)
+  =n(\brp)\int_0^1\mathrm{d}\lambda\,\bigl[g_\lambda(\br,\brp)-1\bigr],
 \end{equation}
-LDA 相当于用均匀气的 $\bar n_{\mathrm{xc}}$ 就地移植.
+则
+\begin{equation}
+  E_{\mathrm{xc}}[n]
+  =\frac{e^2}{2}
+  \int\dr\,\drp\,
+  \frac{n(\br)\bar n_{\mathrm{xc}}(\br,\brp)}{|\br-\brp|}.
+\end{equation}
+\textbf{求和规则.}电荷守恒给出
+\begin{equation}
+  \int\drp\,\bar n_{\mathrm{xc}}(\br,\brp)=-1:
+\end{equation}
+交换关联孔恰好屏蔽一个电子电荷.LDA 相当于用均匀气的孔就地移植到非均匀密度上.
 
-\subsection{意义与局限}
-
-HK 保证密度是合法变量,但不给出 $E_{\mathrm{xc}}$ 的显式.激发态需含时 DFT 等扩展.实际精度完全取决于对孔的近似.Kohn 的诺贝尔演讲~\cite{kohn1999}对此有深刻阐述,为本课程必读.
+\begin{note}
+HK 定理把“波函数路线”换成“密度路线”,但把全部多体困难塞进 $E_{\mathrm{xc}}$.实用 DFT 的成败在于 $E_{\mathrm{xc}}$ 的近似,而非 HK 本身~\cite{kohn1999}.
+\end{note}

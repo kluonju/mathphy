@@ -1,0 +1,48 @@
+\section{常用对易/反对易恒等式表与证明}
+\idx{对易恒等式}{duiyihengdengshi}
+
+多体计算大量依赖算符代数.本节集中列出并证明最常用恒等式.
+
+\subsection{基本恒等式}
+
+\begin{equation}
+\begin{aligned}
+  [A,BC]&=[A,B]C+B[A,C],\\
+  [AB,C]&=A[B,C]+[A,C]B,\\
+  \{A,BC\}&=\{A,B\}C-B\{A,C\},
+\end{aligned}
+\end{equation}
+最后一条对费米算符常用（注意中间的符号）.
+
+\subsection{Baker--Campbell--Hausdorff 小品}
+
+若 $[A,[A,B]]=[B,[A,B]]=0$,则
+\begin{equation}
+  e^{A}Be^{-A}=B+[A,B].
+\end{equation}
+声子位移算符、极化子 Lang--Firsov 变换常用此结果.
+
+\subsection{密度与场}
+
+已证 $[\hat n(\br),\psi(\brp)]=-\delta(\br-\brp)\psi(\brp)$.由此
+\begin{equation}
+  e^{\ii\alpha\hat N}\psi e^{-\ii\alpha\hat N}
+  =e^{-\ii\alpha}\psi,
+\end{equation}
+即全局 U(1) 相位旋转.连续对称性的生成元正是 $\hat N$.
+
+\subsection{平面波密度代数}
+
+\begin{equation}
+  [\hat n_{\bq},\hat n_{\bq'}]=0,
+\end{equation}
+但
+\begin{equation}
+  [\hat n_{\bq},c_{\bk\sigma}]
+  =-c_{\bk-\bq,\sigma},
+\end{equation}
+（适当离散约定下）.这在计算响应与运动方程时反复用到.
+
+\begin{example}[证明密度 Fourier 分量彼此对易]
+用场算符定义展开,对易子中四项两两抵消,或注意到 $\hat n(\br)$ 在坐标表象是乘性算符族且彼此对易,其 Fourier 分量亦对易.
+\end{example}

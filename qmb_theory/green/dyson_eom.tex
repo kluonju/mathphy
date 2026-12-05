@@ -1,0 +1,44 @@
+\section{由运动方程导出 Dyson 方程的细算}
+\idx{质量算符}{zhiliangsuanfu}
+
+\subsection{起点}
+
+时序格林函数
+\begin{equation}
+  G(1,1')
+  =-\ii\langle\Tord\,c(1)c\Fd(1')\rangle.
+\end{equation}
+对 $t_1$ 求导时,$\partial_{t_1}\Tord$ 产生 $\delta(t_1-t_1')\{c,c\Fd\}$,此外 $c$ 按海森堡方程演化.
+
+\subsection{分离 $H_0$ 与 $V$}
+
+\begin{equation}
+  \bigl(\ii\hbar\partial_{t_1}-h_0(\br_1)\bigr)G(1,1')
+  =\hbar\delta(1,1')
+  -\ii\langle\Tord\,[c(1),V]c\Fd(1')\rangle.
+\end{equation}
+若 $V$ 为二体,$[c,V]$ 含三个场算符,右边是两点以上关联.
+
+\subsection{引入自能核}
+
+定义 $\Sig$ 使
+\begin{equation}
+  -\ii\langle\Tord\,[c(1),V]c\Fd(1')\rangle
+  =\int\mathrm{d}2\,\Sig(1,2)G(2,1').
+\end{equation}
+则
+\begin{equation}
+  \int\mathrm{d}2\,
+  \bigl[G_0^{-1}(1,2)-\Sig(1,2)\bigr]
+  G(2,1')
+  =\delta(1,1'),
+\end{equation}
+即 Dyson 方程的积分形式.HF 截断把三点关联用 $\rho\cdot G$ 替换,使 $\Sig$ 瞬时且等于 Fock 算符.
+
+\subsection{迭代形式}
+
+写 $G=G_0+G_0\Sig G$ 与 $G=G_0+G_0\Sig G_0+G_0\Sig G_0\Sig G_0+\cdots$ 等价（在收敛时）.骨架展开要求 $\Sig$ 的内部线用全 $G$ 穿衣,以避免重复计算.
+
+\begin{example}[GW]
+取 $\Sig(1,2)=\ii G(1,2)W(1,2)$（约定因子随文献）,其中 $W$ 为屏蔽相互作用,即得到 GW 自能.它包含关联（屏蔽）但顶点仍为裸的.
+\end{example}

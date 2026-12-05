@@ -1,0 +1,97 @@
+\section{二次量子化推导补遗：归一化、相位与基变换}
+\idx{基变换}{jibianhuan}
+
+\subsection{多模费米态的归一化}
+
+设占据指标 $\alpha_1<\alpha_2<\cdots<\alpha_N$.定义
+\begin{equation}
+  |\alpha_1\cdots\alpha_N\rangle
+  =c_{\alpha_1}\Fd\cdots c_{\alpha_N}\Fd\vac.
+\end{equation}
+我们证明其归一.对 $N=1$ 显然.设 $N-1$ 已成立.则
+\begin{equation}
+\begin{aligned}
+  &\langle\alpha_1\cdots\alpha_N|\alpha_1\cdots\alpha_N\rangle\\
+  &
+  =
+  \langle\alpha_2\cdots\alpha_N|
+  c_{\alpha_1}
+  c_{\alpha_1}\Fd
+  |\alpha_2\cdots\alpha_N\rangle\\
+  &
+  =
+  \langle\alpha_2\cdots\alpha_N|
+  \bigl(1-c_{\alpha_1}\Fd c_{\alpha_1}\bigr)
+  |\alpha_2\cdots\alpha_N\rangle.
+\end{aligned}
+\end{equation}
+因 $\alpha_1$ 不在 $\{\alpha_2,\ldots,\alpha_N\}$ 中,$c_{\alpha_1}$ 湮灭该态得零,故内积 $=1$.
+
+\subsection{任意排列的相位}
+
+若指标不是递增序,则
+\begin{equation}
+  c_{\beta_1}\Fd\cdots c_{\beta_N}\Fd\vac
+  =\mathrm{sgn}(P)
+  |\alpha_1\cdots\alpha_N\rangle,
+\end{equation}
+其中 $P$ 把递增序映到 $(\beta_1,\ldots,\beta_N)$.这与 Slater 行列式的列交换符号一致.
+
+\subsection{单粒子基的酉变换}
+
+令 $|\beta\rangle=\sum_\alpha|\alpha\rangle U_{\alpha\beta}$,$U^\dagger U=1$.定义
+\begin{equation}
+  c_\beta'
+  =\sum_\alpha U_{\alpha\beta}^* c_\alpha,
+  \qquad
+  c_{\beta'}\Fd
+  =\sum_\alpha U_{\alpha\beta} c_\alpha\Fd.
+\end{equation}
+则
+\begin{equation}
+\begin{aligned}
+  \{c_\beta',c_{\gamma'}\Fd\}
+  &=\sum_{\alpha\alpha'}
+  U_{\alpha\beta}^* U_{\alpha'\gamma}
+  \{c_\alpha,c_{\alpha'}\Fd\}\\
+  &=\sum_{\alpha}U_{\alpha\beta}^* U_{\alpha\gamma}
+  =\delta_{\beta\gamma}.
+\end{aligned}
+\end{equation}
+故代数形式不变.单体算符
+\begin{equation}
+  A
+  =\sum_{\alpha\alpha'}
+  \langle\alpha|a|\alpha'\rangle
+  c_\alpha\Fd c_{\alpha'}
+  =\sum_{\beta\beta'}
+  \langle\beta|a|\beta'\rangle
+  c_{\beta'}\Fd c_{\beta'}',
+\end{equation}
+即表象变换下形式协变.这保证我们可以自由选择平面波、布洛赫或分子轨道基.
+
+\subsection{场算符在两种基下的一致性}
+
+\begin{equation}
+  \psi(\br)
+  =\sum_\alpha\phi_\alpha(\br)c_\alpha
+  =\sum_\beta\phi_\beta'(\br)c_\beta',
+\end{equation}
+其中 $\phi_\beta'(\br)=\sum_\alpha\phi_\alpha(\br)U_{\alpha\beta}$.密度 $\psi\Fd\psi$ 与基选择无关.
+
+\subsection{从第一量子化到第二量子化的映射定理（总结）}
+
+对任意对称的 $k$ 体算符,存在唯一的用 $k$ 个产生与 $k$ 个湮灭算符写出的二次量子化形式,其在每个 $N$ 粒子扇区与第一量子化算符一致.证明策略仍是：在占据数基比较矩阵元,并用正交性约化积分.本章已对 $k=1,2$ 给出完整证明；$k\ge3$ 结构相同但组合因子为 $1/k!$.
+
+\begin{example}[三体力]
+若有效理论出现三体势,则
+\begin{equation}
+  W
+  =\frac{1}{3!}
+  \sum
+  \langle\alpha\beta\gamma|w|\delta\epsilon\zeta\rangle
+  c_\alpha\Fd c_\beta\Fd c_\gamma\Fd
+  c_\zeta c_\epsilon c_\delta.
+\end{equation}
+核力有效理论、冷原子共振区等会出现此类项.
+\end{example}

@@ -1,19 +1,30 @@
 \section{Hartree--Fock 方程}
 \idx{Hartree-Fock}{HartreeFock}
+\idx{Slater行列式}{Slater}
 
-\subsection{能量泛函}
+\subsection{试探态与能量期待值}
 
-试探态为单一 Slater 行列式 $|\Phi\rangle$,由正交自旋轨道 $\{\phi_i\}_{i=1}^N$ 构成.能量
+取试探态为单一 Slater 行列式 $|\Phi\rangle$,由 $N$ 个正交自旋轨道 $\{\phi_i(\bx)\}_{i=1}^N$ 构成,$\bx=(\br,\sigma)$.则
+\begin{equation}
+  n(\bx)
+  =\sum_{i=1}^N|\phi_i(\bx)|^2,
+  \qquad
+  \rho(\bx,\bxp)
+  =\sum_{i=1}^N\phi_i(\bx)\phi_i^*(\bxp),
+\end{equation}
+且幂等 $\rho^2=\rho$.能量期待值可用一、二体算符的二次量子化结果写出：
 \begin{equation}
 \begin{aligned}
   E[\{\phi_i\}]
-  &=\sum_i \int\phi_i^*(\bx)
-  \Bigl(-\tfrac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}(\br)\Bigr)
+  &=\sum_{i}
+  \int\phi_i^*(\bx)
+  \Bigl(-\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}(\br)\Bigr)
   \phi_i(\bx)\,\dd\bx\\
-  &\quad+\frac12\sum_{ij}\bigl(J_{ij}-K_{ij}\bigr),
+  &\quad+\frac12\sum_{i,j=1}^N\bigl(J_{ij}-K_{ij}\bigr),
 \end{aligned}
+\label{eq:EHF}
 \end{equation}
-其中
+其中 Coulomb（直接）积分与交换积分
 \begin{equation}
 \begin{aligned}
   J_{ij}
@@ -28,61 +39,94 @@
   \phi_j(\bx)\phi_i(\bxp).
 \end{aligned}
 \end{equation}
-$K_{ij}$ 仅在同自旋时非零.一体密度矩阵 $\rho(\bx,\bxp)=\sum_i^{\mathrm{occ}}\phi_i(\bx)\phi_i^*(\bxp)$ 满足 $\rho^2=\rho$（幂等）.
+若 $v$ 不含自旋作用,则 $K_{ij}$ 仅在同自旋时非零（自旋积分出 $\delta_{\sigma_i\sigma_j}$）.
 
-\subsection{约束变分与 HF 方程}
+\textbf{与二次量子化的联系.}对 $|\Phi\rangle$ 用 Wick 定理（因单一行列式是自由真空的粒子--空穴激发有限集合）评估 $\langle V\rangle$,直接项即 $\sum_{ij}J_{ij}/2$,交换项即 $-\sum_{ij}K_{ij}/2$.
 
-在 $\langle\phi_i|\phi_j\rangle=\delta_{ij}$ 下引入 Lagrange 乘子,驻点条件给出 \term{Hartree--Fock 方程}{HF}:
+\subsection{约束变分：逐步推导}
+
+要在 $\langle\phi_i|\phi_j\rangle=\delta_{ij}$ 下流形上最小化 $E$.引入 Lagrange 乘子矩阵 $\varepsilon_{ji}$,考虑
+\begin{equation}
+  L
+  =E[\{\phi\}]
+  -\sum_{i,j}\varepsilon_{ji}
+  \bigl(\langle\phi_i|\phi_j\rangle-\delta_{ij}\bigr).
+\end{equation}
+对 $\phi_k^*$ 做泛函导.动能与外势给出
+\begin{equation}
+  \frac{\delta}{\delta\phi_k^*(\bx)}
+  \sum_i\langle\phi_i|h_0|\phi_i\rangle
+  =h_0(\bx)\phi_k(\bx),
+  \qquad
+  h_0=-\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}.
+\end{equation}
+对直接项：$\frac12\sum_{ij}J_{ij}$ 对 $\phi_k^*$ 的变分给出
+\begin{equation}
+  v_{\mathrm{H}}(\br)\phi_k(\bx),
+  \qquad
+  v_{\mathrm{H}}(\br)
+  =\int v(|\br-\brp|)n(\brp)\,\drp,
+\end{equation}
+因为 $n$ 对 $\phi_k^*$ 的依赖是双线性的,而 $\frac12\times2$ 消去因子.对交换项：变分给出非局域算符
+\begin{equation}
+  -\int\dd\bxp\,v_{\mathrm{x}}(\bx,\bxp)\phi_k(\bxp),
+  \qquad
+  v_{\mathrm{x}}(\bx,\bxp)
+  =\sum_{j=1}^N
+  \phi_j(\bx)v(|\br-\brp|)\phi_j^*(\bxp).
+\end{equation}
+乘子项贡献 $-\sum_j\varepsilon_{jk}\phi_j(\bx)$.于是驻点条件为
+\begin{equation}
+  \bigl(h_0+v_{\mathrm{H}}\bigr)\phi_k(\bx)
+  -\int\dd\bxp\,v_{\mathrm{x}}(\bx,\bxp)\phi_k(\bxp)
+  =\sum_j\phi_j(\bx)\varepsilon_{jk}.
+\end{equation}
+由于 $E$ 在占据轨道的酉旋转下不变,可对角化 $\varepsilon_{jk}$,得到标准\term{Hartree--Fock 方程}{HF}
 \begin{equation}
   \Bigl(
   -\frac{\hbar^2}{2m}\nabla^2+v_{\mathrm{ext}}+v_{\mathrm{H}}
   \Bigr)\phi_i(\bx)
   -\int\dd\bxp\,
   v_{\mathrm{x}}(\bx,\bxp)\phi_i(\bxp)
-  =\varepsilon_i\phi_i(\bx),
+  =\varepsilon_i\phi_i(\bx).
+  \label{eq:HF}
 \end{equation}
-其中
+$v_{\mathrm{H}}$、$v_{\mathrm{x}}$ 依赖被占轨道,故需自洽迭代：猜轨道 $\to$ 建 $v_{\mathrm{H}},v_{\mathrm{x}}$ $\to$ 解本征问题 $\to$ 取最低 $N$ 个轨道重复,直至收敛.
+
+\subsection{均匀电子气中的交换自能}
+
+jellium 中均匀密度的 Hartree 项与正背景相消.平面波是 HF 自洽解（自旋未极化时）.交换自能
 \begin{equation}
-  v_{\mathrm{H}}(\br)
-  =\int v(|\br-\brp|)n(\brp)\,\drp,
+  \Sig^{\mathrm{x}}(\bk)
+  =-\int_{|\bq|<k_F}
+  \frac{\mathrm{d}^3q}{(2\pi)^3}
+  v_{\bk-\bq},
   \qquad
-  n=\sum_i^{\mathrm{occ}}|\phi_i|^2,
+  v_{\bq}=\frac{4\pi e^2}{q^2}.
+  \label{eq:Sigx_int}
 \end{equation}
-\begin{equation}
-  v_{\mathrm{x}}(\bx,\bxp)
-  =\sum_j^{\mathrm{occ}}
-  \phi_j(\bx)v(|\br-\brp|)\phi_j^*(\bxp).
-\end{equation}
-$v_{\mathrm{H}}$、$v_{\mathrm{x}}$ 依赖被占轨道,故需自洽迭代.
-
-\subsection{二次量子化语言中的分解}
-
-在二次量子化中,对相互作用做平均场分解
-\begin{equation}
-  c\Fd c\Fd c\,c
-  \;\to\;
-  \langle c\Fd c\rangle c\Fd c
-  -\langle c\Fd c\rangle c\Fd c
-  +\cdots
-\end{equation}
-（直接项减交换项）即得 HF 单粒子哈密顿量.均匀电子气中,Hartree 项与均匀背景抵消,只剩交换自能
-\begin{equation}
-  \Sig^{\mathrm{x}}_\sigma(k)
-  =-\int_{|\bq|<k_{F\sigma}}
-  \frac{\mathrm{d}^d q}{(2\pi)^d}\,
-  v_{\bk-\bq}.
-\end{equation}
-三维库仑气可得闭式
+\textbf{积分计算概要.}令 $y=k/k_F$,$\bq$ 相对 $\bk$ 的夹角为 $\theta$,先做角度积分再做 $q$ 积分,得
 \begin{equation}
   \Sig^{\mathrm{x}}(k)
   =-\frac{e^2 k_F}{\pi}
   \left[
-  1+\frac{k_F^2-k^2}{2kk_F}
-  \ln\left|\frac{k_F+k}{k_F-k}\right|
-  \right]
+  1+\frac{1-y^2}{2y}
+  \ln\left|\frac{1+y}{1-y}\right|
+  \right].
+  \label{eq:Sigx_closed}
 \end{equation}
-（顺磁）.费米面上 $\Sig^{\mathrm{x}}(k_F)=-e^2 k_F/\pi$.裸 HF 在费米面处有效质量趋于零（对数奇异）,是已知缺陷；屏蔽（如 RPA）消除该奇异.
+费米面上 $\Sig^{\mathrm{x}}(k_F)=-e^2 k_F/\pi$.HF 准粒子色散 $\varepsilon_{\bk}^{\mathrm{HF}}=\hbar^2k^2/(2m)+\Sig^{\mathrm{x}}(k)$.
+
+\textbf{有效质量奇异.}对 \eqref{eq:Sigx_closed} 在 $y\to1$ 求导,$\partial\Sig^{\mathrm{x}}/\partial k$ 含 $\ln|1-y|$,在费米面发散,导致 $m^*\to0$.这是裸 HF 的已知缺陷：缺少屏蔽.RPA 等把 $v_q$ 换成 $v_q/\varepsilon(q)$,奇异消除.
+
+交换能总量
+\begin{equation}
+  E_{\mathrm{x}}
+  =\frac12\sum_{\bk\sigma}n_{\bk\sigma}\Sig^{\mathrm{x}}_\sigma(\bk)
+  =-\frac{3}{4}\frac{e^2k_F}{\pi}N
+  \quad\text{（顺磁 3D）}.
+\end{equation}
 
 \begin{note}
-HF 是变分上界：$E_{\mathrm{HF}}\ge E_{\mathrm{exact}}$.它是理解交换的基准,但金属带宽、有效质量与绝缘体能隙等问题往往需要关联.
+HF 给出变分上界 $E_{\mathrm{HF}}\ge E_{\mathrm{exact}}$.它是理解交换的基准,也是量子化学的起点；但对金属定量物性通常不够.
 \end{note}

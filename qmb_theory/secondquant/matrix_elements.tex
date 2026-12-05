@@ -1,0 +1,45 @@
+\section{二体矩阵元的对称化与反对称化}
+\idx{矩阵元}{juzhenyuan}
+
+\subsection{直接与交换}
+
+费米子二体矩阵元常写反对称化形式
+\begin{equation}
+  \langle\alpha\beta||\gamma\delta\rangle
+  =
+  \langle\alpha\beta|v|\gamma\delta\rangle
+  -
+  \langle\alpha\beta|v|\delta\gamma\rangle.
+\end{equation}
+则
+\begin{equation}
+  V
+  =\frac14
+  \sum_{\alpha\beta\gamma\delta}
+  \langle\alpha\beta||\gamma\delta\rangle
+  c_\alpha\Fd c_\beta\Fd c_\delta c_\gamma,
+\end{equation}
+因子 $1/4$ 避免双重计数.与 \eqref{eq:V2nd} 的 $1/2$ 写法等价.
+
+\subsection{自旋结构}
+
+若 $v$ 与自旋无关,可把轨道与自旋分开.单重态/三重态通道的有效相互作用不同：三重态只感觉交换孔,单重态对短距库仑更敏感.这在配对理论中决定单态超导与三重态配对的矩阵元符号.
+
+\subsection{动量空间的 $g$ 因子}
+
+均匀气中,
+\begin{equation}
+  V
+  =\frac{1}{2V}\sum_{\bq\neq0}
+  \sum_{\bk\bk'\sigma\sigma'}
+  v_{\bq}
+  c_{\bk+\bq\sigma}\Fd
+  c_{\bk'-\bq\sigma'}\Fd
+  c_{\bk'\sigma'}
+  c_{\bk\sigma}.
+\end{equation}
+交换通道对应把动量转移改成 $\bk-\bk'$ 等形式.HF 交换自能正是固定一个外腿动量后对占用球积分 $v_{\bk-\bq}$.
+
+\begin{example}[接触相互作用]
+$v(\br)=U\delta(\br)$ 时 $v_{\bq}=U$,交换与直接在同自旋通道相消（Pauli）,只剩异自旋相互作用——这正是 Hubbard 同址 $U$ 的连续对应.
+\end{example}
