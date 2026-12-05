@@ -33,15 +33,12 @@ $\theta$ 函数保证因果：$\Gret$ 只在 $t>t'$ 非零.平衡且时间平移
   \frac{e^{\ii\nu t}}{\nu-\ii0^+}
   \label{eq:theta_rep}
 \end{equation}
-而在上半平面解析（对实频率取 $\omega+\ii0^+$）.
-
-零温时序（Feynman）格林函数
-而在上半平面解析（对实频率取 $\omega+\ii0^+$）.图~\ref{fig:time-contour} 示意 $\theta(t)$ 积分表示与推迟函数的解析半平面。
+而被积函数的极点在 $\nu=\ii0^+$（复 $\nu$ 平面的上半平面）.对 $t>0$,因子 $e^{\ii\nu t}$ 在 $\mathrm{Im}\,\nu>0$ 处衰减,故向上半平面闭合并包围该极点；对 $t<0$ 则向下半平面闭合,积分为 $0$.把 \eqref{eq:theta_rep} 代入 $\Gret(t)$ 再做 Fourier 变换,分母成为 $\omega-\Omega+\ii0^+$,因此 $\Gret(\omega)$ 作为复频率的函数在上半平面解析（对实频率取 $\omega+\ii0^+$;极点位于下半平面 $\Omega-\ii0^+$）.图~\ref{fig:time-contour} 分别画出 $\theta(t)$ 的围道与 $\Gret$ 的解析区域.
 
 \begin{figure}[htb]
   \centering
   \input{tikz/time_contour.tex}
-  \caption{推迟格林函数与 $\theta(t)$ 的积分表示：对 $t>0$ 的 Fourier 因子在上半平面闭合，极点取 $\omega+\mathrm{i}0^+$，从而 $\mathrm{G}^{\mathrm{R}}(\omega)$ 在上半平面解析。}
+  \caption{（a）阶跃函数的积分表示 \eqref{eq:theta_rep} 在复 $\nu$ 平面上进行：$t>0$ 时向上半平面闭合，极点在 $\nu=\mathrm{i}0^+$.（b）推迟格林函数 $G^{\mathrm{R}}(\omega)$ 在复 $\omega$ 平面的上半平面解析，极点位于 $\Omega-\mathrm{i}0^+$（下半平面）.注意两图的复平面不同：左图是 $\theta(t)$ 的积分变量 $\nu$，右图才是频率 $\omega$.}
   \label{fig:time-contour}
 \end{figure}
 

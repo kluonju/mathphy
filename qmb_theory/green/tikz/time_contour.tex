@@ -1,10 +1,27 @@
 \begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
-  \draw[->,thick] (-0.3,0) -- (5.2,0) node[right] {$\mathrm{Re}\,t$};
-  \draw[->,thick] (0,-1.6) -- (0,1.8) node[above] {$\mathrm{Im}\,t$};
-  % retarded: close upper half for e^{-iwt} with w in upper? For theta(t) integral
-  \draw[thick, blue!70!black] (0.4,0) -- (4.5,0);
-  \draw[thick, blue!70!black, ->] (4.5,0) arc[start angle=0, end angle=180, radius=2.05];
-  \node[blue!70!black, font=\scriptsize] at (2.5,1.5) {推迟：$t>0$ 闭合上半平面};
-  \fill[red!70!black] (1.8,0.55) circle (1.5pt) node[above right, font=\scriptsize] {极点 $\omega+\mathrm{i}0^+$};
-  \node[below, font=\scriptsize] at (2.5,-1.35) {$\theta(t)$ 的积分表示决定 $\mathrm{G}^{\mathrm{R}}$ 在上半平面解析};
+  % (a) θ(t) contour in the complex ν-plane
+  \begin{scope}
+    \node[font=\small] at (0,2.45) {$\mathrm{(a)}\quad\theta(t)$ 的围道（$\nu$ 平面）};
+    \draw[->,thick] (-2.25,0) -- (2.45,0) node[right] {$\mathrm{Re}\,\nu$};
+    \draw[->,thick] (0,-1.85) -- (0,2.15) node[above] {$\mathrm{Im}\,\nu$};
+    \draw[thick, blue!70!black] (-2.0,0) -- (2.0,0);
+    \draw[thick, blue!70!black, decoration={markings, mark=at position 0.55 with {\arrow{Stealth}}}, postaction={decorate}]
+      (2.0,0) arc[start angle=0, end angle=180, radius=2.0];
+    \draw[thick, blue!70!black, decoration={markings, mark=at position 0.72 with {\arrow{Stealth}}}, postaction={decorate}]
+      (-2.0,0) -- (2.0,0);
+    \fill[red!70!black] (0,0.28) circle (1.7pt);
+    \node[red!70!black, font=\scriptsize, right] at (0.12,0.52) {$\nu=\mathrm{i}0^+$};
+    \node[blue!70!black, font=\scriptsize] at (0,1.55) {$t>0$：上半平面闭合};
+  \end{scope}
+  % (b) analyticity of G^R in the complex ω-plane
+  \begin{scope}[shift={(6.15,0)}]
+    \node[font=\small] at (0,2.45) {$\mathrm{(b)}\quad G^{\mathrm{R}}(\omega)$ 的解析区域};
+    \draw[->,thick] (-2.25,0) -- (2.45,0) node[right] {$\mathrm{Re}\,\omega$};
+    \draw[->,thick] (0,-1.85) -- (0,2.15) node[above] {$\mathrm{Im}\,\omega$};
+    \fill[blue!12] (-2.0,0.02) rectangle (2.0,1.85);
+    \node[font=\scriptsize, blue!60!black] at (0,1.25) {$G^{\mathrm{R}}$ 解析};
+    \fill[red!70!black] (0.8,-0.38) circle (1.7pt);
+    \fill[red!70!black] (-0.65,-0.38) circle (1.7pt);
+    \node[red!70!black, font=\scriptsize, below] at (0.1,-0.58) {极点 $\Omega-\mathrm{i}0^+$};
+  \end{scope}
 \end{tikzpicture}

@@ -1,25 +1,33 @@
 \begin{tikzpicture}[font=\small, >=Stealth]
-  \draw[->,thick] (0,0) -- (6.2,0) node[right] {$q$};
-  \draw[->,thick] (0,0) -- (0,4.2) node[above] {$\omega$};
-  % omega_+ and omega_-
-  \draw[thick, blue!70!black, domain=0:5.2, samples=80]
-    plot (\x, {0.55*\x + 0.12*\x*\x});
-  \draw[thick, blue!70!black, domain=0:5.2, samples=80]
-    plot (\x, {max(0, 0.55*\x - 0.12*\x*\x)});
-  \node[blue!70!black, font=\scriptsize, rotate=28] at (3.6,3.1) {$\omega_+(q)$};
-  \node[blue!70!black, font=\scriptsize] at (4.4,0.55) {$\omega_-(q)$};
-  % shade continuum
-  \fill[blue!15, opacity=0.7]
-    plot[domain=0:5.2, samples=60] (\x, {0.55*\x + 0.12*\x*\x})
-    -- plot[domain=5.2:0, samples=60] (\x, {max(0, 0.55*\x - 0.12*\x*\x)})
+  % Units ħ = m = k_F = 1, so ω_+(x)=x+x^{2}/2, ω_-(x)=|x-x^{2}/2|, x=q/k_F.
+  % Display scales:
+  \def\sx{1.45}
+  \def\sy{0.55}
+  \def\qmax{3.15}
+  \draw[->,thick] (0,0) -- ({\sx*\qmax+0.55},0) node[right] {$q$};
+  \draw[->,thick] (0,0) -- (0,4.45) node[above] {$\omega$};
+  % shaded continuum: 0→ω_+ for q≤2, |ω_-|→ω_+ for q>2
+  \fill[blue!16, opacity=0.8]
+    (0,0)
+    -- plot[domain=0:\qmax, samples=80] ({\sx*\x}, {\sy*(\x + 0.5*\x*\x)})
+    -- plot[domain=\qmax:2, samples=50] ({\sx*\x}, {\sy*(0.5*\x*\x - \x)})
+    -- ({\sx*2}, 0)
     -- cycle;
-  \node[font=\scriptsize] at (2.6,1.55) {粒子--空穴连续区};
-  \node[font=\scriptsize] at (2.6,1.15) {$\Im\chi_0\neq0$};
-  % 2kF mark
-  \draw[dashed, gray] (3.2,0) -- (3.2,4.0);
-  \node[below, font=\scriptsize, gray] at (3.2,-0.05) {$2k_F$};
-  % plasmon sketch outside
-  \draw[thick, red!65!black, domain=0.6:2.4, samples=40]
-    plot (\x, {3.2 + 0.25*\x*\x});
-  \node[red!65!black, font=\scriptsize] at (1.7,3.85) {RPA 等离激元（示意）};
+  % upper edge ω_+
+  \draw[thick, blue!70!black, domain=0:\qmax, samples=80]
+    plot ({\sx*\x}, {\sy*(\x + 0.5*\x*\x)});
+  % ω_- inside the continuum for q<2k_F (not a lower edge), then lower edge for q>2k_F
+  \draw[thick, blue!70!black, dashed, domain=0:2, samples=60]
+    plot ({\sx*\x}, {\sy*(\x - 0.5*\x*\x)});
+  \draw[thick, blue!70!black, domain=2:\qmax, samples=50]
+    plot ({\sx*\x}, {\sy*(0.5*\x*\x - \x)});
+  \node[blue!70!black, font=\scriptsize, rotate=40] at ({\sx*2.55}, {\sy*5.15}) {$\omega_+(q)$};
+  \node[blue!70!black, font=\scriptsize] at ({\sx*0.95}, {\sy*0.92}) {$\omega_-(q)$};
+  \node[font=\scriptsize, align=center] at ({\sx*1.35}, {\sy*2.35}) {粒子--空穴连续区\\$\Im\chi_0\neq0$};
+  \draw[dashed, gray] ({\sx*2},0) -- ({\sx*2},4.25);
+  \node[below, font=\scriptsize, gray] at ({\sx*2},-0.02) {$2k_F$};
+  % RPA plasmon sketch: finite ω_p as q→0, stays above ω_+ at small q
+  \draw[thick, red!65!black, domain=0.0:1.45, samples=40]
+    plot ({\sx*\x}, {\sy*(2.2 + 0.35*\x*\x)});
+  \node[red!65!black, font=\scriptsize] at ({\sx*0.72}, {\sy*3.05}) {RPA 等离激元（示意）};
 \end{tikzpicture}

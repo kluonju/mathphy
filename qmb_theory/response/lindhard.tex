@@ -92,17 +92,19 @@ $\Im\chie_0\neq0$ 当且仅当存在满足能量--动量守恒的粒子--空穴�
   \qquad
   |\bk|<k_F<|\bk+\bq|.
 \end{equation}
-边界为
+其极值给出
 \begin{equation}
-  \omega_{\pm}(q)
-  =\frac{\hbar}{m}\Bigl(qk_F\pm\frac{q^2}{2}\Bigr).
+  \omega_{+}(q)
+  =\frac{\hbar}{m}\Bigl(qk_F+\frac{q^2}{2}\Bigr),\qquad
+  \omega_{-}(q)
+  =\frac{\hbar}{m}\Bigl|qk_F-\frac{q^2}{2}\Bigr|.
 \end{equation}
-在连续区内,集体模式遭受朗道阻尼.
+三维电子气中,$\Im\chie_0\neq0$ 的区域是：$q\le 2k_F$ 时 $0\le\omega\le\omega_{+}(q)$（曲线 $\omega_{-}(q)$ 穿过连续区内部,对应虚部闭式的分段点,但不是下沿）；$q>2k_F$ 时 $\omega_{-}(q)\le\omega\le\omega_{+}(q)$,连续区脱离 $\omega=0$ 轴（$\omega_{-}$ 在 $q=2k_F$ 处回到零）.在连续区内,集体模式遭受朗道阻尼.
 图~\ref{fig:ph-continuum} 给出连续区边界与 RPA 等离激元的示意位置。
 \begin{figure}[htb]
   \centering
   \input{tikz/ph_continuum.tex}
-  \caption{粒子--空穴连续区：边界由 $\omega_\pm(q)=\frac{\hbar}{m}(qk_F\pm q^2/2)$ 给出；阴影区内 $\Im\chi_0\neq0$。长波区上方的曲线示意 RPA 等离激元（落在连续区外时无阻尼）。}
+  \caption{三维粒子--空穴连续区.上沿为 $\omega_{+}(q)=\frac{\hbar}{m}(qk_F+q^2/2)$；$q\le 2k_F$ 时阴影区直抵 $\omega=0$（虚线 $\omega_{-}$ 在区内），$q>2k_F$ 时下沿为 $\omega_{-}(q)=\frac{\hbar}{m}|qk_F-q^2/2|$，并在 $q=2k_F$ 处与横轴相切.长波区上方的曲线示意 RPA 等离激元（落在连续区外时无阻尼）.}
   \label{fig:ph-continuum}
 \end{figure}
 

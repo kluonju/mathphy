@@ -7,9 +7,9 @@
   \draw[fermi] (A) -- (B);
   \draw[fermi] (B) -- (R);
   \draw[fermi] (A) .. controls (1.5,1.45) and (2.9,1.45) .. (B);
-  \draw[fermi] (A) .. controls (1.5,-1.45) and (2.9,-1.45) .. (B);
-  \draw[interact] (A) -- ($(A)+(0,0.7)$) -- ($(B)+(0,0.7)$) -- (B);
+  % one of the three internal lines runs opposite (G(-τ) vs G(τ)^{2})
+  \draw[fermi] (B) .. controls (2.9,-1.45) and (1.5,-1.45) .. (A);
   \node[vertexdot] at (A) {};
   \node[vertexdot] at (B) {};
-  \node[above, font=\scriptsize] at (2.2,1.7) {二阶日落自能 $\Sigma^{(2)}$};
+  \node[above, font=\scriptsize] at (2.2,1.55) {二阶日落自能 $\Sigma^{(2)}$};
 \end{tikzpicture}

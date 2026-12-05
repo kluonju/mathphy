@@ -1,15 +1,17 @@
 \begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
-  % Same as Fock but labeled for HF chapter
   \coordinate (L) at (0,0);
-  \coordinate (R) at (3.0,0);
-  \coordinate (U1) at (0.8,1.2);
-  \coordinate (U2) at (2.2,1.2);
-  \draw[fermi] (L) -- (U1) node[midway, left, font=\scriptsize] {$k$};
-  \draw[fermi] (U1) -- (R);
-  \draw[fermi] (L) .. controls (0.6,2.1) and (2.4,2.1) .. (R);
-  \node[above, font=\scriptsize] at (1.5,2.15) {$k-q$（占据）};
-  \draw[interact] (U1) -- (U2) node[midway, above, font=\scriptsize] {$v_q$};
-  \node[vertexdot] at (U1) {};
-  \node[vertexdot] at (U2) {};
-  \node[below, font=\scriptsize] at (1.5,-0.45) {均匀电子气 HF 交换自能图};
+  \coordinate (V1) at (0.7,0);
+  \coordinate (V2) at (2.5,0);
+  \coordinate (R) at (3.2,0);
+  \draw[fermi] (L) -- (V1);
+  \draw[fermi] (V1) -- (V2);
+  \draw[fermi] (V2) -- (R);
+  \draw[interact] (V1) .. controls (0.7,1.6) and (2.5,1.6) .. (V2);
+  \node[vertexdot] at (V1) {};
+  \node[vertexdot] at (V2) {};
+  \node[left, font=\scriptsize] at (0.15,0.22) {$k$};
+  \node[right, font=\scriptsize] at (3.05,0.22) {$k$};
+  \node[below, font=\scriptsize] at (1.6,-0.05) {$k-q$（占据）};
+  \node[above, font=\scriptsize] at (1.6,1.62) {$v_q$};
+  \node[below, font=\scriptsize] at (1.6,-0.55) {均匀电子气 HF 交换自能图};
 \end{tikzpicture}

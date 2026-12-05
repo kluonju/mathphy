@@ -1,5 +1,5 @@
 \begin{tikzpicture}[font=\small, >=Stealth, baseline=(current bounding box.center)]
-  % ---- Hartree ----
+  % ---- Hartree tadpole ----
   \begin{scope}
     \node[font=\small] at (1.1,2.35) {Hartree};
     \draw[fermi] (0,0) -- (2.2,0);
@@ -9,22 +9,25 @@
     \draw[thick, decoration={markings, mark=at position 0.25 with {\arrow{Stealth}}},
           postaction={decorate}] (1.1,0.95) ++(0.48,0) arc[start angle=0, end angle=360, radius=0.48];
     \node[right, font=\scriptsize] at (1.75,0.95) {闭合费米圈};
-    \node[below] at (1.1,-0.45) {$\Sigma^{\mathrm{H}}=v_{q=0}\,n$};
+    \node[below] at (1.1,-0.5) {$\Sigma^{\mathrm{H}}=v_{q=0}\,n$};
   \end{scope}
-  % ---- Fock ----
-  \begin{scope}[shift={(4.8,0)}]
-    \node[font=\small] at (1.2,2.35) {Fock};
+  % ---- Fock: continuous fermion line with interaction arc ----
+  \begin{scope}[shift={(4.6,0)}]
+    \node[font=\small] at (1.35,2.35) {Fock};
     \coordinate (L) at (0,0);
-    \coordinate (R) at (2.4,0);
-    \coordinate (U1) at (0.7,1.15);
-    \coordinate (U2) at (1.7,1.15);
-    \draw[fermi] (L) -- (U1);
-    \draw[fermi] (U1) -- (R);
-    \draw[fermi] (L) .. controls (0.5,2.05) and (1.9,2.05) .. (R);
-    \draw[interact] (U1) -- (U2);
-    \node[vertexdot] at (U1) {};
-    \node[vertexdot] at (U2) {};
-    \node[above, font=\scriptsize] at (1.2,1.25) {$v_q$};
-    \node[below] at (1.2,-0.45) {$\Sigma^{\mathrm{x}}(k)=-\!\int\!\dfrac{d^3q}{(2\pi)^3}v_q\,n_{k-q}$};
+    \coordinate (V1) at (0.55,0);
+    \coordinate (V2) at (2.15,0);
+    \coordinate (R) at (2.7,0);
+    \draw[fermi] (L) -- (V1);
+    \draw[fermi] (V1) -- (V2);
+    \draw[fermi] (V2) -- (R);
+    \draw[interact] (V1) .. controls (0.55,1.55) and (2.15,1.55) .. (V2);
+    \node[vertexdot] at (V1) {};
+    \node[vertexdot] at (V2) {};
+    \node[above, font=\scriptsize] at (1.35,1.55) {$v_q$};
+    \node[below, font=\scriptsize] at (1.35,-0.02) {$k-q$（占据）};
+    \node[below, font=\scriptsize] at (0.2,-0.02) {$k$};
+    \node[below, font=\scriptsize] at (2.5,-0.02) {$k$};
+    \node[below] at (1.35,-0.72) {$\Sigma^{\mathrm{x}}(k)=-\!\int\!\dfrac{d^3q}{(2\pi)^3}v_q\,n_{k-q}$};
   \end{scope}
 \end{tikzpicture}
