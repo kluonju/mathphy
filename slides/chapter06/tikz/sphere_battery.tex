@@ -1,0 +1,35 @@
+% Conducting sphere of radius R_0 held at potential u_0 in uniform field E_0 (Example 11.3.1).
+\begin{tikzpicture}[font=\scriptsize, >=Stealth,
+    vec/.style={-{Stealth[length=1.9mm]}, line width=0.7pt}]
+  \def\R{0.92}
+
+  % Axes
+  \draw[gray!40, thin, ->] (0,-2.15) -- (0,2.30) node[above] {$z$};
+  \draw[gray!40, thin, ->] (-2.15,0) -- (2.15,0) node[right] {$x$};
+
+  % Uniform external field lines
+  \foreach \x in {-1.45,-0.55,0.55,1.45} {
+    \draw[vec, gray!75] (\x,-2.05) -- (\x,-1.20);
+    \draw[vec, gray!75] (\x,1.20) -- (\x,2.05);
+  }
+  \node[gray!80!black] at (1.78,1.88) {$\mathbf{E}_0$};
+
+  % Conducting sphere
+  \fill[blue!10] (0,0) circle (\R);
+  \draw[blue!75!black, thick] (0,0) circle (\R);
+
+  % Radius & angle θ
+  \draw[violet!75!black, line width=0.7pt] (0,0) -- (52:\R)
+    node[midway, below right=-2pt] {$R_0$};
+  \draw[violet!75!black, line width=0.5pt] (0,0.38) arc (90:52:0.38);
+  \node[violet!75!black] at (71:0.54) {$\theta$};
+
+  % Regions and potential labels
+  \node[blue!75!black] at (-0.10,-0.36) {$u_1=u_0$};
+  \node[black!75] at (-1.55,0.45) {$u_2(r,\theta)$};
+
+  % Battery / constant potential lead
+  \draw[orange!80!black, line width=0.7pt] (-1.92,-0.85) -- (208:\R);
+  \node[orange!80!black, below, align=center, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt]
+    at (-1.92,-0.88) {接电池\\$u(R_0)=u_0$};
+\end{tikzpicture}

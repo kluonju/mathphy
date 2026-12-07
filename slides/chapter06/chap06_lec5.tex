@@ -1,0 +1,512 @@
+% !TEX program = xelatex
+% 第五讲：球坐标系中的分离变量法（参考汪德新《数学物理方法》§11.3）
+\documentclass[fontset=windows, chinese, 10pt, xcolor=dvipsnames]{beamer}
+\input{preamble}
+\usepackage{array}
+
+\title{数学物理方程}
+\subtitle{第五讲：球坐标系中的分离变量法}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{本讲提纲}
+  本讲按汪德新教材 §11.3 的结构，讨论拉普拉斯方程与亥姆霍兹方程在球坐标系中的分离变量法及其在球形域中的应用：
+  \vspace{0.3em}
+  \begin{enumerate}
+    \item 球坐标系中拉普拉斯方程的径向与角向分离；
+    \item 球谐函数（球函数）的定义、归一化、正交归一性与前几个表达式；
+    \item 无对称、轴对称、球对称三种情形下调和方程的通解；
+    \item 球坐标系中的亥姆霍兹方程与球贝塞尔函数通解；
+    \item 球形域典型定解问题：恒势导体球（例 11.3.1）与半球奇/偶延拓问题（例 11.3.2、11.3.3）。
+  \end{enumerate}
+\end{frame}
+
+% =============================================================
+\section{拉普拉斯方程的球坐标分离}
+
+\begin{frame}{球坐标与拉普拉斯方程}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      球坐标 $(r,\theta,\phi)$ 的尺度因子为 $h_r=1$、$h_\theta=r$、$h_\phi=r\sin\theta$。
+      \vspace{0.3em}
+      无源区稳定场满足拉普拉斯方程 $\nabla^2 u=0$：
+      \begin{align*}
+        &\frac{1}{r^2}\frac{\partial}{\partial r}
+          \Bigl(r^2\frac{\partial u}{\partial r}\Bigr)
+        +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}
+          \Bigl(\sin\theta\frac{\partial u}{\partial\theta}\Bigr)\\
+        &\qquad
+        +\frac{1}{r^2\sin^2\theta}\frac{\partial^2 u}{\partial\phi^2}=0.
+      \end{align*}
+      {\footnotesize （注：汪德新教材以 $R$ 记径向坐标；此处用 $r$ 与坐标图一致，球半径记作 $R_0$。）}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \scalebox{0.68}{\input{tikz/spherical_def.tex}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{第一步：径向与角向变量的分离}
+  令 $u(r,\theta,\phi)=F(r)\,Y(\theta,\phi)$，代入方程并遍乘 $r^2/(FY)$，移项得
+  \begin{equation*}
+    \frac{1}{F}\frac{\mathrm{d}}{\mathrm{d}r}\Bigl(r^2\frac{\mathrm{d}F}{\mathrm{d}r}\Bigr)
+    =-\frac{1}{Y\sin\theta}\frac{\partial}{\partial\theta}
+      \Bigl(\sin\theta\frac{\partial Y}{\partial\theta}\Bigr)
+     -\frac{1}{Y\sin^2\theta}\frac{\partial^2 Y}{\partial\phi^2}.
+  \end{equation*}
+  左端只依赖 $r$，右端只依赖 $(\theta,\phi)$，故同等于一常数。由角向有界性知该常数只能取 $l(l+1)$（$l=0,1,2,\ldots$），于是拆成：
+  \begin{align*}
+    \frac{\mathrm{d}}{\mathrm{d}r}\Bigl(r^2\frac{\mathrm{d}F}{\mathrm{d}r}\Bigr)
+      -l(l+1)F&=0, && \text{（径向欧拉方程）}\\[4pt]
+    \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}
+      \Bigl(\sin\theta\frac{\partial Y}{\partial\theta}\Bigr)
+      +\frac{1}{\sin^2\theta}\frac{\partial^2 Y}{\partial\phi^2}
+      +l(l+1)Y&=0. && \text{（球函数方程）}
+  \end{align*}
+\end{frame}
+
+\begin{frame}{径向欧拉方程的通解与取舍}
+  径向方程展开即欧拉方程：
+  \[
+    r^2 F''(r)+2r F'(r)-l(l+1)F(r)=0.
+  \]
+  试解 $F(r)=r^\alpha$，特征方程为 $\alpha(\alpha-1)+2\alpha-l(l+1)=0$，即
+  \[
+    \alpha(\alpha+1)=l(l+1)
+    \;\Longrightarrow\;
+    \alpha=l\quad\text{或}\quad \alpha=-(l+1).
+  \]
+  因此通解为
+  \begin{equation*}
+    \boxed{\displaystyle
+      F_l(r)=A_l r^l + B_l r^{-l-1},\qquad l=0,1,2,\ldots.}
+  \end{equation*}
+  \vspace{0.2em}
+  \begin{itemize}
+    \item \textbf{球内问题}（含球心 $r=0$）：$r^{-l-1}$ 在原点发散，须取 $B_l=0$；
+    \item \textbf{球外问题}（延伸至 $r\to\infty$）：若远场有界则丢去 $r^l$（若存在外场如 $-E_0 r\cos\theta$ 则保留对应正幂项）；
+    \item \textbf{同心球壳}（$a<r<b$）：两支解均须保留，由内外两个球面联合定系数。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{第二步：角向变量的进一步分离}
+  对球函数方程再设 $Y(\theta,\phi)=\Theta(\theta)\Phi(\phi)$，代入并遍乘 $\sin^2\theta/(\Theta\Phi)$，移项得
+  \begin{equation*}
+    \frac{\sin\theta}{\Theta}\frac{\mathrm{d}}{\mathrm{d}\theta}
+      \Bigl(\sin\theta\frac{\mathrm{d}\Theta}{\mathrm{d}\theta}\Bigr)
+    +l(l+1)\sin^2\theta
+    =-\frac{1}{\Phi}\frac{\mathrm{d}^2\Phi}{\mathrm{d}\phi^2}.
+  \end{equation*}
+  左端只含 $\theta$，右端只含 $\phi$，令两者同等于常数 $m^2$，分解为两个常微分方程：
+  \begin{align*}
+    \frac{\mathrm{d}^2\Phi}{\mathrm{d}\phi^2}+m^2\Phi&=0,\\[4pt]
+    \frac{1}{\sin\theta}\frac{\mathrm{d}}{\mathrm{d}\theta}
+      \Bigl(\sin\theta\frac{\mathrm{d}\Theta}{\mathrm{d}\theta}\Bigr)
+    +\Biggl[l(l+1)-\frac{m^2}{\sin^2\theta}\Biggr]\Theta&=0.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{方位角 $\Phi(\phi)$ 的本征值问题}
+  空间同一点的物理量单值，给出周期性边界条件 $\Phi(\phi+2\pi)=\Phi(\phi)$。这与柱坐标中完全相同，本征值为 $m^2$：
+  \begin{itemize}
+    \item \textbf{实数形式}（用于实值场展开）：
+      \[
+        \Phi_m(\phi)=A_m\cos m\phi + B_m\sin m\phi,
+        \qquad m=0,1,2,\ldots.
+      \]
+    \item \textbf{复指数形式}（用于构造球谐函数）：
+      \[
+        \Phi_m(\phi)=e^{\mathrm{i}m\phi},
+        \qquad m=0,\pm 1,\pm 2,\ldots.
+      \]
+  \end{itemize}
+  \vspace{0.3em}
+  两种形式等价：$m=0$ 对应轴对称情形，解与方位角 $\phi$ 无关。
+\end{frame}
+
+\begin{frame}{极角 $\Theta(\theta)$：关联勒让德方程与有界解}
+  作变量代换 $x=\cos\theta\in[-1,1]$，记 $y(x)=\Theta(\theta)$，由 $\frac{\mathrm{d}}{\mathrm{d}\theta}=-\sin\theta\frac{\mathrm{d}}{\mathrm{d}x}$ 化为\textbf{关联勒让德方程}：
+  \[
+    \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1-x^2)\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr]
+    +\Biggl[l(l+1)-\frac{m^2}{1-x^2}\Biggr]y=0.
+  \]
+  在南北极 $x=\pm 1$ 处要求有界，须 $l=0,1,2,\ldots$ 且 $|m|\le l$。有界解是\textbf{关联勒让德函数}（第六章 §6.4）：
+  \begin{equation*}
+    \boxed{\displaystyle
+      P_l^{|m|}(x)=(1-x^2)^{|m|/2}\frac{\mathrm{d}^{|m|}}{\mathrm{d}x^{|m|}}P_l(x)
+      =\frac{(1-x^2)^{|m|/2}}{2^l l!}
+       \frac{\mathrm{d}^{l+|m|}}{\mathrm{d}x^{l+|m|}}(x^2-1)^l.}
+  \end{equation*}
+  当问题绕 $z$ 轴对称时 $m=0$，退化为\textbf{勒让德多项式}（罗德里格斯公式）：
+  \[
+    P_l(x)=\frac{1}{2^l l!}\frac{\mathrm{d}^l}{\mathrm{d}x^l}(x^2-1)^l,\qquad l=0,1,2,\ldots.
+  \]
+\end{frame}
+
+\begin{frame}{勒让德多项式常用公式回顾}
+  前面几个勒让德多项式（满足 $P_l(1)=1$，奇偶性 $P_l(-x)=(-1)^l P_l(x)$）：
+  \[
+    P_0(x)=1,\quad
+    P_1(x)=x,\quad
+    P_2(x)=\frac{1}{2}(3x^2-1),\quad
+    P_3(x)=\frac{1}{2}(5x^3-3x).
+  \]
+  \vspace{0.15em}
+  \textbf{递推公式}：$(l+1)P_{l+1}(x)=(2l+1)x P_l(x)-l P_{l-1}(x)$。
+  \vspace{0.25em}
+  \textbf{正交归一与展开}：
+  \begin{equation*}
+    \int_{-1}^{1}P_l(x)P_{l'}(x)\,\mathrm{d}x=\frac{2}{2l+1}\,\delta_{ll'},
+  \end{equation*}
+  \begin{equation*}
+    f(x)=\sum_{l=0}^{\infty}a_l P_l(x),\qquad
+    a_l=\frac{2l+1}{2}\int_{-1}^{1}f(x)P_l(x)\,\mathrm{d}x.
+  \end{equation*}
+\end{frame}
+
+% =============================================================
+\section{球谐函数与调和方程通解}
+
+\begin{frame}{球谐函数的定义与归一化}
+  把极角解与方位角解相乘，得到球函数方程的解（\textbf{球谐函数}，简称\textbf{球函数}）：
+  \[
+    Y_l^m(\theta,\phi)=C_{l,m}\,P_l^{|m|}(\cos\theta)\,e^{\mathrm{i}m\phi},
+    \qquad l=0,1,\ldots,\;\; m=0,\pm 1,\ldots,\pm l.
+  \]
+  同一阶 $l$ 共有 $2l+1$ 个线性独立的球函数。规定对全立体角归一化：
+  \[
+    \int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+      \bigl|Y_l^m(\theta,\phi)\bigr|^2\sin\theta\,\mathrm{d}\theta=1.
+  \]
+  利用 $\int_{-1}^{1}\bigl[P_l^{|m|}(x)\bigr]^2\mathrm{d}x=\frac{2}{2l+1}\frac{(l+|m|)!}{(l-|m|)!}$，解出归一化常数：
+  \begin{equation*}
+    \boxed{\displaystyle
+      Y_l^m(\theta,\phi)
+      =\sqrt{\frac{2l+1}{4\pi}\frac{(l-|m|)!}{(l+|m|)!}}\,
+       P_l^{|m|}(\cos\theta)\,e^{\mathrm{i}m\phi}.}
+  \end{equation*}
+  {\footnotesize （注：汪德新教材不加 Condon--Shortley 相位因子 $(-1)^m$；量子力学中常附加相位，仅差符号因子，不影响正交归一与实边值问题结果。）}
+\end{frame}
+
+\begin{frame}{球函数的正交归一关系与球面展开}
+  结合方位角 $\int_0^{2\pi} e^{\mathrm{i}(m-m')\phi}\mathrm{d}\phi=2\pi\delta_{mm'}$ 与关联勒让德函数在固定 $|m|$ 时的正交性，可得球函数系 $\{Y_l^m(\theta,\phi)\}$ 的\textbf{正交归一关系式}：
+  \begin{equation*}
+    \boxed{\displaystyle
+      \int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+        Y_{l'}^{m'*}(\theta,\phi)\,Y_l^m(\theta,\phi)\,\sin\theta\,\mathrm{d}\theta
+      =\delta_{ll'}\delta_{mm'}.}
+  \end{equation*}
+  \vspace{0.25em}
+  单位球面上满足光滑条件的任意函数 $f(\theta,\phi)$ 可展开为广义傅里叶级数：
+  \begin{align*}
+    f(\theta,\phi)&=\sum_{l=0}^{\infty}\sum_{m=-l}^{l} c_{lm}\,Y_l^m(\theta,\phi),\\[3pt]
+    c_{lm}&=\int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+           Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)\,\sin\theta\,\mathrm{d}\theta.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{前几个归一化球函数}
+  按汪德新教材式 (11.3.18)，列出 $l=0,1,2$ 的球函数：
+  \begin{align*}
+    Y_0^0 &= \sqrt{\frac{1}{4\pi}}, \\[3pt]
+    Y_1^0 &= \sqrt{\frac{3}{4\pi}}\cos\theta,
+    & Y_1^{\pm 1} &= \sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm\mathrm{i}\phi}, \\[3pt]
+    Y_2^0 &= \sqrt{\frac{5}{16\pi}}(3\cos^2\theta-1),
+    & Y_2^{\pm 1} &= \sqrt{\frac{15}{8\pi}}\cos\theta\sin\theta\,e^{\pm\mathrm{i}\phi}, \\[3pt]
+    & & Y_2^{\pm 2} &= \sqrt{\frac{15}{32\pi}}\sin^2\theta\,e^{\pm\mathrm{i}2\phi}.
+  \end{align*}
+  \textbf{随堂核对}：$Y_1^0$ 的模方积分
+  $\frac{3}{4\pi}\cdot 2\pi\int_{-1}^{1}x^2\,\mathrm{d}x=\frac{3}{2}\cdot\frac{2}{3}=1$。
+\end{frame}
+
+\begin{frame}{拉普拉斯方程在三种对称性下的通解}
+  将径向与角向特解组合并叠加，依物理问题的对称性分为三档：
+  \begin{enumerate}
+    \item \textbf{无对称的一般情形}：
+      \begin{align*}
+        u(r,\theta,\phi)
+        &=\sum_{l=0}^{\infty}\sum_{m=0}^{l}
+          (A_{l,m}r^l+B_{l,m}r^{-l-1})P_l^m(\cos\theta)\cos m\phi\\
+        &\quad+\sum_{l=1}^{\infty}\sum_{m=1}^{l}
+          (C_{l,m}r^l+D_{l,m}r^{-l-1})P_l^m(\cos\theta)\sin m\phi.
+      \end{align*}
+      {\footnotesize （等价地也可直接写成 $\sum_{l,m}(a_{lm}r^l+b_{lm}r^{-l-1})Y_l^m(\theta,\phi)$。）}
+    \item \textbf{绕 $z$ 轴轴对称}（与 $\phi$ 无关，取 $m=0$）：
+      \[
+        \boxed{\displaystyle
+          u(r,\theta)=\sum_{l=0}^{\infty}
+            \bigl(A_l r^l+B_l r^{-l-1}\bigr)P_l(\cos\theta).}
+      \]
+    \item \textbf{球对称}（与 $\theta,\phi$ 均无关，取 $l=m=0$）：$u(r)=A+B/r$。
+  \end{enumerate}
+\end{frame}
+
+% =============================================================
+\section{球坐标系中的亥姆霍兹方程}
+
+\begin{frame}{球坐标亥姆霍兹方程与拉普拉斯方程的差别}
+  含时波动方程或热传导方程作时空分离后，空间因子满足球坐标下的\textbf{亥姆霍兹方程}（令 $\lambda=k^2$）：
+  \begin{equation*}
+    \frac{1}{r^2}\frac{\partial}{\partial r}
+      \Bigl(r^2\frac{\partial u}{\partial r}\Bigr)
+    +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}
+      \Bigl(\sin\theta\frac{\partial u}{\partial\theta}\Bigr)
+    +\frac{1}{r^2\sin^2\theta}\frac{\partial^2 u}{\partial\phi^2}
+    +k^2 u=0.
+  \end{equation*}
+  与拉普拉斯方程相比只多了一项 $k^2 u$。仍设 $u=F(r)Y(\theta,\phi)$ 并乘以 $r^2/(FY)$：
+  \begin{itemize}
+    \item $k^2 r^2$ 只含 $r$，完全不进入角度方程！因此 $\theta,\phi$ 部分的方程和球谐函数 $Y_l^m(\theta,\phi)$ \textbf{保持不变}；
+    \item 径向方程则从欧拉方程变为\textbf{球贝塞尔方程}：
+      \begin{equation*}
+        \boxed{\displaystyle
+          r^2 F''(r)+2r F'(r)+\bigl[k^2 r^2-l(l+1)\bigr]F(r)=0.}
+      \end{equation*}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{球贝塞尔方程的通解（§7.5 回顾）}
+  作代换 $x=kr$、$F(r)=x^{-1/2}y(x)$，球贝塞尔方程化为 $l+\frac{1}{2}$ 阶贝塞尔方程：
+  \[
+    x^2 y''+x y'+\Bigl[x^2-\Bigl(l+\tfrac{1}{2}\Bigr)^2\Bigr]y=0.
+  \]
+  引入\textbf{球贝塞尔函数}与\textbf{球诺伊曼函数}：
+  \[
+    j_l(x)=\sqrt{\frac{\pi}{2x}}\,J_{l+\frac{1}{2}}(x),\qquad
+    n_l(x)=\sqrt{\frac{\pi}{2x}}\,N_{l+\frac{1}{2}}(x).
+  \]
+  径向通解即为 $F_l(r)=A\,j_l(kr)+B\,n_l(kr)$。前几项可用初等函数写出：
+  \[
+    j_0(x)=\frac{\sin x}{x},\qquad
+    j_1(x)=\frac{\sin x}{x^2}-\frac{\cos x}{x},\qquad
+    n_0(x)=-\frac{\cos x}{x}.
+  \]
+  $j_l(x)$ 在球心 $x=0$ 有限（$j_0(0)=1$），$n_l(x)$ 在球心发散；行波问题中则常组合为球汉克尔函数 $h_l^{(1,2)}=j_l\pm\mathrm{i}n_l$。
+\end{frame}
+
+\begin{frame}{亥姆霍兹方程的通解与球内本征振动}
+  综合径向与角向，球坐标系中亥姆霍兹方程的通解为
+  \begin{align*}
+    u(r,\theta,\phi)
+    &=\sum_{l,m}\bigl[A_{l,m}j_l(kr)+B_{l,m}n_l(kr)\bigr]
+      P_l^{|m|}(\cos\theta)\cos m\phi\\
+    &\quad+\sum_{l,m}\bigl[C_{l,m}j_l(kr)+D_{l,m}n_l(kr)\bigr]
+      P_l^{|m|}(\cos\theta)\sin m\phi.
+  \end{align*}
+  \vspace{0.15em}
+  \textbf{球内振动示例}（$r\le R_0$，球面 $u(R_0,\theta,\phi,t)=0$）：
+  \begin{itemize}
+    \item 球心有限 $\implies B_{l,m}=D_{l,m}=0$，径向留 $j_l(kr)$；
+    \item 球面边界 $\implies j_l(k R_0)=0$ 定出分立波数 $k_{l,s}$；特别 $l=0$ 时 $\sin(k R_0)=0 \implies k_{0,s}=\frac{s\pi}{R_0}$；
+    \item 对同一 $l$，全部 $2l+1$ 个 $m$ 共享同一本征频率 $\omega_{l,s}=a k_{l,s}$（球对称导致的 $2l+1$ 重简并）。
+  \end{itemize}
+\end{frame}
+
+% =============================================================
+\section{球形域上的定解问题}
+
+\begin{frame}{例 11.3.1：均匀外电场中的恒势导体球}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      在均匀外电场 $\mathbf{E}_0$ 中置入半径为 $R_0$ 的导体球，球上接电池使其相对地保持恒定电势 $u_0$。设球置入前球心处电势为零，求球内电势 $u_1$ 与球外电势 $u_2$。
+      \vspace{0.3em}
+      取球心为原点、极轴沿 $\mathbf{E}_0$ 方向。除球面有自由电荷外，球内外均满足拉普拉斯方程：
+      \[
+        \left\{
+        \begin{aligned}
+          \nabla^2 u_1&=0,\quad r<R_0,\\
+          \nabla^2 u_2&=0,\quad r>R_0,\\
+          \lim_{r\to\infty} u_2&=-E_0 r\cos\theta,\\
+          u_2(R_0,\theta)&=u_1(R_0,\theta)=u_0.
+        \end{aligned}
+        \right.
+      \]
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \scalebox{0.78}{\input{tikz/sphere_battery.tex}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{例 11.3.1：利用对称性与远场条件定 $A_l$}
+  问题绕 $z$ 轴对称，且导体是等势体，故球内电势恒为常数 $u_1=u_0$，球外采用轴对称调和方程通解：
+  \[
+    u_2(r,\theta)=\sum_{l=0}^{\infty}
+      \bigl(A_l r^l + B_l r^{-l-1}\bigr)P_l(\cos\theta).
+  \]
+  当 $r\to\infty$ 时，负幂项 $r^{-l-1}\to 0$，远场条件给出
+  \[
+    \sum_{l=0}^{\infty} A_l r^l P_l(\cos\theta)
+    =-E_0 r\cos\theta=-E_0 r P_1(\cos\theta).
+  \]
+  由勒让德多项式系 $\{P_l(\cos\theta)\}$ 的正交性，比较系数得
+  \[
+    A_1=-E_0,\qquad A_l=0\quad(l\neq 1).
+  \]
+  于是球外电势先化简为
+  \[
+    u_2(r,\theta)=-E_0 r\cos\theta+\sum_{l=0}^{\infty} B_l r^{-l-1}P_l(\cos\theta).
+  \]
+\end{frame}
+
+\begin{frame}{例 11.3.1：球面条件定 $B_l$ 与最终电势}
+  将 $r=R_0$ 代入球面等势条件 $u_2(R_0,\theta)=u_0$，注意 $u_0=u_0 P_0(\cos\theta)$、$\cos\theta=P_1(\cos\theta)$：
+  \[
+    -E_0 R_0 P_1(\cos\theta)
+    +\sum_{l=0}^{\infty} B_l R_0^{-l-1} P_l(\cos\theta)
+    =u_0 P_0(\cos\theta).
+  \]
+  再由 $\{P_l(\cos\theta)\}$ 的正交性逐项比较：
+  \begin{itemize}
+    \item $l=0$：$B_0 R_0^{-1}=u_0 \implies B_0=u_0 R_0$；
+    \item $l=1$：$-E_0 R_0+B_1 R_0^{-2}=0 \implies B_1=E_0 R_0^3$；
+    \item $l\ge 2$：$B_l=0$。
+  \end{itemize}
+  代回即得球内外完整电势分布：
+  \begin{equation*}
+    \boxed{\displaystyle
+      u_1=u_0,\qquad
+      u_2(r,\theta)=-E_0 r\cos\theta
+        +\frac{u_0 R_0}{r}
+        +\frac{E_0 R_0^3\cos\theta}{r^2}.}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{例 11.3.1：三项物理意义与表面场强对比}
+  球外电势清晰地分解为三项：
+  \begin{enumerate}
+    \item $-E_0 r\cos\theta$：置入导体球前的均匀外电场电势；
+    \item $\dfrac{u_0 R_0}{r}$：电池给导体球充以净电荷 $Q=4\pi\varepsilon_0 u_0 R_0$ 后激发的点电荷等价势；
+    \item $\dfrac{E_0 R_0^3\cos\theta}{r^2}$：球面感应电荷形成的电偶极矩（$p=4\pi\varepsilon_0 E_0 R_0^3$）所激发的偶极势。
+  \end{enumerate}
+  \vspace{0.25em}
+  \textbf{特例（接地中性球 $u_0=0$）}：径向电场
+  \[
+    E_r=-\frac{\partial u_2}{\partial r}
+    =E_0\Bigl(1+\frac{2R_0^3}{r^3}\Bigr)\cos\theta,
+    \qquad
+    E_r\big|_{r=R_0}=3E_0\cos\theta.
+  \]
+  两极处表面场强增至 $3E_0$（无限长圆柱为 $2E_0$），因为三维偶极项 $r^{-2}$ 衰减更快、在表面处梯度更陡。
+\end{frame}
+
+\begin{frame}{例 11.3.2 与 11.3.3：半球问题与奇/偶延拓思想}
+  \begin{center}
+    \scalebox{0.84}{\input{tikz/hemisphere_extension.tex}}
+  \end{center}
+  \vspace{0.15em}
+  勒让德多项式 $P_l(\cos\theta)$ 的正交区间是 $x=\cos\theta\in[-1,1]$（即 $\theta\in[0,\pi]$）。半球问题只给 $\theta\in[0,\pi/2]$，不能直接展开，需利用底面 $\theta=\pi/2$ 的边界条件将半球延拓为全球：
+  \begin{itemize}
+    \item 底面零度 $u(r,\pi/2)=0$ $\longrightarrow$ 关于 $\theta=\pi/2$ 作\textbf{奇延拓}；
+    \item 底面绝热 $u_\theta(r,\pi/2)=0$ $\longrightarrow$ 关于 $\theta=\pi/2$ 作\textbf{偶延拓}。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{例 11.3.2：半球底面零度的稳态温度分布}
+  半径为 $R_0$ 的半球，球面保持温度 $u_0\cos\theta$，底面保持零度，求稳定温度分布。
+  \vspace{0.25em}
+  \textbf{原定解问题}（$r<R_0,\; 0\le\theta\le\pi/2$）：
+  \[
+    \nabla^2 u=0,\qquad
+    u(R_0,\theta)=u_0\cos\theta,\qquad
+    u(r,\pi/2)=0.
+  \]
+  \textbf{奇延拓化为全球问题}：假想下半球面（$\pi/2\le\theta\le\pi$）有对称负温分布 $u_0\cos\theta<0$，则由反对称性赤道面自动恒为零度！新边界在整个 $[0,\pi]$ 上恰好统一写成 $u(R_0,\theta)=u_0\cos\theta=u_0 P_1(\cos\theta)$。
+  \vspace{0.25em}
+  \textbf{求解}：轴对称且球心有界（$B_l=0$），通解为 $u=\sum_{l=0}^{\infty} A_l r^l P_l(\cos\theta)$。代入 $r=R_0$ 得 $A_1=u_0/R_0$，其余 $A_l=0$：
+  \begin{equation*}
+    \boxed{\displaystyle
+      u(r,\theta)=u_0\frac{r}{R_0}\cos\theta=u_0\frac{z}{R_0},
+      \qquad 0\le\theta\le\frac{\pi}{2}.}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{例 11.3.3：半球底面绝热的稳态温度分布}
+  同上半径 $R_0$ 的半球，球面温度仍为 $u_0\cos\theta$，但底面改为\textbf{绝热}（穿过底面的热流为零，即法向导数为零）：
+  \[
+    \left\{
+    \begin{aligned}
+      \nabla^2 u&=0, && r<R_0,\; 0\le\theta\le\pi/2,\\
+      u(R_0,\theta)&=u_0\cos\theta, && 0\le\theta\le\pi/2,\\
+      u_\theta(r,\pi/2)&=0.
+    \end{aligned}
+    \right.
+  \]
+  \textbf{偶延拓化为全球问题}：令下半球面温度与上半球面对称，即全球面分布为偶函数 $u(R_0,\theta)=u_0|\cos\theta|$（$0\le\theta\le\pi$）。对称性保证穿过赤道面的热流自动为零（$u_\theta(r,\pi/2)=0$）。
+  \vspace{0.25em}
+  轴对称且球心有界，故 $u(r,\theta)=\sum_{l=0}^{\infty} A_l r^l P_l(\cos\theta)$，球面条件即
+  \[
+    \sum_{l=0}^{\infty} A_l R_0^l P_l(x)=u_0|x|,\qquad x=\cos\theta\in[-1,1].
+  \]
+\end{frame}
+
+\begin{frame}{例 11.3.3：利用奇偶性与正交性求系数}
+  按勒让德系数公式，$A_l R_0^l=\frac{2l+1}{2}\int_{-1}^{1} u_0|x|\,P_l(x)\,\mathrm{d}x$。
+  \vspace{0.2em}
+  因 $|x|$ 为偶函数、$P_l(-x)=(-1)^l P_l(x)$，故\textbf{所有奇次项为零}（$A_{2n+1}=0$），偶次项化为半区间积分：
+  \[
+    A_{2n} R_0^{2n}=(4n+1)\,u_0\int_0^1 x\,P_{2n}(x)\,\mathrm{d}x.
+  \]
+  直接手算前两项：
+  \begin{itemize}
+    \item $n=0$：$A_0=u_0\int_0^1 x\,\mathrm{d}x=\dfrac{u_0}{2}$；
+    \item $n=1$：$A_2 R_0^2=5u_0\int_0^1 x\cdot\dfrac{3x^2-1}{2}\,\mathrm{d}x
+      =5u_0\Bigl(\dfrac{3}{8}-\dfrac{1}{4}\Bigr)=\dfrac{5}{8}u_0$。
+  \end{itemize}
+  对 $n\ge 2$，由勒让德多项式递推公式（习题 6.2.4）可推得
+  \[
+    \int_0^1 x\,P_{2n}(x)\,\mathrm{d}x
+    =(-1)^{n+1}\frac{(2n-3)!!}{(2n+2)!!}.
+  \]
+\end{frame}
+
+\begin{frame}{例 11.3.3：最终解与两类半球问题对比}
+  将系数代回，得底面绝热半球内的稳态温度分布（$0\le\theta\le\pi/2$）：
+  \begin{equation*}
+    \boxed{\displaystyle
+    \begin{aligned}
+      u(r,\theta)
+      &=\frac{u_0}{2}
+       +\frac{5u_0}{8}\Bigl(\frac{r}{R_0}\Bigr)^2 P_2(\cos\theta)\\
+      &\quad +u_0\sum_{n=2}^{\infty}(-1)^{n+1}(4n+1)
+        \frac{(2n-3)!!}{(2n+2)!!}
+        \Bigl(\frac{r}{R_0}\Bigr)^{2n} P_{2n}(\cos\theta).
+    \end{aligned}}
+  \end{equation*}
+  \vspace{0.2em}
+  \textbf{直观对比}：奇延拓得到的 $u_0\cos\theta$ 在赤道光滑，恰好等于单个 $P_1$，所以解只有一项；偶延拓得到的 $u_0|\cos\theta|$ 在赤道处导数跳变（有尖角），需要无穷多个偶次勒让德多项式叠加来逼近。
+\end{frame}
+
+\begin{frame}{常见球形域问题思路（习题 11.3 导引）}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    {\footnotesize
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}@{\hspace{0.6em}}>{\raggedright\arraybackslash}p{3.1cm}@{\hspace{0.6em}}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+      典型问题（习题 11.3） & 对称性与径向取舍 & 展开技巧 \\ \hline
+      $u(1,\theta)=\cos^2\theta$（11.3.4） & 轴对称；球内 $r^l$、球外 $r^{-l-1}$ & $\cos^2\theta=\frac{2}{3}P_2+\frac{1}{3}P_0$ 直接读系数 \\
+      $u(R_0,\theta,\phi)=\sin\theta\cos\phi$（11.3.7） & 非轴对称（$m=1$）；球内留 $r^l$ & $\sin\theta\cos\phi=P_1^1(\cos\theta)\cos\phi$ \\
+      同心球壳 $a<r<b$（11.3.9） & 轴对称；$r^l$ 与 $r^{-l-1}$ 均保留 & 对每个 $l$ 解二元线性方程组 \\
+      半球球面恒温 $u_0$（11.3.5/6） & 底面零度奇延拓；绝热偶延拓 & 绝热时直接得常解 $u\equiv u_0$
+    \end{tabular}}
+  \end{center}
+  \vspace{0.25em}
+  \textbf{技巧提示}：边界条件若是 $\cos\theta,\sin\theta,\cos^2\theta$ 等低次三角多项式，先直接改写成 $P_l$ 或 $P_l^m\cos m\phi$ 的线性组合，往往无需做任何积分。
+\end{frame}
+
+\begin{frame}{本讲小结：球坐标分离变量核心脉络}
+  \begin{enumerate}
+    \item 拉普拉斯方程分离后，径向是欧拉方程 $A r^l+B r^{-l-1}$，角向是球谐函数 $Y_l^m(\theta,\phi)\propto P_l^{|m|}(\cos\theta)e^{\mathrm{i}m\phi}$。
+    \item 亥姆霍兹方程角度部分完全不变，仅径向换成球贝塞尔/球诺伊曼函数 $A j_l(kr)+B n_l(kr)$。
+    \item 轴对称问题化简为勒让德级数；半球问题按底面条件作奇延拓或偶延拓化归全球问题。
+  \end{enumerate}
+  \vspace{0.3em}
+  回顾第三、四、五讲：直角坐标的正弦/余弦、柱坐标的贝塞尔函数、球坐标的勒让德函数，竟然都具有\textbf{实本征值、带权正交、完备展开}的共同结构。下一讲用\textbf{施图姆--刘维尔理论}把它们统一到同一套数学框架之下。
+\end{frame}
+
+\end{document}

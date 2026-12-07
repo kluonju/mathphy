@@ -1,0 +1,412 @@
+% !TEX program = xelatex
+% 第六讲：施图姆--刘维尔本征值问题（参考汪德新《数学物理方法》§11.4）
+\documentclass[fontset=windows, chinese, 10pt, xcolor=dvipsnames]{beamer}
+\input{preamble}
+\usepackage{array}
+
+\title{数学物理方程}
+\subtitle{第六讲：施图姆--刘维尔本征值问题}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{本讲提纲}
+  前三讲在直角、柱、球坐标系中运用分离变量法，都离不开“在特定边界条件下求含参常微分方程的非零解”这一关键步骤。本讲按汪德新教材 §11.4，从统一理论高度总结分离变量法的数学基础：
+  \vspace{0.3em}
+  \begin{enumerate}
+    \item 将一般二阶线性齐次常微分方程化为\textbf{施图姆--刘维尔型方程}；
+    \item 三类边界条件（齐次、周期性、自然有界条件）及常见方程汇总；
+    \item 施--刘型本征值问题的四大基本性质：存在与实值性、非负性、正交性、完备性；
+    \item 函数空间与欧氏空间类比、$\delta$ 函数完备性关系及与量子力学厄米算符的联系。
+  \end{enumerate}
+\end{frame}
+
+% =============================================================
+\section{施图姆--刘维尔型本征值方程}
+
+\begin{frame}{前三讲遇到的本征值问题有什么共性？}
+  回顾直角、柱、球坐标中分离出来的空间方程：
+  \begin{itemize}
+    \item \textbf{固定弦 / 绝热杆}：$X''+\lambda X=0$ $\;\longrightarrow\;$ $\sin\frac{n\pi x}{\ell}$ 或 $\cos\frac{n\pi x}{\ell}$；
+    \item \textbf{圆周 / 方位角}：$\Phi''+m^2\Phi=0$ $\;\longrightarrow\;$ $\cos m\phi,\sin m\phi$ 或 $e^{\mathrm{i}m\phi}$；
+    \item \textbf{柱形域径向}：$\rho^2 F''+\rho F'+(\lambda^2\rho^2-\nu^2)F=0$ $\;\longrightarrow\;$ $J_\nu\!\left(\frac{\mu_n^{(\nu)}}{b}\rho\right)$；
+    \item \textbf{球形域极角}：$(1-x^2)y''-2xy'+\bigl[l(l+1)-\frac{m^2}{1-x^2}\bigr]y=0$ $\;\longrightarrow\;$ $P_l(x),\,P_l^{|m|}(x)$。
+  \end{itemize}
+  \vspace{0.25em}
+  它们的解形态各异，却无一例外地具备\textbf{分立实本征值、带权正交、完备展开}三条性质。原因在于它们都可以化为同一种标准自伴形式。
+\end{frame}
+
+\begin{frame}{一般二阶方程化为施--刘型方程}
+  分离变量得到的二阶线性齐次常微分方程，一般可写成
+  \begin{equation*}
+    a_2(x)\,y''(x)+a_1(x)\,y'(x)+a_0(x)\,y(x)+\lambda\,y(x)=0,
+    \qquad a<x<b,
+  \end{equation*}
+  其中 $a_2,a_1,a_0$ 为已知函数，$\lambda$ 是分离参数。先除以 $a_2(x)$，再乘以积分因子 $k(x)$，把含导数的两项合并成全导数：
+  \[
+    k(x)y''+k(x)\frac{a_1(x)}{a_2(x)}y'
+    =\frac{\mathrm{d}}{\mathrm{d}x}\Bigl[k(x)\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr]
+    \iff
+    k'(x)=k(x)\frac{a_1(x)}{a_2(x)}.
+  \]
+  由此化为\textbf{施图姆--刘维尔（Sturm--Liouville）型方程}（简称施--刘型方程）：
+  \begin{equation*}
+    \boxed{\displaystyle
+      \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[k(x)\frac{\mathrm{d}y(x)}{\mathrm{d}x}\Bigr]
+      -Q(x)\,y(x)+\lambda\,\rho(x)\,y(x)=0,\qquad a<x<b.}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{核函数 $k(x)$、$Q(x)$ 与权函数 $\rho(x)$}
+  解出积分因子 $k(x)$ 并与标准形式对照（习题 11.4.1）：
+  \begin{equation*}
+    \boxed{\displaystyle
+      k(x)=\exp\!\left(\int \frac{a_1(x)}{a_2(x)}\,\mathrm{d}x\right),\qquad
+      Q(x)=-k(x)\frac{a_0(x)}{a_2(x)},\qquad
+      \rho(x)=\frac{k(x)}{a_2(x)}.}
+  \end{equation*}
+  \vspace{0.2em}
+  \begin{itemize}
+    \item $k(x)$ 称为\textbf{核函数}；
+    \item $\rho(x)$ 称为\textbf{权函数}，后面正交积分里的权重就由它决定；
+    \item $k(x)$ 相差一个正的常数因子时，$Q(x)$ 与 $\rho(x)$ 同步缩放，不改变本征值与正交关系。
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{例：将典型特殊函数方程化为施--刘型}
+  \begin{enumerate}
+    \item \textbf{勒让德方程} $(1-x^2)y''-2xy'+\lambda y=0$：本身已满足 $a_2'=-2x=a_1$，直接写成
+      \[
+        \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1-x^2)\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr]
+        +\lambda y=0,
+        \qquad k(x)=1-x^2,\; Q=0,\; \rho=1.
+      \]
+    \item \textbf{关联勒让德方程}：
+      \[
+        \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[(1-x^2)\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr]
+        -\frac{m^2}{1-x^2}y+\lambda y=0,
+        \qquad Q(x)=\frac{m^2}{1-x^2},\; \rho=1.
+      \]
+    \item \textbf{贝塞尔方程} $y''+\frac{1}{x}y'+\bigl(\lambda-\frac{\nu^2}{x^2}\bigr)y=0$：乘以 $k(x)=\exp(\int\frac{\mathrm{d}x}{x})=x$，
+      \[
+        \frac{\mathrm{d}}{\mathrm{d}x}\Bigl[x\frac{\mathrm{d}y}{\mathrm{d}x}\Bigr]
+        -\frac{\nu^2}{x}y+\lambda x y=0,
+        \qquad k(x)=x,\; Q(x)=\frac{\nu^2}{x},\; \rho(x)=x.
+      \]
+  \end{enumerate}
+\end{frame}
+
+% =============================================================
+\section{三类边界条件与常见模型汇总}
+
+\begin{frame}{边界条件一：齐次边界条件}
+  在给定边界条件下求施--刘型方程的 $\lambda$（\textbf{本征值}）及相应非零解（\textbf{本征函数}），即\textbf{施--刘型本征值问题}。常见的第一类是端点处的齐次边界条件：
+  \begin{enumerate}
+    \item \textbf{第一类齐次边界条件}：$y(a)=0,\; y(b)=0$；
+    \item \textbf{第二类齐次边界条件}：$y'(a)=0,\; y'(b)=0$；
+    \item \textbf{第三类齐次边界条件}：$y'(a)-h_1 y(a)=0,\; y'(b)+h_2 y(b)=0$（$h_1,h_2>0$）。
+  \end{enumerate}
+  {\footnotesize 两端符号相反，是因为外法线方向在 $a$ 端与 $x$ 轴反向（$\frac{\mathrm{d}y}{\mathrm{d}n}=-\frac{\mathrm{d}y}{\mathrm{d}x}$），在 $b$ 端与 $x$ 轴同向（$\frac{\mathrm{d}y}{\mathrm{d}n}=\frac{\mathrm{d}y}{\mathrm{d}x}$）。}
+  \vspace{0.25em}
+  上述三类及混合齐次边界条件可统一写成：
+  \begin{equation*}
+    \boxed{\displaystyle
+      \alpha_1 y'(a)+\alpha_2 y(a)=0,\qquad
+      \beta_1 y'(b)+\beta_2 y(b)=0,}
+  \end{equation*}
+  其中 $\alpha_1,\alpha_2$ 不同时为零，$\beta_1,\beta_2$ 不同时为零。
+\end{frame}
+
+\begin{frame}{边界条件二：周期性边界条件}
+  当核函数在区间两端取值相等时，常遇到\textbf{周期性边界条件}：
+  \begin{equation*}
+    \boxed{\displaystyle
+      y(a)=y(b),\qquad
+      y'(a)=y'(b),\qquad
+      k(a)=k(b).}
+  \end{equation*}
+  \vspace{0.2em}
+  \textbf{典型例子}（柱坐标与球坐标的方位角方程）：
+  \[
+    \left\{
+    \begin{aligned}
+      &\Phi''(\phi)+m^2\Phi(\phi)=0,\qquad 0\le\phi\le 2\pi,\\
+      &\Phi(0)=\Phi(2\pi),\qquad \Phi'(0)=\Phi'(2\pi).
+    \end{aligned}
+    \right.
+  \]
+  这里 $k(\phi)\equiv 1$，自然满足 $k(0)=k(2\pi)=1$。本征值为 $m^2$（$m=0,1,2,\ldots$），本征函数为 $\Phi_m(\phi)=A_m\cos m\phi+B_m\sin m\phi$。
+\end{frame}
+
+\begin{frame}{边界条件三：自然边界条件（有界性条件）}
+  当区间端点是核函数 $k(x)$ 的一阶零点时，该端点不另加齐次式，而自动出现\textbf{自然边界条件}：
+  \begin{itemize}
+    \item 若 $k(a)=0$，则要求 $y(a)$ \textbf{有界}；
+    \item 若 $k(b)=0$，则要求 $y(b)$ \textbf{有界}。
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{两个核心例子}：
+  \begin{enumerate}
+    \item \textbf{勒让德方程}：$k(x)=1-x^2$ 在 $x=-1$ 与 $x=1$ 均为零点，两端均为自然边界条件（$y(\pm 1)$ 有界）；
+    \item \textbf{贝塞尔方程}：$k(x)=x$ 在 $x=0$ 为零点，故左端为自然边界条件（$y(0)$ 有界），右端 $x=b$ 处 $k(b)=b\neq 0$，仍需显式给出齐次边界条件（如 $y(b)=0$）。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{为什么 $k(a)=0$ 必然引出有界性条件？}
+  这并非巧合。设 $y_1(x)$ 是施--刘型方程的一个有界解，由二阶线性方程的刘维尔--阿贝尔降阶公式（附录 D），与之线性无关的第二个解为
+  \[
+    y_2(x)=y_1(x)\left[
+      \int_{x_0}^{x}\frac{1}{y_1^2(\xi)}
+      \exp\!\Bigl(-\int^{\xi}\frac{a_1(t)}{a_2(t)}\,\mathrm{d}t\Bigr)\mathrm{d}\xi
+      +C
+    \right].
+  \]
+  注意到 $\exp\!\left(-\int\frac{a_1}{a_2}\mathrm{d}t\right)=\dfrac{1}{k(\xi)}$，代入即得
+  \begin{equation*}
+    \boxed{\displaystyle
+      y_2(x)=y_1(x)\left[
+        \int_{x_0}^{x}\frac{\mathrm{d}\xi}{k(\xi)\,y_1^2(\xi)}+C
+      \right].}
+  \end{equation*}
+  若 $a$ 是 $k(x)$ 的一阶零点，则 $\xi\to a$ 时被积函数如 $(\xi-a)^{-1}$ 发散，积分产生对数奇性，$y_2(a)$ \textbf{无界}！因此物理有界性本身就充当了排除发散解的边界条件。
+\end{frame}
+
+\begin{frame}{表 11-2：常见施--刘型本征值问题汇总（一）}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.45}
+  {\scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}@{\hspace{0.35em}}l@{\hspace{0.4em}}c@{\hspace{0.35em}}c@{\hspace{0.35em}}c@{\hspace{0.4em}}>{\raggedright\arraybackslash}p{1.95cm}@{\hspace{0.35em}}>{\raggedright\arraybackslash}p{2.3cm}@{}}
+    方程 & 施--刘形式 & $k$ & $Q$ & $\rho$ & 区间与条件 & 本征值与本征函数 \\ \hline
+    (1) 简谐\newline（齐次）
+      & $y''+\lambda y=0$
+      & $1$ & $0$ & $1$
+      & $[0,\ell]$\newline $y(0)=y(\ell)=0$
+      & $\lambda_n=(\frac{n\pi}{\ell})^2$\newline $\sin\frac{n\pi x}{\ell}\;(n\ge 1)$ \\ \hline
+    (2) 简谐\newline（周期）
+      & $y''+\lambda y=0$
+      & $1$ & $0$ & $1$
+      & $[0,2\pi]$\newline 周期条件
+      & $\lambda_n=n^2\;(n\ge 0)$\newline $A_n\cos nx+B_n\sin nx$ \\ \hline
+    (3) 贝塞尔
+      & $(xy')'-\frac{\nu^2}{x}y+\lambda xy=0$
+      & $x$ & $\frac{\nu^2}{x}$ & $x$
+      & $[0,b]$\newline $y(0)$ 有界\newline $y(b)=0$
+      & $\lambda_n=(\frac{\mu_n^{(\nu)}}{b})^2$\newline $J_\nu(\frac{\mu_n^{(\nu)}}{b}x)\;(n\ge 1)$
+  \end{tabular}}
+  \end{center}
+\end{frame}
+
+\begin{frame}{表 11-2：常见施--刘型本征值问题汇总（二）}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.45}
+  {\scriptsize
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.2cm}@{\hspace{0.35em}}l@{\hspace{0.4em}}c@{\hspace{0.35em}}c@{\hspace{0.35em}}c@{\hspace{0.4em}}>{\raggedright\arraybackslash}p{1.5cm}@{\hspace{0.35em}}>{\raggedright\arraybackslash}p{2.05cm}@{}}
+    方程 & 施--刘形式 & $k$ & $Q$ & $\rho$ & 区间与条件 & 本征值与本征函数 \\ \hline
+    (4) 勒让德
+      & $[(1-x^2)y']'+\lambda y=0$
+      & $1-x^2$ & $0$ & $1$
+      & $[-1,1]$\newline $y(\pm 1)$ 有界
+      & $\lambda_l=l(l+1)$\newline $P_l(x)\;(l\ge 0)$ \\ \hline
+    (5) 关联\newline 勒让德
+      & $[(1-x^2)y']'-\frac{m^2}{1-x^2}y+\lambda y=0$
+      & $1-x^2$ & $\frac{m^2}{1-x^2}$ & $1$
+      & $[-1,1]$\newline $y(\pm 1)$ 有界
+      & $\lambda_l=l(l+1)$\newline $P_l^{|m|}(x)\;(l\ge |m|)$ \\ \hline
+    (6) 厄米
+      & $(e^{-x^2}y')'+(\lambda-1)e^{-x^2}y=0$
+      & $e^{-x^2}$ & $0$ & $e^{-x^2}$
+      & $(-\infty,\infty)$\newline $e^{-x^2/2}y\to 0$
+      & $\lambda_n=2n+1$\newline $H_n(x)\;(n\ge 0)$
+  \end{tabular}}
+  \end{center}
+  \vspace{0.2em}
+  {\footnotesize 注：厄米方程来自一维量子谐振子，$H_n(x)=(-1)^n e^{x^2}\frac{\mathrm{d}^n}{\mathrm{d}x^n}e^{-x^2}$；在 $x\to\pm\infty$ 处核函数 $k(x)=e^{-x^2}\to 0$。}
+\end{frame}
+
+% =============================================================
+\section{施--刘型本征值问题的基本性质}
+
+\begin{frame}{讨论前提与四大基本定理}
+  在常见物理与工程问题中，系数函数满足：
+  \[
+    k(x),\,\rho(x),\,Q(x)\text{ 为实函数},\quad
+    (a,b)\text{ 内 }k(x)>0,\;\rho(x)>0,\;Q(x)\ge 0,
+  \]
+  且 $k,k',\rho,Q$ 在 $(a,b)$ 内连续。配以齐次、周期性或自然边界条件，施--刘本征值问题成立四条基本定理：
+  \begin{enumerate}
+    \item \textbf{存在与实值定理}：存在无穷多个实的分立本征值 $\lambda_n$ 及本征函数 $y_n(x)$；
+    \item \textbf{非负定理}：所有本征值满足 $\lambda_n\ge 0$；
+    \item \textbf{正交性定理}：不同本征值的本征函数以 $\rho(x)$ 为权正交；
+    \item \textbf{完备性定理}：适当光滑的函数可按 $\{y_n(x)\}$ 展开为广义傅里叶级数。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{性质 1：存在定理与本征值的实值性}
+  \textbf{定理 1}：存在无穷多个、实的、分立的本征值 $\lambda=\lambda_n$（$n=1,2,\ldots$）及相应的本征函数 $y_n(x)$。若同一本征值对应不止一个线性无关的本征函数（如周期条件下的 $\cos nx,\sin nx$），称为\textbf{简并}。
+  \vspace{0.3em}
+  \textbf{实值性证明}：设 $\lambda$ 可能为复数，写出方程及其复共轭：
+  \begin{align*}
+    \bigl[k(x)y'\bigr]'+[\lambda\rho(x)-Q(x)]y&=0,\\
+    \bigl[k(x)y^{*\prime}\bigr]'+[\lambda^*\rho(x)-Q(x)]y^*&=0.
+  \end{align*}
+  用 $y$ 乘第二式减去 $y^*$ 乘第一式，合并全导数并从 $a$ 积到 $b$：
+  \begin{equation*}
+    \boxed{\displaystyle
+      (\lambda-\lambda^*)\int_a^b \rho(x)\,|y(x)|^2\,\mathrm{d}x
+      =\Bigl[k(x)\bigl(y\,y^{*\prime}-y^*\,y'\bigr)\Bigr]_a^b.}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{证明：三类边界条件下右端边界项均为零}
+  检验恒等式右端 $\bigl[k(y\,y^{*\prime}-y^*\,y')\bigr]_a^b$：
+  \begin{enumerate}
+    \item \textbf{齐次边界条件}：在 $a$ 端，条件与复共轭联立为
+      \[
+        \alpha_1 y'(a)+\alpha_2 y(a)=0,\qquad
+        \alpha_1 y^{*\prime}(a)+\alpha_2 y^*(a)=0.
+      \]
+      因为 $\alpha_1,\alpha_2$ 不全为零，系数行列式必为零：
+      $y'(a)y^*(a)-y(a)y^{*\prime}(a)=0$；$b$ 端同理。故边界项为零。
+    \item \textbf{周期性边界条件}：$k(a)=k(b)$ 且 $y,y'$ 及共轭在两端相等，上下限恰好相消为零。
+    \item \textbf{自然边界条件}：$k(a)=0$ 或 $k(b)=0$ 且解有界，对应端点项直接为零。
+  \end{enumerate}
+  \vspace{0.2em}
+  于是 $(\lambda-\lambda^*)\int_a^b\rho|y|^2\mathrm{d}x=0$。因 $\rho>0$ 且 $y\not\equiv 0$，积分严格大于零，必有 $\lambda=\lambda^*$——\textbf{本征值恒为实数}。
+\end{frame}
+
+\begin{frame}{性质 2：非负定理（$\lambda_n\ge 0$）}
+  \textbf{定理 2}：在前述条件（含第三类条件 $h_1,h_2>0$）下，所有本征值均非负：$\lambda_n\ge 0$。
+  \vspace{0.25em}
+  \textbf{证明}：把方程写成 $\lambda_n\rho y_n=-(k y_n')'+Q y_n$，两边乘以 $y_n^*$ 并在 $[a,b]$ 上积分，对第一项作分部积分：
+  \begin{equation*}
+    \begin{aligned}
+      \lambda_n\int_a^b \rho(x)|y_n(x)|^2\,\mathrm{d}x
+      &=\bigl[-k(x)y_n^*(x)y_n'(x)\bigr]_a^b\\
+      &\quad+\int_a^b k(x)|y_n'(x)|^2\,\mathrm{d}x
+       +\int_a^b Q(x)|y_n(x)|^2\,\mathrm{d}x.
+    \end{aligned}
+  \end{equation*}
+  因 $(a,b)$ 内 $k>0$、$Q\ge 0$、$\rho>0$，右端两个积分均非负；只需验证边界项 $-k(b)y_n^*(b)y_n'(b)+k(a)y_n^*(a)y_n'(a)\ge 0$。
+\end{frame}
+
+\begin{frame}{边界项非负性的逐类验证（习题 11.4.2）}
+  记边界项为 $B=-k(b)y_n^*(b)y_n'(b)+k(a)y_n^*(a)y_n'(a)$：
+  \begin{itemize}
+    \item \textbf{第一类齐次}（$y_n(a)=y_n(b)=0$）：$B=0$；
+    \item \textbf{第二类齐次}（$y_n'(a)=y_n'(b)=0$）：$B=0$；
+    \item \textbf{第三类齐次}（$y_n'(a)=h_1 y_n(a),\; y_n'(b)=-h_2 y_n(b)$，$h_1,h_2>0$）：
+      \[
+        B=k(b)\,h_2\,|y_n(b)|^2 + k(a)\,h_1\,|y_n(a)|^2 \ge 0;
+      \]
+    \item \textbf{周期性边界}（两端 $k,y_n,y_n'$ 相等）：首尾相消，$B=0$；
+    \item \textbf{自然边界}（$k=0$ 且解有界）：对应项为零。
+  \end{itemize}
+  \vspace{0.25em}
+  因此对上述各类条件恒有 $B\ge 0$，从而 $\lambda_n\ge 0$ 得证！（这也是前面各讲中 $\lambda<0$ 总无非零解的深层原因。）
+\end{frame}
+
+\begin{frame}{性质 3：正交性定理}
+  \textbf{定理 3}：对应于不同本征值（$\lambda_m\neq\lambda_n$）的本征函数 $y_m(x),y_n(x)$ 在区间 $[a,b]$ 上以 $\rho(x)$ 为权正交：
+  \begin{equation*}
+    \boxed{\displaystyle
+      \int_a^b y_n^*(x)\,y_m(x)\,\rho(x)\,\mathrm{d}x=0,
+      \qquad \lambda_m\neq\lambda_n.}
+  \end{equation*}
+  \textbf{证明}：用 $y_n^*$ 乘 $y_m$ 的方程，减去 $y_m$ 乘 $y_n^*$ 的方程（注意 $\lambda_n^*=\lambda_n$），从 $a$ 积到 $b$：
+  \[
+    (\lambda_m-\lambda_n)\int_a^b y_n^*(x)y_m(x)\rho(x)\,\mathrm{d}x
+    =\Bigl[k(x)\bigl(y_m y_n^{*\prime}-y_n^* y_m'\bigr)\Bigr]_a^b.
+  \]
+  与定理 1 完全相同，在三类边界条件下右端均为零。因为 $\lambda_m\neq\lambda_n$，积分必为零。
+  \vspace{0.2em}
+  {\footnotesize 注：若同一本征值简并，可对简并子空间内的线性无关解作施密特正交化。}
+\end{frame}
+
+\begin{frame}{性质 4：完备性定理与广义傅里叶级数}
+  \textbf{定理 4（充分条件）}：若 $f(x)$ 在 $[a,b]$ 上有一阶连续导数、分段连续二阶导数，且满足该本征值问题的边界条件，则 $f(x)$ 可按本征函数系 $\{y_n(x)\}$ 展开为绝对且一致收敛的\textbf{广义傅里叶级数}：
+  \begin{equation*}
+    \boxed{\displaystyle
+      f(x)=\sum_{n=1}^{\infty} f_n\,y_n(x),\qquad
+      f_n=\frac{\displaystyle\int_a^b y_n^*(x)\,f(x)\,\rho(x)\,\mathrm{d}x}
+               {\displaystyle\int_a^b |y_n(x)|^2\,\rho(x)\,\mathrm{d}x}.}
+  \end{equation*}
+  \textbf{系数推导}：级数两边同乘 $y_m^*(x)\rho(x)$ 并从 $a$ 积到 $b$，由正交性只留 $n=m$ 项即得 $f_m$。若 $\{y_n(x)\}$ 已按带权内积归一化（分母为 $1$），则简写为
+  \[
+    f_n=\int_a^b y_n^*(x)\,f(x)\,\rho(x)\,\mathrm{d}x.
+  \]
+\end{frame}
+
+% =============================================================
+\section{函数空间类比与理论升华}
+
+\begin{frame}{表 11-3：三维欧氏空间与复函数空间的类比}
+  把已归一化的本征函数系 $\{y_n(x)\}$ 与三维欧氏空间的正交单位基 $\{\mathbf{e}_n\}$ 对照（汪德新表 11-3）：
+  \vspace{0.25em}
+  \begin{center}
+    \renewcommand{\arraystretch}{1.45}
+    {\small
+    \begin{tabular}{lcc}
+      概念 & 三维欧氏空间 & 复函数空间 \\ \hline
+      正交归一基底 & $\mathbf{e}_n,\quad n=1,2,3$ & $y_n(x),\quad n=1,2,\ldots$ \\
+      正交归一性 & $\mathbf{e}_m\cdot\mathbf{e}_n=\delta_{mn}$
+        & $\displaystyle\int_a^b y_m^*(x)\,y_n(x)\,\rho(x)\,\mathrm{d}x=\delta_{mn}$ \\
+      完备性展开 & $\mathbf{A}=\displaystyle\sum_{n=1}^{3} A_n\mathbf{e}_n$
+        & $f(x)=\displaystyle\sum_{n=1}^{\infty} f_n y_n(x)$ \\
+      展开系数（投影） & $A_n=\mathbf{e}_n\cdot\mathbf{A}$
+        & $f_n=\displaystyle\int_a^b y_n^*(x)\,f(x)\,\rho(x)\,\mathrm{d}x$
+    \end{tabular}}
+  \end{center}
+  \vspace{0.25em}
+  本征函数 $y_n(x)$ 就是函数空间里的“单位基矢”，矢量点积“$\cdot$”对应带权内积积分 $\int_a^b \mathrm{d}x\,\rho(x)\,y_m^*(x)(\cdot)$。
+\end{frame}
+
+\begin{frame}{正交归一完备系的 $\delta$ 函数完备性关系}
+  设 $\{y_n(x)\}$ 是在权函数 $\rho(x)=1$ 下正交归一的完备系，则满足\textbf{完备性条件}：
+  \begin{equation*}
+    \boxed{\displaystyle
+      \delta(x-\xi)=\sum_{n=1}^{\infty} y_n(x)\,y_n^*(\xi).}
+  \end{equation*}
+  \textbf{推导}：把系数 $f_n=\int_a^b y_n^*(\xi)f(\xi)\,\mathrm{d}\xi$ 代回展开式 $f(x)=\sum_{n=1}^{\infty} f_n y_n(x)$，交换求和与积分次序：
+  \[
+    f(x)=\sum_{n=1}^{\infty}\left[\int_a^b y_n^*(\xi)f(\xi)\,\mathrm{d}\xi\right]y_n(x)
+        =\int_a^b\left[\sum_{n=1}^{\infty} y_n(x)y_n^*(\xi)\right]f(\xi)\,\mathrm{d}\xi.
+  \]
+  与 $\delta$ 函数的筛选性质 $f(x)=\int_a^b \delta(x-\xi)f(\xi)\,\mathrm{d}\xi$ 对照，由 $f$ 的任意性即得上式。
+  \vspace{0.2em}
+  {\footnotesize 一般带权 $\rho(x)$ 时，完备性关系写为 $\rho(\xi)\sum_{n=1}^{\infty}y_n(x)y_n^*(\xi)=\delta(x-\xi)$。}
+\end{frame}
+
+\begin{frame}{与量子力学厄米算符的联系（习题 11.4.3）}
+  把施--刘型方程写成算符本征值形式 $\hat{\mathcal{L}}\,y=\lambda y$，其中
+  \[
+    \hat{\mathcal{L}}
+    =\frac{1}{\rho(x)}\left[
+      -\frac{\mathrm{d}}{\mathrm{d}x}\Bigl(k(x)\frac{\mathrm{d}}{\mathrm{d}x}\Bigr)
+      +Q(x)
+    \right].
+  \]
+  对满足同一组边界条件的任意两个函数 $\varphi,\psi$，分部积分给出
+  \begin{align*}
+    &\int_a^b \varphi^*(x)\bigl[\hat{\mathcal{L}}\psi(x)\bigr]\rho(x)\,\mathrm{d}x
+     -\int_a^b \psi(x)\bigl[\hat{\mathcal{L}}\varphi(x)\bigr]^*\rho(x)\,\mathrm{d}x\\
+    &\qquad =\Bigl[k(\psi\varphi^{*\prime}-\varphi^*\psi')\Bigr]_a^b=0.
+  \end{align*}
+  即 $\langle\varphi,\hat{\mathcal{L}}\psi\rangle_\rho=\langle\hat{\mathcal{L}}\varphi,\psi\rangle_\rho$。
+  \vspace{0.25em}
+  这说明：\textbf{施--刘型本征值问题正是量子力学中厄米算符本征值问题在微分算子上的特例}——实本征值、正交本征态与完备性展开在两门课程里一脉相承。
+\end{frame}
+
+\begin{frame}{分离变量法全章小结}
+  回头看直角、柱、球三种坐标系，分离变量法其实是一条统一的路线：
+  \begin{enumerate}
+    \item \textbf{选对坐标系}：让物理边界成为坐标面，把偏微分方程拆成常微分方程；
+    \item \textbf{认出施--刘本征值问题}：两端齐次、周期或自然有界条件的方向，决定分立本征值与带权正交的本征函数系（三角函数、贝塞尔函数、勒让德/球谐函数）；
+    \item \textbf{线性叠加与广义傅里叶投影}：用完备本征函数系叠加特解，再利用正交性从初始条件或非齐次边界投影出全部系数；
+    \item \textbf{核对边界与物理意义}：代回方程与边界检验，并赋予各项清晰的物理图像（驻波、感应偶极、热弛豫等）。
+  \end{enumerate}
+\end{frame}
+
+\end{document}

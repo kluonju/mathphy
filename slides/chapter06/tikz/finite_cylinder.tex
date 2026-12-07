@@ -1,0 +1,44 @@
+% Finite cylinder 0 <= ρ <= b, 0 <= z <= h for steady-state heat problem (Example 11.2.2).
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, line join=round, line cap=round]
+  \def\rx{1.35}
+  \def\ry{0.38}
+  \def\H{2.35}
+
+  % Side shading
+  \fill[blue!6] (-\rx,0) -- (-\rx,\H) arc (180:360:{\rx} and {\ry}) -- (\rx,0)
+    arc (0:-180:{\rx} and {\ry}) -- cycle;
+  % Top face shading (heated f(ρ) = ρ^2)
+  \fill[orange!18] (0,\H) ellipse ({\rx} and {\ry});
+
+  % Bottom ellipse: back dashed, front solid
+  \draw[blue!55!black, densely dashed, line width=0.55pt]
+    (\rx,0) arc (0:180:{\rx} and {\ry});
+  \draw[blue!70!black, line width=0.75pt]
+    (-\rx,0) arc (180:360:{\rx} and {\ry});
+
+  % Side edges
+  \draw[blue!70!black, line width=0.75pt] (-\rx,0) -- (-\rx,\H);
+  \draw[blue!70!black, line width=0.75pt] (\rx,0) -- (\rx,\H);
+
+  % Top ellipse
+  \draw[orange!75!black, line width=0.8pt] (0,\H) ellipse ({\rx} and {\ry});
+
+  % Coordinate axes
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (0,\H+0.75) node[above] {$z$};
+  \draw[->, black!75, line width=0.6pt] (0,0) -- (\rx+0.55,0) node[right] {$\rho$};
+  \fill[black!80] (0,0) circle (1pt) node[below left=1pt] {$O$};
+
+  % Radius mark on top face
+  \draw[violet!75!black, line width=0.65pt, ->] (0,\H) -- ({\rx*0.97},\H)
+    node[midway, above=1pt] {$b$};
+
+  % Height mark on left
+  \draw[<->, gray!70!black, line width=0.5pt] (-\rx-0.35,0) -- (-\rx-0.35,\H)
+    node[midway, left=1pt] {$h$};
+
+  % Boundary labels
+  \node[orange!75!black, align=center] at (0,\H+0.50) {};
+  \node[orange!75!black, right] at (\rx+0.12,\H+0.12) {$z=h:\; u=\rho^2$};
+  \node[blue!70!black, right] at (\rx+0.12,0.52*\H) {$\rho=b:\; u=0$};
+  \node[blue!70!black, below] at (0,-\ry-0.08) {$z=0:\; u=0$};
+\end{tikzpicture}
