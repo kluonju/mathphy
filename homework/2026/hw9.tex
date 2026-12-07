@@ -23,7 +23,7 @@
 \raisebox{-2.0pt}{\quad\decofourleft\decotwo\decofourright\quad}\hrulefill}
 
 
-\newcommand{\duedate}{\zhdate{2024/12/12}}
+\newcommand{\duedate}{\zhdate{2026/12/15}}
 \pagestyle{fancy}
 
 % \fancyhf{}
@@ -66,38 +66,78 @@
 \renewcommand{\labelenumii}{(\arabic{enumi}.\arabic{enumii})}
 
 \begin{problem}
-  在 $x_0=0$ 的邻域上求解高斯方程 (超几何级数微分方程) 
-  $$x(x-1) y^{\prime \prime}+[(1+\alpha+\beta) x-\gamma] y^{\prime}+\alpha \beta y=0,$$
-  其中$\alpha, \beta, \gamma$为常数.
+  一长为 $\ell$ 的均匀金属细杆可近似看作一维的，通有恒定电流。杆的一端 $x=0$ 温度恒为 $0$，另一端 $x=\ell$ 恒为 $T_0$。初始时温度分布为 $(T_0/\ell)\,x$。写出杆中温度场所满足的方程、边界条件与初始条件。
 \end{problem}
 
-\vspace{4em}
+\vspace{1.6em}
 
 \begin{problem}
-写出$s_1 - s_2 = 2\ell + 1(\ell = 0, 1, 2, \cdots)$时,贝塞尔方程的级数解的主要步骤.
+  请利用高斯定理推导真空中有源静电场的方程。求解这个方程需要初始条件吗？用文字说明。
 \end{problem}
-  
-\vspace{4em}
+
+\vspace{1.6em}
 
 \begin{problem}
-对于二阶常系数线性齐次方程, $$
-y'' + a y' + by = 0,
-$$
-其特征根为二重实根$m$.
-利用朗斯基行列式的概念推导其解为 
-\begin{equation*}
-    y = (C_1 + C_2  x) e^{m x}.
-\end{equation*}
+  将自变量 $x,y$ 换成 $\xi,\eta$。推导并验证
+  \[
+    u_{xx}
+    =u_{\xi\xi}\xi_x^2+2u_{\xi\eta}\xi_x\eta_x+u_{\eta\eta}\eta_x^2
+     +u_{\xi}\xi_{xx}+u_{\eta}\eta_{xx}.
+  \]
 \end{problem}
 
+\vspace{1.6em}
+
+\begin{problem}
+  将下面的偏微分方程化成标准形式。系数记为 $a_{11},a_{12},a_{22}$，先由 $\Delta=a_{12}^2-a_{11}a_{22}$ 判断类型。
+  \begin{enumerate}
+    \item $u_{xx}+4u_{xy}+5u_{yy}+u_x+2u_y=0$;
+    \item $u_{xx}+x u_{yy}=0$.
+  \end{enumerate}
+\end{problem}
+
+\begin{problem}
+  下面把一维含时薛定谔方程当作一条线性偏微分方程来解，不需要量子力学的其他知识。未知函数 $\psi(x,t)$ 称为波函数。$|\psi|^2=\psi\psi^{*}$ 是概率密度，表示 $t$ 时刻在 $x$ 附近找到粒子的相对可能性。$\hbar$ 和 $m$ 都是正的常数。
+
+  无限深势阱指：$0<x<\ell$ 内部势能为零，方程是
+  \[
+    \mathrm{i}\hbar\,\psi_t=-\frac{\hbar^2}{2m}\psi_{xx};
+  \]
+  两端的壁上波函数为零，$\psi(0,t)=\psi(\ell,t)=0$，作用和固定弦的两端相同。波函数不必归一化。
+  \begin{enumerate}
+    \item 设 $\psi=X(x)T(t)$。代入后除以 $XT$，一边只含 $t$，另一边只含 $x$。令两边等于同一个常数 $E$，写出 $X$ 和 $T$ 的常微分方程，以及 $X$ 的边界条件。
+    \item $X$ 的本征值问题和两端固定的弦相同。求出 $E_n$、$X_n(x)$，和 $T_n(t)$ 的表达式。（提示：时间因子写成 $e^{-\mathrm{i}E_n t/\hbar}$）
+    \item 若初始波函数是两个正弦之和，
+      \[
+        \psi(x,0)
+        =\sin\frac{\pi x}{\ell}
+        +\frac12\sin\frac{2\pi x}{\ell}.
+      \]
+      请写出 $\psi(x,t)$ 的表达式。
+    \item 说明只有一个模式时，概率密度不随 $t$ 变化。
+  \end{enumerate}
+\end{problem}
+
+% \vspace{1.6em}
 
 % \begin{problem}
-% \end{problem}
-
-% \begin{problem}
-% \end{problem}
-
-% \begin{problem}
+%   粒子改到矩形 $0<x<a$、$0<y<b$ 中，势能为零，四边波函数为零。方程是
+%   \[
+%     \mathrm{i}\hbar\,\psi_t
+%     =-\frac{\hbar^2}{2m}(\psi_{xx}+\psi_{yy}).
+%   \]
+%   常数和波函数的含义与上一题相同。四边为零的作用，仍和固定弦的两端一样。
+%   \begin{enumerate}
+%     \item 设 $\psi=X(x)Y(y)T(t)$。先把时间分出去，分离常数仍记为 $E$，写出 $T$ 的方程。
+%     \item 剩下的等式一边只依赖 $x$，一边只依赖 $y$，再分离一次。四边为零，所以 $X$ 和 $Y$ 都取正弦。由此写出能量 $E_{n_x n_y}$ 和对应的乘积解。
+%     \item 若
+%       \[
+%         \psi(x,y,0)
+%         =\sin\frac{\pi x}{a}\sin\frac{\pi y}{b},
+%       \]
+%       它已经是某一对本征函数，系数可以直接读出。写出 $\psi(x,y,t)$。
+%     \item 当 $a=b$ 时，比较 $(n_x,n_y)=(1,2)$ 与 $(2,1)$ 的能量。
+%   \end{enumerate}
 % \end{problem}
 
 \end{document}

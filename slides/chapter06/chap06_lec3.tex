@@ -20,7 +20,7 @@
 %   本讲用\textbf{分离变量法}做完两件事。
 %   \begin{enumerate}
 %     \item 齐次波动方程加固定端：把运动分解成驻波，再用傅里叶正弦级数配初始数据。
-%     \item 均匀电场中的长直圆柱：直角坐标乘积解配不上圆边界，改到极坐标后，边界变成 $r=a$。
+%     \item 均匀电场中的长直圆柱：直角坐标乘积解配不上圆边界，改到极坐标后，边界变成 $\rho=a$。
 %   \end{enumerate}
 % \end{frame}
 
@@ -270,10 +270,10 @@
   \begin{columns}[c]
     \begin{column}{0.52\textwidth}
       设想一条水平输电线处在近似均匀的电场里，比如带电云和地面之间。导线看成半径 $a$ 的无限长导体圆柱。
-      柱面上会有感应电荷，近处的场被它扭曲；走远以后，背景场还在。
+      柱面上会有感应电荷，近处的场被它扭曲；走远以后，电场回到无穷远电场。
       \vspace{0.45em}
       柱轴取为 $z$ 轴。几何和远处的场都不随 $z$ 变化，问题就落在横截面上。
-      图中 $x$ 沿着背景场，$A$、$B$ 是柱面与 $x$ 轴的两个交点。
+      图中 $x$ 沿着无穷远电场，$A$、$B$ 是柱面与 $x$ 轴的两个交点。
     \end{column}
     \begin{column}{0.46\textwidth}
       \centering
@@ -289,7 +289,7 @@
   \end{equation*}
   $X$ 和 $Y$ 缠在一起，分不出各自的条件。
   \vspace{0.4em}
-  换到极坐标，这条边界就是 $r=a$，一个变量被固定住了。
+  换到极坐标，这条边界就是 $\rho=a$，一个变量被固定住了。
 \end{frame}
 
 \begin{frame}{曲线坐标中的拉普拉斯算子}
@@ -302,69 +302,79 @@
       \Biggl(\frac{h_1 h_2 h_3}{h_i^2}
         \frac{\partial u}{\partial q_i}\Biggr).
   \end{equation*}
-  柱坐标里 $h_r=1$，$h_{\phi}=r$，$h_z=1$。势与 $z$ 无关，只留下
+  柱坐标里 $h_{\rho}=1$，$h_{\phi}=\rho$，$h_z=1$。势与 $z$ 无关，只留下
   \[
     \nabla^2 V
-    =\frac{1}{r}\partial_r\bigl(r\partial_r V\bigr)
-     +\frac{1}{r^2}\partial_{\phi\phi} V
-    =V_{rr}+\frac{1}{r}V_r+\frac{1}{r^2}V_{\phi\phi}.
+    =\frac{1}{\rho}\partial_{\rho}\bigl(\rho\partial_{\rho} V\bigr)
+     +\frac{1}{\rho^2}\partial_{\phi\phi} V
+    =V_{\rho\rho}+\frac{1}{\rho}V_{\rho}+\frac{1}{\rho^2}V_{\phi\phi}.
   \]
 \end{frame}
 
 \begin{frame}{极坐标中的拉普拉斯方程}
-  导体以外没有电荷，所以在 $r>a$，
+  导体以外没有电荷，所以在 $\rho>a$，
   \begin{equation*}
-    V_{rr}+\frac{1}{r}V_r+\frac{1}{r^2}V_{\phi\phi}=0.
+    V_{\rho\rho}+\frac{1}{\rho}V_{\rho}+\frac{1}{\rho^2}V_{\phi\phi}=0.
   \end{equation*}
   导体是等势体，我们把这个等势取成零，于是 $V(a,\phi)=0$。有物理意义的是势差。
   \vspace{0.3em}
-  $x$ 轴取得和背景场 $\mathbf{E}_0$ 平行。
+  $x$ 轴取得和无穷远电场 $\mathbf{E}_0$ 平行。
 \end{frame}
 
 \begin{frame}{远场}
-  远处 $E_x=E_0$，$E_y=0$，所以 $-\partial V/\partial x=E_0$。均匀场的势是 $-E_0 x=-E_0 r\cos\phi$。
+  远处 $E_x=E_0$，$E_y=0$，所以 $-\partial V/\partial x=E_0$。均匀场的势是 $-E_0 x=-E_0\rho\cos\phi$。
   \vspace{0.3em}
-  圆柱每单位长度还带电 $q_0$，远处多一项 $-(q_0/(2\pi\varepsilon_0))\ln r$。合起来
+  圆柱每单位长度还带电 $q_0$，远处多一项 $-(q_0/(2\pi\varepsilon_0))\ln\rho$。合起来
   \begin{equation*}
-    V(r,\phi)\sim
-    V_{\infty}-\frac{q_0}{2\pi\varepsilon_0}\ln r-E_0 r\cos\phi
-    \qquad (r\to\infty).
+    V(\rho,\phi)\sim
+    V_{\infty}-\frac{q_0}{2\pi\varepsilon_0}\ln\rho-E_0\rho\cos\phi
+    \qquad (\rho\to\infty).
   \end{equation*}
-  常数 $V_{\infty}$ 随势的零点一起走。导体已经取成零势，这个常数会由 $r=a$ 上的条件定下来。
+  常数 $V_{\infty}$ 随势的零点一起走。导体已经取成零势，这个常数会由 $\rho=a$ 上的条件定下来。
 \end{frame}
 
 \subsection{分离变量}
 
 \begin{frame}{角向与径向分开}
-  设 $V=R(r)\Phi(\phi)$。代进拉普拉斯方程，除以 $R\Phi$，再乘 $r^2$，
+  设 $V=R(\rho)\Phi(\phi)$。代进拉普拉斯方程，除以 $R\Phi$，再乘 $\rho^2$，
   \begin{equation*}
-    \frac{r}{R}\frac{\mathrm{d}}{\mathrm{d}r}
-      \left(r\frac{\mathrm{d}R}{\mathrm{d}r}\right)
+    \frac{\rho}{R}\frac{\mathrm{d}}{\mathrm{d}\rho}
+      \left(\rho\frac{\mathrm{d}R}{\mathrm{d}\rho}\right)
     =-\frac{\Phi''}{\Phi}=m^2.
   \end{equation*}
-  左边只含 $r$，右边只含 $\phi$，两边等于同一个常数。我们把它写成 $m^2$。
+  左边只含 $\rho$，右边只含 $\phi$，两边等于同一个常数。我们把它写成 $m^2$。
 \end{frame}
 
-\begin{frame}{周期性选出整数 $m$}
-  $\phi$ 增加 $2\pi$ 回到同一个点，所以 $\Phi(\phi+2\pi)=\Phi(\phi)$。于是
+\begin{frame}{自然的周期条件}
+  同一个地点的极角可以加减 $2\pi$ 的整数倍，势在这个地点只有一个值，所以
   \begin{equation*}
-    \Phi''+m^2\Phi=0.
+    V(\rho,\phi+2\pi)=V(\rho,\phi).
   \end{equation*}
-  指数解转一圈回不到原来的值。留下来的是 $\cos(m\phi)$ 和 $\sin(m\phi)$，$m=0,1,2,\ldots$。
+  代入乘积解 $V=R(\rho)\Phi(\phi)$。$R$ 不恒为零，条件就落到角向函数上：
+  \begin{equation*}
+    \Phi(\phi+2\pi)=\Phi(\phi).
+  \end{equation*}
+  这叫做自然的周期条件。角向方程 $\Phi''+m^2\Phi=0$ 和它一起构成本征值问题。
   \vspace{0.3em}
-  $m$ 因此是整数。这和固定端把 $\lambda$ 收成一串离散值是同一件事：单值性代替了端点条件。
+  满足这个条件的解是 $\cos(m\phi)$ 和 $\sin(m\phi)$，$m=0,1,2,\ldots$。$m=0$ 时只留下常数。
 \end{frame}
 
 \begin{frame}{径向欧拉方程}
-  径向部分是
+  二阶欧拉型方程的一般形式是
   \begin{equation*}
-    r^2 R''+r R'-m^2 R=0.
+    \boxed{a x^2 y''+b x y'+c y=0,}
   \end{equation*}
-  这是欧拉方程。令 $r=e^{s}$，也就是 $s=\ln r$，则
+  其中 $a$、$b$、$c$ 是常数。径向方程
   \begin{equation*}
-    r R_r=R_s,
+    \rho^2 R''+\rho R'-m^2 R=0
+  \end{equation*}
+  就是 $x=\rho$、$y=R$、$a=1$、$b=1$、$c=-m^2$ 的情形。
+  \vspace{0.25em}
+  令 $\rho=e^{s}$，也就是 $s=\ln\rho$，则
+  \begin{equation*}
+    \rho R_{\rho}=R_s,
     \qquad
-    r^2 R_{rr}=R_{ss}-R_s.
+    \rho^2 R_{\rho\rho}=R_{ss}-R_s.
   \end{equation*}
   代回去得到 $R_{ss}-m^2 R=0$。
 \end{frame}
@@ -372,33 +382,33 @@
 \begin{frame}{径向解}
   $m\geq 1$ 时 $R_{ss}=m^2 R$，
   \begin{equation*}
-    R=A e^{ms}+C e^{-ms}=A r^{m}+C r^{-m}.
+    R=A e^{ms}+C e^{-ms}=A\rho^{m}+C\rho^{-m}.
   \end{equation*}
   $m=0$ 时 $R_{ss}=0$，
   \begin{equation*}
-    R=C_0+D_0 s=C_0+D_0\ln r.
+    R=C_0+D_0 s=C_0+D_0\ln\rho.
   \end{equation*}
-  $r^{m}$ 在远处越来越大，$r^{-m}$ 在远处趋于零。圆柱外面的势两种都先写上，等远场来决定哪一些系数为零。
+  $\rho^{m}$ 在远处越来越大，$\rho^{-m}$ 在远处趋于零。圆柱外面的势两种都先写上，等远场来决定哪一些系数为零。
 \end{frame}
 
 \begin{frame}{外部调和函数的一般形式}
   \begin{equation*}
     \begin{aligned}
-    V={}&C_0+D_0\ln r\\
+    V={}&C_0+D_0\ln\rho\\
     &+\sum_{m=1}^{\infty}\Big[
-      \bigl(A_m r^{m}+C_m r^{-m}\bigr)\cos(m\phi)\\
+      \bigl(A_m\rho^{m}+C_m\rho^{-m}\bigr)\cos(m\phi)\\
       &\qquad
-      +\bigl(B_m r^{m}+D_m r^{-m}\bigr)\sin(m\phi)
+      +\bigl(B_m\rho^{m}+D_m\rho^{-m}\bigr)\sin(m\phi)
     \Big].
     \end{aligned}
   \end{equation*}
-  若是圆内的问题，$\ln r$ 和 $r^{-m}$ 在原点发散，应当丢掉。这里区域是 $r>a$，原点不在里面，这两项可以留。
+  若是圆内的问题，$\ln\rho$ 和 $\rho^{-m}$ 在原点发散，应当丢掉。这里区域是 $\rho>a$，原点不在里面，这两项可以留。
 \end{frame}
 
 \subsection{两边的边界条件}
 
 \begin{frame}{导体表面}
-  $V(a,\phi)=0$ 对每个 $\phi$ 都成立。傅里叶系数唯一，所以每一项的径向系数在 $r=a$ 上为零：
+  $V(a,\phi)=0$ 对每个 $\phi$ 都成立。傅里叶系数唯一，所以每一项的径向系数在 $\rho=a$ 上为零：
   \begin{equation*}
     C_0+D_0\ln a=0,
     \qquad
@@ -414,24 +424,41 @@
     \qquad
     D_m=-a^{2m}B_m.
   \end{equation*}
-  增长的 $r^{m}$ 都配上一个衰减的 $r^{-m}$，两者在柱面上抵消。
+  增长的 $\rho^{m}$ 都配上一个衰减的 $\rho^{-m}$，两者在柱面上抵消。
 \end{frame}
 
-\begin{frame}{远场丢掉 $m>1$}
-  远处给的势最高只到 $r$ 的一次。$m>1$ 的 $r^{m}$ 比这还高，系数必须为零，远场才对得上。
+\begin{frame}{代入非齐次边界条件}
+  柱面条件已经把增长项和衰减项配成对。再代入无穷远处的非齐次条件，
+  \begin{equation*}
+    \begin{aligned}
+    &D_0\ln\frac{\rho}{a}
+    +\sum_{m=1}^{\infty}
+    \Bigl(\rho^{m}-\frac{a^{2m}}{\rho^{m}}\Bigr)
+    \bigl(A_m\cos(m\phi)+B_m\sin(m\phi)\bigr)\\
+    &\sim
+    V_{\infty}-\frac{q_0}{2\pi\varepsilon_0}\ln\rho
+    -E_0\rho\cos\phi
+    \qquad(\rho\to\infty).
+    \end{aligned}
+  \end{equation*}
+  右边只有常数、$\ln\rho$ 和 $\rho\cos\phi$。
+\end{frame}
+
+\begin{frame}{比较系数}
   \begin{itemize}
-    \item $m\geq 2$：$A_m=B_m=0$，于是 $C_m=D_m=0$。
-    \item 远场里没有 $\sin\phi$，所以 $m=1$ 的正弦系数 $B_1=D_1=0$。
-    \item 余弦这一项要配上 $-E_0 r\cos\phi$，因此 $A_1=-E_0$，再由柱面条件 $C_1=E_0 a^2$。
+    \item $m\geq 2$：右边没有 $\rho^{m}$，所以 $A_m=B_m=0$，从而 $C_m=D_m=0$。
+    \item 右边没有 $\sin\phi$，所以 $B_1=0$，从而 $D_1=0$。
+    \item $\rho\cos\phi$ 的系数给出 $A_1=-E_0$。柱面条件 $C_1=-a^{2}A_1$ 给出 $C_1=E_0 a^2$。
+    \item $\ln\rho$ 的系数给出 $D_0=-q_0/(2\pi\varepsilon_0)$。常数项要求 $V_{\infty}=-D_0\ln a$。
   \end{itemize}
 \end{frame}
 
 \begin{frame}{对数项}
-  远场里 $\ln r$ 的系数给出 $D_0=-q_0/(2\pi\varepsilon_0)$。柱面上 $C_0=-D_0\ln a$，所以
+  上式已经定出 $D_0=-q_0/(2\pi\varepsilon_0)$。柱面上 $C_0=-D_0\ln a$，所以
   \begin{equation*}
-    C_0+D_0\ln r
-    =D_0\ln\frac{r}{a}
-    =\frac{q_0}{2\pi\varepsilon_0}\ln\frac{a}{r}.
+    C_0+D_0\ln\rho
+    =D_0\ln\frac{\rho}{a}
+    =\frac{q_0}{2\pi\varepsilon_0}\ln\frac{a}{\rho}.
   \end{equation*}
   $V_{\infty}$ 已经放进导体零势的选择里，式子里不再单写。
 \end{frame}
@@ -439,20 +466,20 @@
 \begin{frame}{中性圆柱}
   $q_0=0$ 时对数项消失，只留下 $m=1$ 的余弦：
   \begin{equation*}
-    \boxed{V(r,\phi)
-    =-E_0\left(r-\frac{a^2}{r}\right)\cos\phi.}
+    \boxed{V(\rho,\phi)
+    =-E_0\left(\rho-\frac{a^2}{\rho}\right)\cos\phi.}
   \end{equation*}
-  $-E_0 r\cos\phi$ 是原来的均匀场，$E_0(a^2/r)\cos\phi$ 是感应电荷带来的修正。两项在 $r=a$ 上相加为零，导体保持零势。
+  $-E_0\rho\cos\phi$ 是原来的均匀场，$E_0(a^2/\rho)\cos\phi$ 是感应电荷带来的修正。两项在 $\rho=a$ 上相加为零，导体保持零势。
 \end{frame}
 
 \begin{frame}{代回边界和远场}
-  把这个势放回 $r=a$：
+  把这个势放回 $\rho=a$：
   \begin{equation*}
-    r-\frac{a^2}{r}=a-a=0,
+    \rho-\frac{a^2}{\rho}=a-a=0,
   \end{equation*}
   所以 $V(a,\phi)=0$，和导体零势一致。
   \vspace{0.35em}
-  $r\to\infty$ 时 $a^2/r\to 0$，$V\sim -E_0 r\cos\phi=-E_0 x$，于是
+  $\rho\to\infty$ 时 $a^2/\rho\to 0$，$V\sim -E_0\rho\cos\phi=-E_0 x$，于是
   \begin{equation*}
     E_x=-\frac{\partial V}{\partial x}\to E_0,
     \qquad E_y\to 0.
@@ -463,13 +490,13 @@
 \begin{frame}{带电圆柱}
   每单位长度带电 $q_0$ 时，再加上对数项：
   \begin{equation*}
-    V(r,\phi)
-    =\frac{q_0}{2\pi\varepsilon_0}\ln\frac{a}{r}
-    -E_0\left(r-\frac{a^2}{r}\right)\cos\phi.
+    V(\rho,\phi)
+    =\frac{q_0}{2\pi\varepsilon_0}\ln\frac{a}{\rho}
+    -E_0\left(\rho-\frac{a^2}{\rho}\right)\cos\phi.
   \end{equation*}
   这一项就是长直圆柱上电荷的势。在圆柱外面，它和放在轴上的线电荷写成同一个形式。
   \vspace{0.3em}
-  均匀场和感应电荷的那一对仍和中性时一样。对数项不随 $\phi$ 变化，柱面上的余弦搭配保持不变。
+  均匀场和感应电荷的那一对仍和中性时一样。%对数项不随 $\phi$ 变化，柱面上的余弦搭配保持不变。
 \end{frame}
 
 \begin{frame}{表面场增强到 $2E_0$}
@@ -477,10 +504,10 @@
     \begin{column}{0.54\textwidth}
       对中性圆柱，
       \begin{align*}
-        E_r&=-\frac{\partial V}{\partial r}\\
-        &=E_0\Bigl(1+\frac{a^2}{r^2}\Bigr)\cos\phi.
+        E_{\rho}&=-\frac{\partial V}{\partial\rho}\\
+        &=E_0\Bigl(1+\frac{a^2}{\rho^2}\Bigr)\cos\phi.
       \end{align*}
-      在 $r=a$ 上，$E_r=2E_0\cos\phi$。$\phi=0$ 和 $\phi=\pi$ 两点，法向场的大小都是 $2E_0$。
+      在 $\rho=a$ 上，$E_{\rho}=2E_0\cos\phi$。$\phi=0$ 和 $\phi=\pi$ 两点，法向场的大小都是 $2E_0$。
       \vspace{0.35em}
       外场指向的两端，表面场被加强，电击穿也更容易从这里开始。
     \end{column}
@@ -499,11 +526,11 @@
 
 \begin{frame}{分离变量法的求解步骤}
   \begin{enumerate}
-    \item \textbf{分离变量。}设 $V=R(r)\Phi(\phi)$，代进拉普拉斯方程。两边各含一个变量，等于同一个常数 $m^2$。
+    \item \textbf{分离变量。}设 $V=R(\rho)\Phi(\phi)$，代进拉普拉斯方程。两边各含一个变量，等于同一个常数 $m^2$。
     \item \textbf{求本征值。}$\phi$ 增加 $2\pi$ 必须回到原处，所以 $m=0,1,2,\ldots$，角向函数是 $\cos(m\phi)$ 和 $\sin(m\phi)$。
-    \item \textbf{求解微分方程。}径向是欧拉方程。$m\geq 1$ 给出 $r^{m}$ 和 $r^{-m}$，$m=0$ 给出常数和 $\ln r$。
-    \item \textbf{解的线性叠加。}外部区域 $r>a$ 把这些特解都加进去，$r^{-m}$ 和 $\ln r$ 都保留。
-    \item \textbf{根据定解条件确定系数。}柱面 $V(a,\phi)=0$ 把 $r^{m}$ 和 $r^{-m}$ 配成对。远场丢掉 $m>1$，并定下均匀场与电荷的系数。
+    \item \textbf{求解微分方程。}径向是欧拉方程。$m\geq 1$ 给出 $\rho^{m}$ 和 $\rho^{-m}$，$m=0$ 给出常数和 $\ln\rho$。
+    \item \textbf{解的线性叠加。}外部区域 $\rho>a$ 把这些特解都加进去，$\rho^{-m}$ 和 $\ln\rho$ 都保留。
+    \item \textbf{根据定解条件确定系数。}柱面 $V(a,\phi)=0$ 把 $\rho^{m}$ 和 $\rho^{-m}$ 配成对。远场丢掉 $m>1$，并定下均匀场与电荷的系数。
     \item \textbf{讨论物理意义。} 结合实际问题，讨论解的物理意义。
   \end{enumerate}
 \end{frame}
@@ -527,7 +554,7 @@
 %   狄利克雷指定场本身，诺伊曼指定法向通量，罗宾把二者线性组合。
 %   \vspace{0.4em}
 %   齐次线性问题可以叠加。分离变量把边界条件变成本征值问题，初始数据或另一侧边界再来定系数。
-%   固定弦的系数是正弦级数；圆柱外的势是 $\ln r$、$r^{\pm m}$ 乘上三角函数。
+%   固定弦的系数是正弦级数；圆柱外的势是 $\ln\rho$、$\rho^{\pm m}$ 乘上三角函数。
 % \end{frame}
 
 % \begin{frame}{两条用了整章的公式}
@@ -540,7 +567,7 @@
 %   \end{equation*}
 %   均匀电场中的中性导体圆柱：
 %   \begin{equation*}
-%     V(r,\phi)=-E_0\left(r-\frac{a^2}{r}\right)\cos\phi.
+%     V(\rho,\phi)=-E_0\left(\rho-\frac{a^2}{\rho}\right)\cos\phi.
 %   \end{equation*}
 % \end{frame}
 

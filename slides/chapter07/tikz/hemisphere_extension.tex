@@ -1,0 +1,42 @@
+% Odd extension vs. even extension for hemisphere boundary value problems (Examples 11.3.2 & 11.3.3).
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, line join=round, line cap=round]
+  \def\R{1.25}
+
+  % --- Left: Odd extension (u(r, pi/2) = 0) ---
+  \begin{scope}[xshift=-2.75cm]
+    % Upper hemisphere (original domain)
+    \fill[orange!18] (\R,0) arc (0:180:\R) -- cycle;
+    % Lower hemisphere (virtual odd extension)
+    \fill[blue!10] (-\R,0) arc (180:360:\R) -- cycle;
+
+    \draw[orange!75!black, line width=0.85pt] (\R,0) arc (0:180:\R);
+    \draw[blue!70!black, densely dashed, line width=0.75pt] (-\R,0) arc (180:360:\R);
+    \draw[blue!75!black, line width=0.95pt] (-\R,0) -- (\R,0);
+
+    \draw[->, black!70, line width=0.5pt] (0,-1.55) -- (0,1.65) node[above] {$z$};
+    \node[orange!75!black] at (0,0.68) {$+u_0\cos\theta$};
+    \node[blue!70!black] at (0,-0.68) {$u_0\cos\theta<0$};
+    \node[blue!80!black, fill=white, inner sep=1pt] at (0,0) {$u=0$};
+    \node[black!85, font=\footnotesize\bfseries] at (0,-1.88) {奇延拓（底面零度）};
+    \node[gray!75!black] at (0,-2.22) {$u(R_0,\theta)=u_0\cos\theta$};
+  \end{scope}
+
+  % --- Right: Even extension (u_theta(r, pi/2) = 0) ---
+  \begin{scope}[xshift=2.75cm]
+    % Upper hemisphere (original domain)
+    \fill[orange!18] (\R,0) arc (0:180:\R) -- cycle;
+    % Lower hemisphere (virtual even extension)
+    \fill[orange!10] (-\R,0) arc (180:360:\R) -- cycle;
+
+    \draw[orange!75!black, line width=0.85pt] (\R,0) arc (0:180:\R);
+    \draw[orange!75!black, densely dashed, line width=0.75pt] (-\R,0) arc (180:360:\R);
+    \draw[red!70!black, line width=0.95pt, densely dotted] (-\R,0) -- (\R,0);
+
+    \draw[->, black!70, line width=0.5pt] (0,-1.55) -- (0,1.65) node[above] {$z$};
+    \node[orange!75!black] at (0,0.68) {$+u_0\cos\theta$};
+    \node[orange!75!black] at (0,-0.68) {$+u_0|\cos\theta|>0$};
+    \node[red!70!black, fill=white, inner sep=1pt] at (0,0) {$u_\theta=0$};
+    \node[black!85, font=\footnotesize\bfseries] at (0,-1.88) {偶延拓（底面绝热）};
+    \node[gray!75!black] at (0,-2.22) {$u(R_0,\theta)=u_0|\cos\theta|$};
+  \end{scope}
+\end{tikzpicture}

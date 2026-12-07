@@ -1,11 +1,11 @@
 % !TEX program = xelatex
-% 第六讲：施图姆--刘维尔本征值问题（参考汪德新《数学物理方法》§11.4）
+% 第三讲：施图姆--刘维尔本征值问题
 \documentclass[fontset=windows, chinese, 10pt, xcolor=dvipsnames]{beamer}
 \input{preamble}
 \usepackage{array}
 
-\title{数学物理方程}
-\subtitle{第六讲：施图姆--刘维尔本征值问题}
+\title{二阶微分方程}
+\subtitle{第三讲：施图姆--刘维尔本征值问题}
 
 \begin{document}
 
@@ -14,7 +14,7 @@
 \end{frame}
 
 \begin{frame}{本讲提纲}
-  前三讲在直角、柱、球坐标系中运用分离变量法，都离不开“在特定边界条件下求含参常微分方程的非零解”这一关键步骤。本讲按汪德新教材 §11.4，从统一理论高度总结分离变量法的数学基础：
+  直角、柱、球坐标系中的分离变量法，都离不开“在特定边界条件下求含参常微分方程的非零解”这一关键步骤。本讲从统一的角度总结分离变量法的数学基础：
   \vspace{0.3em}
   \begin{enumerate}
     \item 将一般二阶线性齐次常微分方程化为\textbf{施图姆--刘维尔型方程}；
@@ -27,7 +27,7 @@
 % =============================================================
 \section{施图姆--刘维尔型本征值方程}
 
-\begin{frame}{前三讲遇到的本征值问题有什么共性？}
+\begin{frame}{这些本征值问题有什么共性？}
   回顾直角、柱、球坐标中分离出来的空间方程：
   \begin{itemize}
     \item \textbf{固定弦 / 绝热杆}：$X''+\lambda X=0$ $\;\longrightarrow\;$ $\sin\frac{n\pi x}{\ell}$ 或 $\cos\frac{n\pi x}{\ell}$；
@@ -61,7 +61,7 @@
 \end{frame}
 
 \begin{frame}{核函数 $k(x)$、$Q(x)$ 与权函数 $\rho(x)$}
-  解出积分因子 $k(x)$ 并与标准形式对照（习题 11.4.1）：
+  解出积分因子 $k(x)$，并与标准形式对照：
   \begin{equation*}
     \boxed{\displaystyle
       k(x)=\exp\!\left(\int \frac{a_1(x)}{a_2(x)}\,\mathrm{d}x\right),\qquad
@@ -174,7 +174,7 @@
   若 $a$ 是 $k(x)$ 的一阶零点，则 $\xi\to a$ 时被积函数如 $(\xi-a)^{-1}$ 发散，积分产生对数奇性，$y_2(a)$ \textbf{无界}！因此物理有界性本身就充当了排除发散解的边界条件。
 \end{frame}
 
-\begin{frame}{表 11-2：常见施--刘型本征值问题汇总（一）}
+\begin{frame}{常见施--刘型本征值问题汇总（一）}
   \begin{center}
   \renewcommand{\arraystretch}{1.45}
   {\scriptsize
@@ -199,7 +199,7 @@
   \end{center}
 \end{frame}
 
-\begin{frame}{表 11-2：常见施--刘型本征值问题汇总（二）}
+\begin{frame}{常见施--刘型本征值问题汇总（二）}
   \begin{center}
   \renewcommand{\arraystretch}{1.45}
   {\scriptsize
@@ -292,7 +292,7 @@
   因 $(a,b)$ 内 $k>0$、$Q\ge 0$、$\rho>0$，右端两个积分均非负；只需验证边界项 $-k(b)y_n^*(b)y_n'(b)+k(a)y_n^*(a)y_n'(a)\ge 0$。
 \end{frame}
 
-\begin{frame}{边界项非负性的逐类验证（习题 11.4.2）}
+\begin{frame}{边界项非负性的逐类验证}
   记边界项为 $B=-k(b)y_n^*(b)y_n'(b)+k(a)y_n^*(a)y_n'(a)$：
   \begin{itemize}
     \item \textbf{第一类齐次}（$y_n(a)=y_n(b)=0$）：$B=0$；
@@ -342,8 +342,8 @@
 % =============================================================
 \section{函数空间类比与理论升华}
 
-\begin{frame}{表 11-3：三维欧氏空间与复函数空间的类比}
-  把已归一化的本征函数系 $\{y_n(x)\}$ 与三维欧氏空间的正交单位基 $\{\mathbf{e}_n\}$ 对照（汪德新表 11-3）：
+\begin{frame}{三维欧氏空间与复函数空间的类比}
+  把已归一化的本征函数系 $\{y_n(x)\}$ 与三维欧氏空间的正交单位基 $\{\mathbf{e}_n\}$ 对照：
   \vspace{0.25em}
   \begin{center}
     \renewcommand{\arraystretch}{1.45}
@@ -379,7 +379,7 @@
   {\footnotesize 一般带权 $\rho(x)$ 时，完备性关系写为 $\rho(\xi)\sum_{n=1}^{\infty}y_n(x)y_n^*(\xi)=\delta(x-\xi)$。}
 \end{frame}
 
-\begin{frame}{与量子力学厄米算符的联系（习题 11.4.3）}
+\begin{frame}{与量子力学厄米算符的联系}
   把施--刘型方程写成算符本征值形式 $\hat{\mathcal{L}}\,y=\lambda y$，其中
   \[
     \hat{\mathcal{L}}
@@ -399,7 +399,7 @@
   这说明：\textbf{施--刘型本征值问题正是量子力学中厄米算符本征值问题在微分算子上的特例}——实本征值、正交本征态与完备性展开在两门课程里一脉相承。
 \end{frame}
 
-\begin{frame}{分离变量法全章小结}
+\begin{frame}{分离变量法小结}
   回头看直角、柱、球三种坐标系，分离变量法其实是一条统一的路线：
   \begin{enumerate}
     \item \textbf{选对坐标系}：让物理边界成为坐标面，把偏微分方程拆成常微分方程；
