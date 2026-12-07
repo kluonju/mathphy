@@ -1,6 +1,6 @@
-\subsection{级数的收敛判定法}
+\section{级数的收敛判定法}
 
-\subsubsection{柯西判据}
+\subsection{柯西判据}
 柯西判据(Cauchy criterion)说的是,对于$\epsilon>0$, 总存在固定的$N$使得$|s_j - s_i|< \epsilon$, 其中$i,j$是任意大于$N$的整数.也就是说,若$j>i$,
 \begin{equation}
     | w_{i+1} + w_{i+2} + \cdots + w_{j} | < \epsilon ,
@@ -12,7 +12,7 @@
 \end{equation}
 若该级数收敛,则称原级数\textbf{绝对收敛}.绝对收敛的级数必然是收敛的.如果级数收敛,但非绝对收敛,那么我们称它为\textbf{条件收敛}.
 
-\subsubsection{比较判定法}
+\subsection{比较判定法}
 如果我们有某一已知正项级数 $\sum_k a_k$收敛,若级数的每一项都满足 $0 \leq w_k \leq a_k$, 那么可以判定$\sum_k w_k$收敛.
 这可以利用柯西判据进行证明.相反的, 若同发散级数$\sum_{k} a_k$比较有,$0 \leq a_k  \leq w_k$, 那么可以判定$\sum_k w_k$发散.
 对于复数项级数,比较判据可以表示为$0 \leq |w_k| \leq a_k$.
@@ -24,7 +24,7 @@
     已知调和级数$\sum_{k=1}1/k$是发散的,而 $k^{-p} > k^{-1}$, 根据比较判定法,可知该级数发散.
 \end{solution}
 
-\subsubsection{达朗贝尔判据}
+\subsection{达朗贝尔判据}
 % 级数$\sum_{n} w_n$,对足够大的$N$和与$N$无关的常数$r$,若满足条件$w_{n+1} / w_{n} \leq r < 1$,那么该级数收敛.反之,若$w_{n+1} / w_{n} \geq >= 1$,
 % ,该级数发散.
 达朗贝尔方法又称比值判定法(D'Alembert Ratio Criterion).
@@ -63,7 +63,7 @@ $$
 % \end{gathered}
 % $$
 
-\subsubsection{根式判别法}
+\subsection{根式判别法}
 对极限
 $$
 \lim_{k\to \infty} \sqrt[n]{w_n} = r,
@@ -72,7 +72,7 @@ $$
 
 
 
-\subsubsection{莱布尼兹判据(Leibniz Criterion)}
+\subsection{莱布尼兹判据(Leibniz Criterion)}
 此外,还有很多其他判定方法, 对于交错级数可以利用莱布尼兹判据(Leibniz Criterion).
 交错级数的形式为$\sum_{n=1} (-1)^{n+1} w_n, w_n >0$. 莱布尼兹判据说的是对于交错级数通项$w_n$单调递减且极限为零,则级数收敛.
 

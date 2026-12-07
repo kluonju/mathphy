@@ -12,6 +12,10 @@
 \usepackage{braket}% Dirac notations
 \usepackage{import}
 \usepackage{txfonts} % for \ointctrclockwise
+% Restore the class's Unicode text font after txfonts selects its legacy family.
+\setmainfont{TeXGyreTermesX}[UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic,Extension=.otf,Scale=1.0]
+\setCJKfamilyfont{lecturekai}[Extension=.otf,BoldFont=FandolKai-Regular,BoldFeatures={FakeBold=2}]{FandolKai-Regular}
+\renewcommand{\kaishu}{\CJKfamily{lecturekai}}
 \usepackage{fourier-orns} % 
 
 \usepackage{tikz}
@@ -87,20 +91,34 @@
 
 
 \subimport{prelim/}{prelim.tex}
+\part{复变函数导论}
 \subimport{complex/}{complex.tex}
 % \subimport{integral/}{integral.tex}
 % \subimport{numerical/}{numerical.tex}
 % \subimport{tensor/}{tensor.tex}
 
-\subimport{calculus_variation/}{cov.tex}
+\part{特殊函数与狄拉克 δ 函数}
+% 这两章是参考大纲之外、后续展开与本征问题所需的基础.
 \subimport{fourier/}{fourier.tex}
-% \subimport{laplace/}{laplace.tex}
-\subimport{special/}{special.tex}
-\subimport{mathphyequations/}{mathphyequations.tex}
 \subimport{diffeq/}{diffeq.tex}
-% \subimport{separation/}{separation.tex}
+\subimport{curvedcoordinates/}{legendre.tex}
+\subimport{special/}{special.tex}
+\subimport{fourier/}{delta_chapter.tex}
+
+\part{数学物理方程}
+\subimport{mathphyequations/}{mathphyequations.tex}
 \subimport{curvedcoordinates/}{curvedcoordinates.tex}
+\subimport{mathphyequations/}{transform_chapter.tex}
+\subimport{fourier/}{integral_methods.tex}
+\subimport{mathphyequations/}{transform_applications.tex}
 \subimport{green/}{green.tex}
+\chapter{保角变换法（待补）}
+本章主题尚未成文；复变函数部分的有关基础可供后续使用.
+\subimport{calculus_variation/}{cov.tex}
+
+\part{拓展方法}
+\chapter{拓展方法待补}
+非线性方程与孤立波、Z 变换和小波变换尚未成文.
 
 \subimport{appendix/}{appendix.tex}
 

@@ -1,8 +1,8 @@
-\subsection{留数定理应用}
+\section{留数定理应用}
 对于实变函数的定积分,我们已经学会了一些积分技巧,如变量代换,分部积分等.这一章节我们
 将介绍利用留数定理的积分技巧,并介绍以物理学家Richard P. Feynman命名的
 特殊技巧.
-\subsubsection{三角函数的积分}
+\subsection{三角函数的积分}
 考虑积分区间为$\left[ 0, 2\pi \right]$,被积函数为三角函数有理式的积分
 \begin{equation}
     \int_{0}^{2\pi} R(\cos{x}, \sin{x}) dx,
@@ -45,7 +45,7 @@ $$
 
 
 
-\subsubsection{积分上下限为$( -\infty, \infty)$}
+\subsection{积分上下限为\texorpdfstring{$(-\infty, \infty)$}{(-∞, ∞)}}
  考虑如下形式的定积分
  \[
     \int_{-\infty}^{\infty} f(x) dx
@@ -58,7 +58,7 @@ $z f(z)$ 一致地 $\to 0$.
 \begin{equation}
     \oint_l f(z) d z=\int_{-R}^R f(x) d x+\int_{C_R} f(z) d z .
 \end{equation}
-根据留数定理,上式等于$2\pi \imath  \sum_j \Res f(z_j)$.
+根据留数定理,上式等于$2\pi \imath  \sum_j \Res f(z_j)$.\allowbreak
 %\input{tikz/semicircle.tex}
 \begin{figure}[htb!]
     \centering
@@ -66,7 +66,9 @@ $z f(z)$ 一致地 $\to 0$.
     \caption{半圆路径.}
     \label{fig:semicircle}
 \end{figure}
-下面证明上式第二项为零.一般的对于任意$\theta_1 \leq \theta \leq \theta_2$, 
+下面证明上式第二项为零.
+
+一般的对于任意$\theta_1 \leq \theta \leq \theta_2$,
 有$\lim_{R\to \infty} zf(z) = 0$,可以证明对于该角度对应的圆弧$C$有,
 \begin{equation}
     \lim_{R \rightarrow \infty} \int_C f(z) dz = 0 .
@@ -103,7 +105,7 @@ $z f(z)$ 一致地 $\to 0$.
 \end{solution}
 
 
- \subsubsection{带复指数的定积分}
+ \subsection{带复指数的定积分}
  考虑以下类型的定积分
  \begin{equation}
     I=\int_{-\infty}^{\infty} f(x) e^{\imath m x} d x
@@ -147,6 +149,7 @@ $z f(z)$ 一致地 $\to 0$.
     \int_{0}^{\infty} f(x) \cos {m x} dx, \int_{0}^{\infty} G(x) \sin{m x} dx
 \end{equation}
 其中,$F(z)$为偶函数,$G(z)$为奇函数,它们在实轴上没有奇点,上半平面上除有限个奇点外解析.
+
 很容易通过$\cos{mx} = \frac{1}{2}\left( e^{\imath m x} + e^{-\imath mx}\right)$等变换得到,即
 $$
 \begin{aligned}
