@@ -1,0 +1,77 @@
+% Riemann sphere (stereographic projection) using exact 3D orthographic projection.
+% Tangent to the complex plane at origin O; North pole N represents infinity.
+\begin{tikzpicture}[font=\scriptsize, >=Stealth, line join=round, line cap=round]
+  \def\R{1.22}
+  \def\ang{17} % viewing elevation angle (degrees)
+  \def\th{94}  % polar angle of latitude circle L' from North pole N (degrees)
+  \def\ph{32}  % azimuth of projected point P (degrees)
+
+  \pgfmathsetmacro{\ca}{cos(\ang)}
+  \pgfmathsetmacro{\sa}{sin(\ang)}
+  \pgfmathsetmacro{\Cy}{\R*\ca}
+  \pgfmathsetmacro{\Ny}{2*\R*\ca}
+
+  % Latitude circle L' on sphere
+  \pgfmathsetmacro{\rp}{\R*sin(\th)}
+  \pgfmathsetmacro{\zp}{\R*(1+cos(\th))}
+  \pgfmathsetmacro{\Lpy}{\zp*\ca}
+  \pgfmathsetmacro{\Lpb}{\rp*\sa}
+
+  % Corresponding circle L on complex plane Z=0
+  \pgfmathsetmacro{\rL}{2*\R*sin(\th)/(1-cos(\th))}
+  \pgfmathsetmacro{\Lb}{\rL*\sa}
+
+  % Projected points P' (on L') and P (on L)
+  \pgfmathsetmacro{\Ppx}{\rp*cos(\ph)}
+  \pgfmathsetmacro{\Ppy}{\Lpy-\rp*sin(\ph)*\sa}
+  \pgfmathsetmacro{\Px}{\rL*cos(\ph)}
+  \pgfmathsetmacro{\Py}{-\rL*sin(\ph)*\sa}
+
+  % Complex plane parallelogram in projection
+  \def\pw{3.15}
+  \def\pd{2.75}
+  \pgfmathsetmacro{\pdy}{\pd*\sa}
+  \fill[gray!7]
+    (-\pw-0.45,-\pdy) -- (\pw-0.15,-\pdy) -- (\pw+0.55,\pdy) -- (-\pw+0.25,\pdy) -- cycle;
+  \draw[gray!55, line width=0.5pt]
+    (-\pw-0.45,-\pdy) -- (\pw-0.15,-\pdy) -- (\pw+0.55,\pdy) -- (-\pw+0.25,\pdy) -- cycle;
+
+  % Circle L on complex plane (centered at O)
+  \draw[blue!55!black, densely dashed, line width=0.55pt]
+    (0,0) ellipse ({\rL} and {\Lb});
+  \node[blue!65!black] at ({-\rL*0.80},{-\Lb*0.78}) {$L$};
+
+  % Axes on complex plane
+  \draw[->, black!70, line width=0.55pt] (-2.75,0) -- (2.95,0) node[right] {$x\,(\Re)$};
+  \draw[->, black!70, line width=0.55pt] (-0.30,0.68) -- (0.35,-0.78) node[below right=-1pt] {$y\,(\Im)$};
+
+  % Sphere shading & outline
+  \fill[blue!8, fill opacity=0.72] (0,\Cy) circle (\R);
+  \draw[blue!70!black, line width=0.75pt] (0,\Cy) circle (\R);
+
+  % Latitude circle L' on sphere: back dashed, front solid
+  \draw[blue!60!black, densely dashed, line width=0.5pt]
+    (\rp,\Lpy) arc (0:180:{\rp} and {\Lpb});
+  \draw[blue!75!black, line width=0.7pt]
+    (-\rp,\Lpy) arc (180:360:{\rp} and {\Lpb});
+  \node[blue!75!black] at ({-\rp-0.22},{\Lpy+0.12}) {$L'$};
+
+  % Vertical diameter O--N
+  \draw[black!50, densely dashed, line width=0.45pt] (0,0) -- (0,\Ny);
+
+  % Origin O and North pole N
+  \fill[black!85] (0,0) circle (1.2pt) node[below left=1pt] {$O$};
+  \fill[red!75!black] (0,\Ny) circle (1.4pt) node[above=2pt] {$N\,(\infty)$};
+
+  % Stereographic projection ray N -> P' -> P
+  \draw[red!70!black, densely dashed, line width=0.65pt] (0,\Ny) -- (\Ppx,\Ppy);
+  \draw[red!70!black, line width=0.8pt] (\Ppx,\Ppy) -- (\Px,\Py);
+
+  % Radial segment O--P on complex plane
+  \draw[violet!70!black, line width=0.55pt] (0,0) -- (\Px,\Py)
+    node[midway, below=1pt] {$\rho$};
+
+  % Points P' and P
+  \fill[red!75!black] (\Ppx,\Ppy) circle (1.3pt) node[right=4pt, yshift=2pt] {$P'$};
+  \fill[red!75!black] (\Px,\Py) circle (1.3pt) node[right=2pt] {$P(z)$};
+\end{tikzpicture}

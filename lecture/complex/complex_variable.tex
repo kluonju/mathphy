@@ -84,34 +84,41 @@ $x,y \in {\mathbb{R}}$.$x,y$分别为复数$z$的{\bf 实部}(real part) 和{\bf
 \end{figure} 
 自然我们可以改用极坐标来表示,
 \begin{align}
-    & \rho = \sqrt{x^2 + y^2}\\
-    & \varphi = \arctan y/x
+    & x = \rho \cos\varphi, \qquad y = \rho \sin\varphi ,
 \end{align}
-或
-\begin{align}
-    & x = \rho \cos\varphi \\
-    & y = \rho \sin\varphi 
-\end{align}
+其中$\rho = |z| = \sqrt{x^2 + y^2}$称为复数的\term{模}{mo}(modulus), $\varphi$称为复数的\term{辐角}{fujiao}(argument), 记作$\Arg z$.
 则我们得到复数$z$的三角式
 \begin{equation}
-    z = \rho (\cos\varphi +  \imath\; \sin\varphi) ,
+    z = \rho (\cos\varphi + \imath\sin\varphi) ,
 \end{equation}
-或指数式
+或利用欧拉公式$e^{\imath\varphi}=\cos\varphi+\imath\sin\varphi$写成指数式
 \begin{equation}
     z = \rho e^{\imath \varphi} .
 \end{equation}
-$\rho = |z|$ 为复数的{\bf 模}(modulus), $\varphi$为复数的{\bf 辐角}(argument),记作$\Arg z$.
-对于任意一个$z=\rho e^{\imath \varphi}$,由于恒等式$e^{\imath 2\pi n} = 1$, $n = 0, \pm 1, \pm 2, \dots, \in \mathbb{Z}$,
-可以知道辐角$\Arg z$不能唯一确定,它们之间相差$2\pi$的整数倍,其中满足
-\begin{align}
-    -\pi < \Arg z \leq \pi ,
-\end{align}
-的辐角为$z$的主辐角,记为$\arg z$.$\arg z$ 为$\Arg z$的主值.
-\begin{align}
-    \Arg z = \arg z + 2 n \pi \quad (n = 0, \pm 1, \pm 2\dots).
-\end{align}
+对于任意非零复数$z=\rho e^{\imath \varphi}$,由于恒等式$e^{\imath 2\pi n} = 1$ ($n = 0, \pm 1, \pm 2, \dots$),
+辐角$\Arg z$不能唯一确定,它们之间相差$2\pi$的整数倍,这称为辐角的多值性.其中满足
+\begin{equation}
+    -\pi < \arg z \leq \pi
+\end{equation}
+的辐角称为$z$的\term{主辐角}{zhufujiao}(或辐角的主值),记为$\arg z$,于是
+\begin{equation}
+    \Arg z = \arg z + 2 n \pi \quad (n = 0, \pm 1, \pm 2, \dots).
+\end{equation}
+特别地,当$z = 0$时,模$\rho = 0$,但辐角没有确定值,讨论$z=0$的辐角是没有意义的.
+
+若采用反正切主值$-\frac{\pi}{2}<\arctan\frac{y}{x}<\frac{\pi}{2}$,由于$\tan\varphi=\frac{y}{x}$在相差$\pi$的两个象限取值相同,求主辐角$\arg z\in(-\pi,\pi]$时必须结合点$(x,y)$所在象限分段写出:
+\begin{equation}
+    \arg z =
+    \begin{cases}
+        \arctan\dfrac{y}{x}, & x > 0,\\[6pt]
+        \arctan\dfrac{y}{x} + \pi, & x < 0,\; y \geq 0,\\[6pt]
+        \arctan\dfrac{y}{x} - \pi, & x < 0,\; y < 0,\\[4pt]
+        \dfrac{\pi}{2}, & x = 0,\; y > 0,\\[4pt]
+        -\dfrac{\pi}{2}, & x = 0,\; y < 0.
+    \end{cases}
+\end{equation}
 \begin{note}
-有些文献中, 主值的大小写与这里的规定刚好相反, 注意区分.
+有些文献(如汪德新《数学物理方法》)取主辐角范围为$0 \leq \arg z < 2\pi$,也有文献主值符号的大小写与此处刚好相反,阅读时应注意区分.
 \end{note}
 
 \begin{example}
@@ -119,8 +126,8 @@ $\rho = |z|$ 为复数的{\bf 模}(modulus), $\varphi$为复数的{\bf 辐角}(a
 (-\pi < \theta \leq \pi)$ 化为三角式和指数表示式.
 \end{example}
 \begin{solution}
-    由于$r = |z_1| = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2$, 
-    $\arg z_1 = \arctan (\frac{\sqrt{3}}{-1}) = \frac{2\pi}{3}$,
+    由于$r = |z_1| = \sqrt{(-1)^2 + (\sqrt{3})^2} = 2$, 且$z_1$位于第二象限, 
+    $\arg z_1 = \arctan\bigl(\frac{\sqrt{3}}{-1}\bigr) + \pi = -\frac{\pi}{3} + \pi = \frac{2\pi}{3}$,
     有三角式$z_1  = 2(\cos \frac{2\pi}{3} + \imath \sin \frac{2\pi}{3})$和指数式
     $z_1 = 2 e^{\imath \frac{2\pi }{3}}$.
     
@@ -129,6 +136,21 @@ $\rho = |z|$ 为复数的{\bf 模}(modulus), $\varphi$为复数的{\bf 辐角}(a
     有三角式$z_2 = 2 \cos\frac{\theta}{2} ( \cos\frac{\theta}{2} + \imath \sin \frac{\theta}{2})$
 和指数式 $z_2 = 2\cos\frac{\theta}{2} e^{\imath \frac{\theta}{2}}$.
 \end{solution}
+
+\subsection{复球面与无穷远点}
+除了用复平面上的点表示复数之外,还可以用球面上的点来表示全体复数,由此自然引入无穷远点的概念.
+
+过复平面的原点$O$作一个球面与复平面相切,过切点$O$的竖直直径的另一端称为北极$N$,如图~\ref{fig:riemann_sphere}所示.对复平面上任意一点$P(z)$,作射线$NP$,它与球面交于除$N$以外的唯一一点$P'$;反之,球面上除北极$N$以外的每一点$P'$,作射线$NP'$也与复平面交于唯一一点$P$.这种由北极出发的投影称为\term{球极投影}{qiujitouying},球面本身称为\term{复球面}{fuqiumian}(又称\term{黎曼球面}{limanqiumian}, Riemann sphere).
+\begin{figure}[htb]
+    \centering
+    \input{tikz/riemann_sphere.tex}
+    \caption{复球面(球极投影)与无穷远点$N(\infty)$的几何对应.}
+    \label{fig:riemann_sphere}
+\end{figure}
+
+从图~\ref{fig:riemann_sphere}可以看出复平面与复球面之间的几何对应关系:复平面上以原点$O$为中心、半径为$\rho$的圆$L$与复球面上的纬线$L'$一一对应;圆$L$内部($|z|<\rho$)和外部($|z|>\rho$)的点分别与纬线$L'$下方和上方的球面点对应.当圆$L$的半径$\rho\to\infty$时,不论$z$沿复平面上的哪一个方向趋于无穷,对应的纬线$L'$都向球顶收缩并最终缩成北极点$N$.
+
+在这个意义下,我们将复平面的无限远处统一看成与北极$N$对应的唯一一个点,称为\term{无穷远点}{wuqiongyuandian},记作$\infty$.与实数轴区分$+\infty$和$-\infty$两个端点不同,复平面只有一个无穷远点$\infty$,且$\infty$没有确定的辐角.复平面$\mathbb{C}$添上无穷远点$\infty$后构成\term{扩充复平面}{kuochongfupingmian}$\widehat{\mathbb{C}} = \mathbb{C}\cup\{\infty\}$,它与整个复球面一一对应.这一几何观点在后续讨论函数在无穷远点的奇点分类和留数计算时非常有用.
 
 \subsection{复数的运算}
 我们可以利用有序实数对的方式对复数进行基本运算: 加减乘除运算.{\bf 加法}运算可以定义为
@@ -157,13 +179,15 @@ $\rho = |z|$ 为复数的{\bf 模}(modulus), $\varphi$为复数的{\bf 辐角}(a
 \end{align}
 通过元素$(1,0)$,我们定义$z^{-1}$使得
 $z^{-1} \cdot z = 1$,于是有 $z^{-1} =e^{-\imath \varphi}/\rho  $.
-或$z^{-1} = (\frac{x}{x^2 + y^2}, -\frac{y}{x^2 + y^2})$.{\bf 除法}运算定义为
+或$z^{-1} = (\frac{x}{x^2 + y^2}, -\frac{y}{x^2 + y^2})$.{\bf 除法}运算定义为($z_2\neq 0$)
 \begin{align}
-    z_1 / z_2 \equiv z_1 \cdot z_2^{-1} = \frac{x_1 x_2 - y_1 y_2} {x_2^2  +  y_2^2 }  + \imath \frac{y_1 x_2 - x_1 y_2} {x_2^2  +  y_2^2 } . 
+    z_1 / z_2 \equiv z_1 \cdot z_2^{-1} = \frac{x_1 x_2 + y_1 y_2} {x_2^2  +  y_2^2 }  + \imath \frac{y_1 x_2 - x_1 y_2} {x_2^2  +  y_2^2 } . 
 \end{align}
-注意往往乘除写成极坐标表达更简洁:
+注意往往乘除写成极坐标(指数)表达更简洁:
 \begin{align}
-    z_1 z_2 = \rho_1 e^{\imath \varphi_1 } \rho_2 e^{\imath \varphi_2 } = \rho_1 \rho_2 e^{\imath (\varphi_1 + \varphi_2)}
+    z_1 z_2 = \rho_1 e^{\imath \varphi_1 } \rho_2 e^{\imath \varphi_2 } = \rho_1 \rho_2 e^{\imath (\varphi_1 + \varphi_2)},
+    \qquad
+    \frac{z_1}{z_2} = \frac{\rho_1}{\rho_2} e^{\imath(\varphi_1 - \varphi_2)} .
 \end{align}
 
 此外,复数还有一种运算较为特殊,称为{\bf 共轭}(complex conjugation)运算.共轭运算表示为
@@ -221,7 +245,53 @@ $$
 % \end{minipage}
         \caption{左图:共轭$z^{*}$与$z$的关系; 右图:$z_1, z_2$的加减关系.}
 \end{figure}
- 
+
+由复数乘法的指数形式,容易给出复数的\textbf{乘方}与\textbf{开方}运算法则.对任意整数$n$,复数$z=\rho e^{\imath\varphi}$的$n$次幂为
+\begin{equation}
+    z^n = \left(\rho e^{\imath\varphi}\right)^n = \rho^n e^{\imath n\varphi} .
+\end{equation}
+
+\begin{example}
+    试证明\term{棣莫弗公式}{dimofugongshi}(De Moivre's formula)
+    \begin{equation}
+        (\cos\varphi + \imath\sin\varphi)^n = \cos n\varphi + \imath\sin n\varphi ,
+    \end{equation}
+    并用$\cos\varphi$及$\sin\varphi$表示$\cos n\varphi$与$\sin n\varphi$($n$为正整数).
+\end{example}
+\begin{solution}
+    首先证明棣莫弗公式.对模为$|z|=\rho=1$的单位复数$z = \cos\varphi + \imath\sin\varphi = e^{\imath\varphi}$,由复数的乘方公式可得
+    \begin{equation*}
+        (\cos\varphi + \imath\sin\varphi)^n = \left(e^{\imath\varphi}\right)^n = e^{\imath n\varphi} .
+    \end{equation*}
+    再将欧拉公式$e^{\imath n\varphi} = \cos n\varphi + \imath\sin n\varphi$代入右端,即证得棣莫弗公式(对任意整数$n$均成立):
+    \begin{equation*}
+        (\cos\varphi + \imath\sin\varphi)^n = \cos n\varphi + \imath\sin n\varphi .
+    \end{equation*}
+
+    进一步,对正整数$n$,利用牛顿二项式定理展开棣莫弗公式左端:
+    \begin{align*}
+        \cos n\varphi + \imath\sin n\varphi
+        &= (\cos\varphi + \imath\sin\varphi)^n
+         = \sum_{k=0}^{n} \binom{n}{k} \imath^k \sin^k\varphi \cos^{n-k}\varphi \\
+        &= \sum_{k=0}^{n} \frac{\imath^k\, n!}{k!(n-k)!} \sin^k\varphi \cos^{n-k}\varphi .
+    \end{align*}
+    求和式中$k = 2l$的偶次项为实数($\imath^{2l}=(-1)^l$), $k = 2l+1$的奇次项为纯虚数($\imath^{2l+1}=(-1)^l\imath$).令两边实部与虚部分别相等,可得
+    \begin{align*}
+        \cos n\varphi &= \sum_{l=0}^{\lfloor n/2 \rfloor} \frac{(-1)^l\, n!}{(2l)!(n-2l)!}\sin^{2l}\varphi \cos^{n-2l}\varphi , \\
+        \sin n\varphi &= \sum_{l=0}^{\lfloor (n-1)/2 \rfloor} \frac{(-1)^l\, n!}{(2l+1)!(n-2l-1)!}\sin^{2l+1}\varphi \cos^{n-2l-1}\varphi ,
+    \end{align*}
+    其中$\lfloor m \rfloor$表示不超过实数$m$的最大整数.这一取整记号在后续讨论勒让德多项式的显式表达式时也常用来简化书写.
+\end{solution}
+
+复数的\textbf{开方}是乘方的逆运算.设非零复数$z = r e^{\imath\theta}$($\theta = \arg z$),欲求满足$w^n = z$($n$为正整数)的复数$w = \sqrt[n]{z}$.令$w = \rho e^{\imath\varphi}$,代入$w^n = z$得
+\begin{equation*}
+    \rho^n e^{\imath n\varphi} = r e^{\imath(\theta + 2k\pi)}, \qquad k \in \mathbb{Z} .
+\end{equation*}
+比较模与辐角,得到$\rho = \sqrt[n]{r}$(算术正根)与$\varphi = \frac{\theta + 2k\pi}{n}$.当$k$取$0,1,\dots,n-1$时,给出$n$个互不相同的根:
+\begin{equation}
+    w_k = \sqrt[n]{z} = \sqrt[n]{r}\, e^{\imath\left(\frac{\theta + 2k\pi}{n}\right)}, \qquad k = 0,1,\dots,n-1 .
+\end{equation}
+当$k$继续增大或取负值时,由于$e^{\imath 2\pi}=1$,所得复数将重复上述$n$个值.几何上,这$n$个根均匀分布在以原点为中心、半径为$\sqrt[n]{r}$的圆周上,构成一个正$n$边形的顶点.由此可见,\textbf{辐角的多值性正是复数开方具有多个根的根源}.
 
 \begin{example}
     求$\sqrt[3]{-\imath}$.
@@ -278,6 +348,48 @@ $$
     挑战自我: 试证明点 $a_1, a_2, a_3$ 当且仅当 
     $a_1^2+a_2^2+a_3^2=a_1 a_2+a_2 a_3+a_3 a_1$ 时为等边三角形的三个顶点.    
 \end{note}
+
+\subsection{复数序列的极限}
+按一定顺序排列的一列复数$z_n = x_n + \imath y_n$ ($n=1,2,\dots$)称为\term{复数序列}{fushuxulie},记作$\{z_n\}$.一个复数序列等价于其实部序列$\{x_n\}$与虚部序列$\{y_n\}$的有序组合.
+
+\begin{definition}[聚点与极限]
+    设$\{z_n\}$是一个复数序列,$z\in\mathbb{C}$是一定复数:
+    \begin{enumerate}
+        \item 若对任意$\varepsilon > 0$,都存在无穷多个项$z_n$满足$|z_n - z| < \varepsilon$,则称$z$为序列$\{z_n\}$的一个\term{聚点}{judian}(accumulation point).
+        \item 若对任意$\varepsilon > 0$,存在正整数$N(\varepsilon)$,使得当$n > N(\varepsilon)$时恒有
+        \begin{equation}
+            |z_n - z| < \varepsilon ,
+        \end{equation}
+        则称$z$为序列$\{z_n\}$的\term{极限}{jixian}(或称$\{z_n\}$收敛于$z$),记作$\lim_{n\to\infty} z_n = z$.
+    \end{enumerate}
+\end{definition}
+
+由不等式$|x_n - x| \leq |z_n - z|$, $|y_n - y| \leq |z_n - z|$及$|z_n - z| \leq |x_n - x| + |y_n - y|$立即可见:复数序列$\{z_n\}$收敛于$z = x + \imath y$,当且仅当其实部与虚部同时满足$\lim_{n\to\infty} x_n = x$和$\lim_{n\to\infty} y_n = y$.
+
+一个有界序列可以有多个聚点;当序列的极限存在时,该极限必是序列的唯一聚点.对有界实数序列$\{x_n\}$,数值最大的聚点称为它的\term{上极限}{shangjixian},记作$\varlimsup_{n\to\infty} x_n$;数值最小的聚点称为它的\term{下极限}{xiajixian},记作$\varliminf_{n\to\infty} x_n$.例如,实数序列
+\begin{equation*}
+    x_n = (-1)^{n-1}\frac{n}{n+2} : \quad \frac{1}{3},\; -\frac{2}{4},\; \frac{3}{5},\; -\frac{4}{6},\; \frac{5}{7},\; -\frac{6}{8},\; \dots
+\end{equation*}
+有两个聚点$1$与$-1$,因而极限不存在,但它的上、下极限分别为
+\begin{equation*}
+    \varlimsup_{n\to\infty} x_n = 1, \qquad \varliminf_{n\to\infty} x_n = -1 .
+\end{equation*}
+上极限的概念在后面讨论幂级数收敛半径(柯西--阿达马公式)时将直接用到.
+
+与实数序列类似,判断复数序列是否收敛而无需预先知道极限值,有如下基本准则:
+\begin{theorem}[复数序列收敛的柯西判别法]
+    复数序列$\{z_n\}$收敛的充分必要条件是:任给$\varepsilon > 0$,存在正整数$N(\varepsilon)$,使当$n > N(\varepsilon)$时,对任意正整数$p$均有
+    \begin{equation}
+        |z_{n+p} - z_n| < \varepsilon .
+    \end{equation}
+\end{theorem}
+该定理可由实部序列$\{x_n\}$与虚部序列$\{y_n\}$各自满足实数序列的柯西收敛准则直接推出.
+
+最后,若任给正数$M > 0$,都存在正整数$N(M)$,使得当$n > N(M)$时恒有
+\begin{equation}
+    |z_n| > M ,
+\end{equation}
+则称复数序列$\{z_n\}$趋于无穷,记作$\lim_{n\to\infty} z_n = \infty$.结合复球面的几何图像(图~\ref{fig:riemann_sphere}),条件$|z_n| > M$意味着对应的球面像点$P'_n$全部落入北极$N(\infty)$的任意小邻域内,即点列$\{P'_n\}$在复球面上收敛于无穷远点$N$.
 % \subsection{复数运算的几何表示}
 
 
