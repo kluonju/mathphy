@@ -1,0 +1,310 @@
+% Solutions to Homework 9 — Math Physics Methods (数学物理方法)
+
+\PassOptionsToPackage{quiet}{xeCJK}
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{ctex}
+\usepackage{fancyhdr}
+\usepackage{fontspec}
+\usepackage{fourier-orns}
+
+\theoremstyle{remark}
+\newtheorem{problem}{}
+\theoremstyle{definition}
+\newtheorem{solution}{解}
+
+\renewcommand{\headrule}{%
+\vspace{-8pt}\hrulefill
+\raisebox{-2.0pt}{\quad\decofourleft\decotwo\decofourright\quad}\hrulefill}
+
+\setlength{\headheight}{15.11996pt}
+\setlength{\topmargin}{-3.11996pt}
+
+\newcommand{\duedate}{\zhdate{2026/12/15}}
+\pagestyle{fancy}
+
+\fancyhead{}
+\fancyhead[L]{数学物理方法}
+\zhnumsetup{style={Traditional,Financial}}
+\fancyhead[R]{课后习题玖 \quad 参考解答}
+
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{截止日期\duedate}
+\fancyfoot[R]{任课教师:罗凯}
+
+\begin{document}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\renewcommand{\labelenumii}{(\arabic{enumi}.\arabic{enumii})}
+
+%==========================================================================
+\begin{problem}
+  一长为 $\ell$ 的均匀金属细杆可近似看作一维的，通有恒定电流。杆的一端 $x=0$ 温度恒为 $0$，另一端 $x=\ell$ 恒为 $T_0$。初始时温度分布为 $(T_0/\ell)\,x$。写出杆中温度场所满足的方程、边界条件与初始条件。
+\end{problem}
+
+\begin{solution}
+设温度为 $u(x,t)$。恒定电流的热功率是 $I^2 R$。杆长 $\ell$、横截面积 $S$，则单位体积、单位时间的产热率为
+\[
+F=\frac{I^2 R}{\ell S}.
+\]
+记质量密度为 $\rho$，比热为 $c$，热传导系数为 $k$。一维有源热传导方程是
+\[
+\rho c\,u_t-k u_{xx}=F,
+\]
+即
+\[
+\rho c\,u_t-k u_{xx}=\frac{I^2 R}{\ell S}.
+\]
+边界条件：
+\[
+u(0,t)=0,\qquad u(\ell,t)=T_0.
+\]
+初始条件：
+\[
+u(x,0)=\frac{T_0}{\ell}\,x.
+\]
+\end{solution}
+
+%==========================================================================
+\begin{problem}
+  请利用高斯定理推导真空中有源静电场的方程。求解这个方程需要初始条件吗？用文字说明。
+\end{problem}
+
+\begin{solution}
+真空中高斯定理：对包围体积 $\Omega$ 的任意闭曲面 $\Sigma$，
+\[
+\oint_{\Sigma}\mathbf{E}\cdot\mathrm{d}\mathbf{S}
+=\frac{1}{\varepsilon_0}\iiint_{\Omega}\rho_e\,\mathrm{d}V.
+\]
+由散度定理，左边等于 $\iiint_{\Omega}(\nabla\cdot\mathbf{E})\,\mathrm{d}V$。$\Omega$ 任意，故
+\[
+\nabla\cdot\mathbf{E}=\frac{\rho_e}{\varepsilon_0}.
+\]
+静电场无旋，$\nabla\times\mathbf{E}=0$，因此存在标量势 $\varphi$，使 $\mathbf{E}=-\nabla\varphi$。代入上式得到泊松方程
+\[
+\nabla^2\varphi=-\frac{\rho_e}{\varepsilon_0}.
+\]
+无电荷处 $\rho_e=0$，退化为拉普拉斯方程 $\nabla^2\varphi=0$。
+
+静电场是稳态分布，方程里没有时间导数，求解不需要初始条件，只需要边界条件。
+\end{solution}
+
+%==========================================================================
+\begin{problem}
+  将自变量 $x,y$ 换成 $\xi,\eta$。推导并验证
+  \[
+    u_{xx}
+    =u_{\xi\xi}\xi_x^2+2u_{\xi\eta}\xi_x\eta_x+u_{\eta\eta}\eta_x^2
+     +u_{\xi}\xi_{xx}+u_{\eta}\eta_{xx}.
+  \]
+\end{problem}
+
+\begin{solution}
+把 $u$ 看成 $u(\xi(x,y),\eta(x,y))$。一阶链式法则
+\[
+u_x=u_\xi\xi_x+u_\eta\eta_x.
+\]
+$u_\xi$、$u_\eta$ 仍通过 $\xi,\eta$ 依赖 $x$，故
+\begin{align*}
+(u_\xi)_x&=u_{\xi\xi}\xi_x+u_{\xi\eta}\eta_x,\\
+(u_\eta)_x&=u_{\eta\xi}\xi_x+u_{\eta\eta}\eta_x.
+\end{align*}
+对 $u_x$ 再用乘积法则：
+\begin{align*}
+u_{xx}
+&=(u_\xi)_x\xi_x+u_\xi\xi_{xx}+(u_\eta)_x\eta_x+u_\eta\eta_{xx}\\
+&=(u_{\xi\xi}\xi_x+u_{\xi\eta}\eta_x)\xi_x
+  +(u_{\eta\xi}\xi_x+u_{\eta\eta}\eta_x)\eta_x
+  +u_\xi\xi_{xx}+u_\eta\eta_{xx}.
+\end{align*}
+混合偏导可交换，$u_{\xi\eta}=u_{\eta\xi}$，交叉项合成 $2u_{\xi\eta}\xi_x\eta_x$，即
+\[
+u_{xx}
+=u_{\xi\xi}\xi_x^2+2u_{\xi\eta}\xi_x\eta_x+u_{\eta\eta}\eta_x^2
+ +u_\xi\xi_{xx}+u_\eta\eta_{xx}.
+\]
+\end{solution}
+
+%==========================================================================
+\begin{problem}
+  将下面的偏微分方程化成标准形式。系数记为 $a_{11},a_{12},a_{22}$，先由 $\Delta=a_{12}^2-a_{11}a_{22}$ 判断类型。
+  \begin{enumerate}
+    \item $u_{xx}+4u_{xy}+5u_{yy}+u_x+2u_y=0$;
+    \item $u_{xx}+x u_{yy}=0$.
+  \end{enumerate}
+\end{problem}
+
+\begin{solution}
+一般形式写成
+$a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+\cdots=0$。
+
+\medskip
+\noindent\textbf{(1)}
+$a_{11}=1$，$2a_{12}=4$ 故 $a_{12}=2$，$a_{22}=5$。
+\[
+\Delta=a_{12}^2-a_{11}a_{22}=4-5=-1<0,
+\]
+椭圆型。特征方程 $a_{11}p^2-2a_{12}p+a_{22}=0$ 给出
+\[
+p=\frac{\mathrm{d}y}{\mathrm{d}x}=2\pm\mathrm{i}.
+\]
+积分得复特征 $y-(2\pm\mathrm{i})x=\mathrm{const}$。取实部、虚部作新坐标
+\[
+\alpha=y-2x,\qquad \beta=x.
+\]
+则 $\alpha_x=-2$，$\alpha_y=1$，$\beta_x=1$，$\beta_y=0$。链式法则
+\begin{align*}
+u_x&=-2u_\alpha+u_\beta,\\
+u_y&=u_\alpha,\\
+u_{yy}&=u_{\alpha\alpha},\\
+u_{xy}&=-2u_{\alpha\alpha}+u_{\alpha\beta},\\
+u_{xx}&=4u_{\alpha\alpha}-4u_{\alpha\beta}+u_{\beta\beta}.
+\end{align*}
+代入原方程，交叉项消掉：
+\[
+u_{xx}+4u_{xy}+5u_{yy}+u_x+2u_y
+=u_{\alpha\alpha}+u_{\beta\beta}+u_\beta.
+\]
+标准形为
+\[
+u_{\alpha\alpha}+u_{\beta\beta}+u_\beta=0.
+\]
+
+\medskip
+\noindent\textbf{(2)}
+$a_{11}=1$，$a_{12}=0$，$a_{22}=x$，故 $\Delta=-x$。
+$x>0$ 时椭圆型，$x<0$ 时双曲型，$x=0$ 时抛物型。
+
+当 $x>0$ 时，特征方程给出 $p=\pm\sqrt{x}$，积分
+\[
+y=\pm\frac{2}{3}x^{3/2}+\mathrm{const}.
+\]
+取
+\[
+\alpha=y,\qquad \beta=\frac{2}{3}x^{3/2}.
+\]
+则 $\alpha_x=0$，$\alpha_y=1$，$\beta_x=\sqrt{x}$，$\beta_y=0$，
+\begin{align*}
+u_x&=\sqrt{x}\,u_\beta,\\
+u_y&=u_\alpha,\\
+u_{yy}&=u_{\alpha\alpha},\\
+u_{xx}&=\frac{1}{2\sqrt{x}}u_\beta+x\,u_{\beta\beta}.
+\end{align*}
+因此
+\[
+u_{xx}+x u_{yy}
+=x\bigl(u_{\alpha\alpha}+u_{\beta\beta}\bigr)+\frac{1}{2\sqrt{x}}u_\beta=0.
+\]
+$x>0$ 时除以 $x$，并用 $\beta=(2/3)x^{3/2}$，即 $1/(2x^{3/2})=1/(3\beta)$，得到椭圆型标准形
+\[
+u_{\alpha\alpha}+u_{\beta\beta}+\frac{1}{3\beta}u_\beta=0.
+\]
+
+当 $x<0$ 时，$p=\pm\sqrt{-x}$。取
+\[
+\alpha=y,\qquad \beta=\frac{2}{3}(-x)^{3/2}.
+\]
+则 $\beta_x=-\sqrt{-x}$，
+\[
+u_x=-\sqrt{-x}\,u_\beta,
+\qquad
+u_{xx}=\frac{1}{2\sqrt{-x}}u_\beta+(-x)u_{\beta\beta}.
+\]
+于是
+\[
+u_{xx}+x u_{yy}
+=x\,u_{\alpha\alpha}+(-x)u_{\beta\beta}+\frac{1}{2\sqrt{-x}}u_\beta=0.
+\]
+记 $|x|=-x$。除以 $|x|$ 并用 $\beta=(2/3)(-x)^{3/2}$，得到双曲型标准形
+\[
+u_{\alpha\alpha}-u_{\beta\beta}-\frac{1}{3\beta}u_\beta=0.
+\]
+\end{solution}
+
+%==========================================================================
+\begin{problem}
+  下面把一维含时薛定谔方程当作一条线性偏微分方程来解。无限深势阱：$0<x<\ell$ 内部
+  \[
+    \mathrm{i}\hbar\,\psi_t=-\frac{\hbar^2}{2m}\psi_{xx},
+  \]
+  $\psi(0,t)=\psi(\ell,t)=0$。
+\end{problem}
+
+\begin{solution}
+\noindent\textbf{(1)}
+设 $\psi(x,t)=X(x)T(t)$。代入
+\[
+\mathrm{i}\hbar\,X T'=-\frac{\hbar^2}{2m}X''T.
+\]
+两边除以 $XT$（$XT\neq 0$），
+\[
+\mathrm{i}\hbar\frac{T'}{T}
+=-\frac{\hbar^2}{2m}\frac{X''}{X}.
+\]
+左边只含 $t$，右边只含 $x$，故两边等于同一个常数 $E$：
+\begin{align*}
+X''+\frac{2mE}{\hbar^2}X&=0,\\
+T'+\frac{\mathrm{i}E}{\hbar}T&=0.
+\end{align*}
+边界条件 $\psi(0,t)=\psi(\ell,t)=0$ 给出 $X(0)=X(\ell)=0$。
+
+\medskip
+\noindent\textbf{(2)}
+$X$ 的本征值问题与两端固定的弦相同。令 $k^2=2mE/\hbar^2$，则
+$X''+k^2 X=0$，$X(0)=X(\ell)=0$。非零解要求
+\[
+k_n=\frac{n\pi}{\ell},
+\qquad n=1,2,3,\ldots,
+\]
+从而
+\[
+E_n=\frac{\hbar^2 k_n^2}{2m}
+=\frac{n^2\pi^2\hbar^2}{2m\ell^2},
+\qquad
+X_n(x)=\sin\frac{n\pi x}{\ell}.
+\]
+时间方程 $T'+(\mathrm{i}E_n/\hbar)T=0$ 的解是
+\[
+T_n(t)=e^{-\mathrm{i}E_n t/\hbar}.
+\]
+
+\medskip
+\noindent\textbf{(3)}
+一般解是本征模式的叠加
+\[
+\psi(x,t)
+=\sum_{n=1}^{\infty}c_n
+  \sin\frac{n\pi x}{\ell}\,
+  e^{-\mathrm{i}E_n t/\hbar}.
+\]
+初值
+\[
+\psi(x,0)
+=\sin\frac{\pi x}{\ell}
++\frac12\sin\frac{2\pi x}{\ell}
+\]
+已经是前两项正弦之和，故 $c_1=1$，$c_2=1/2$，其余 $c_n=0$。因此
+\[
+\psi(x,t)
+=e^{-\mathrm{i}E_1 t/\hbar}\sin\frac{\pi x}{\ell}
++\frac12 e^{-\mathrm{i}E_2 t/\hbar}\sin\frac{2\pi x}{\ell},
+\]
+其中 $E_1=\pi^2\hbar^2/(2m\ell^2)$，$E_2=4E_1$。
+
+\medskip
+\noindent\textbf{(4)}
+只有一个模式时，
+\[
+\psi(x,t)=c\,X_n(x)\,e^{-\mathrm{i}E_n t/\hbar}.
+\]
+相位因子模长为 $1$，故
+\[
+|\psi(x,t)|^2
+=|c|^2\bigl|X_n(x)\bigr|^2
+\]
+不依赖 $t$。概率密度的空间分布随时间冻结。
+\end{solution}
+
+\end{document}
