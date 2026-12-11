@@ -42,6 +42,32 @@
   点 $x_0$ 的类型完全由 $\bigl(p,\,q\bigr)$ 在该点的性态决定。
 \end{frame}
 
+\begin{frame}{可直接积分的两类}
+  下列两类不必借助级数。
+  \vspace{0.15em}
+  \textbf{1.} $y''=f(x)$。先对 $x$ 积分一次：
+  \[
+    y'=\int^{x}f(t)\,\mathrm{d}t+C_1;
+  \]
+  再积分一次，得
+  \[
+    y=\int^{x}\!\Bigl(\int^{t}f(s)\,\mathrm{d}s\Bigr)\mathrm{d}t+C_1 x+C_2.
+  \]
+\end{frame}
+
+\begin{frame}{可直接积分：不含 $y$}
+  \textbf{2.} 方程形如 $y''=f(x,y')$，右端不含 $y$。令 $u=y'$，则 $u'=y''$，方程降为一阶
+  \[
+    u'=f(x,u).
+  \]
+  解出 $u=\varphi(x,C_1)$ 后，由 $y'=u$ 再积分：
+  \[
+    y=\int\varphi(x,C_1)\,\mathrm{d}x+C_2.
+  \]
+  \vspace{0.2em}
+  一旦右端显含 $y$，则 $u=y'$ 无法消去 $y$，降阶失败。后文方程均属此类，需按奇点分类再用级数求解。
+\end{frame}
+
 \begin{frame}{判别步骤}
   对给定点 $x_0$，按下列步骤判断：
   \begin{enumerate}
@@ -160,20 +186,41 @@
 \end{frame}
 
 \begin{frame}{例：贝塞尔方程的无穷远}
-  取贝塞尔方程
+  取贝塞尔方程 $x^2 y''+x y'+(x^2-n^2)y=0$。令 $x=1/z$、$y=w(z)$，则
   \[
-    x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0.
+    y'=-z^2 w',\qquad
+    y''=z^4 w''+2z^3 w'.
   \]
-  令 $x=1/z$、$y(x)=w(z)$，代入链式法则后整理得
+  逐项代入：
+  \begin{align*}
+    x^2 y''
+    &=\tfrac{1}{z^2}(z^4 w''+2z^3 w')
+     =z^2 w''+2z\,w',\\
+    x y'
+    &=\tfrac{1}{z}(-z^2 w')
+     =-z\,w',\\
+    (x^2-n^2)y
+    &=\bigl(z^{-2}-n^2\bigr)w.
+  \end{align*}
+  三者相加并化简（$2z w'-z w'=z w'$），得
   \[
-    z^2 w''+z w'+\Bigl(\frac{1}{z^2}-n^2\Bigr)w=0.
+    z^2 w''+z w'+\bigl(z^{-2}-n^2\bigr)w=0.
   \]
-  再除以 $z^2$（$z\neq 0$），
+\end{frame}
+
+\begin{frame}{贝塞尔无穷远：标准化}
+  上式除以 $z^2$（$z\neq 0$），化为标准形式
   \[
     w''+\frac{1}{z}\,w'
     +\Bigl(\frac{1}{z^4}-\frac{n^2}{z^2}\Bigr)w=0.
   \]
-  故 $p(z)=1/z$，$q(z)=z^{-4}-n^2 z^{-2}$。
+  因此
+  \[
+    p(z)=\frac{1}{z},
+    \qquad
+    q(z)=z^{-4}-n^2 z^{-2}.
+  \]
+  下一步对 $z=0$ 用与有限点相同的判据。
 \end{frame}
 
 \begin{frame}{贝塞尔：$\infty$ 为非正则奇点}
@@ -250,22 +297,6 @@
     $x^2 y''+x\,y'+(x^2-n^2)\,y=0$
     & $0$（正则） & 非正则
   \end{tabular}}
-\end{frame}
-
-\begin{frame}{可直接积分的两类}
-  下列两类方程不必借助级数。
-  \begin{enumerate}
-    \item $y''=f(x)$：对 $x$ 积分两次，
-    \[
-      y=\int^{x}\!\Bigl(\int^{t}f(s)\,\mathrm{d}s\Bigr)\mathrm{d}t
-      +C_1 x+C_2.
-    \]
-    \item 方程不含 $y$ 而仅含 $y'$：令 $u=y'$，降阶为 $u'=f(x,u)$。解出 $u=\varphi(x,C_1)$ 后再积分一次，
-    \[
-      y=\int\varphi(x,C_1)\,\mathrm{d}x+C_2.
-    \]
-  \end{enumerate}
-  一旦系数中显含 $y$，则 $u=y'$ 无法消去 $y$。后文方程均属此类。
 \end{frame}
 
 % =============================================================
@@ -354,29 +385,27 @@
   \[
     a_2=-\frac{\omega^2}{2!}\,a_0,\quad
     a_4=\frac{\omega^4}{4!}\,a_0,\quad
-    a_6=-\frac{\omega^6}{6!}\,a_0.
+    a_6=-\frac{\omega^6}{6!}\,a_0,
   \]
+  一般项 $a_{2m}=(-1)^m\omega^{2m}a_0/(2m)!$。代回 $y=\sum a_{2m}x^{2m}$，
   \[
-    y=a_0\left[
-      1-\frac{(\omega x)^2}{2!}
-       +\frac{(\omega x)^4}{4!}
-       -\cdots
-    \right]
+    y=a_0\sum_{m=0}^{\infty}(-1)^m\frac{(\omega x)^{2m}}{(2m)!}
     =a_0\cos(\omega x).
   \]
 \end{frame}
 
 \begin{frame}{$s=1$：正弦解}
-  此时 $a_1=0$，
-  \[
-    a_{j+2}=-\frac{\omega^2}{(j+3)(j+2)}\,a_j.
-  \]
+  此时 $a_1=0$，递推为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+3)(j+2)\bigr]$。级数自 $x^1$ 起：
   \[
     y=a_0\,x\left[
       1-\frac{(\omega x)^2}{3!}
        +\frac{(\omega x)^4}{5!}
        -\cdots
-    \right]
+    \right].
+  \]
+  提出因子 $a_0/\omega$，括号内化为 $\sin$ 的泰勒级数：
+  \[
+    y=\frac{a_0}{\omega}\sum_{m=0}^{\infty}(-1)^m\frac{(\omega x)^{2m+1}}{(2m+1)!}
     =\frac{a_0}{\omega}\sin(\omega x).
   \]
   通解为 $A\cos(\omega x)+B\sin(\omega x)$。
