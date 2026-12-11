@@ -13,144 +13,142 @@
 \end{frame}
 
 \begin{frame}{本讲提纲}
-  二阶线性常微分方程常常写不出初等函数形式的通解。先按奇点分类，再在常点和正则奇点附近作幂级数；只得到一个级数解时，用朗斯基行列式补第二个解。
+  二阶线性常微分方程往往不具有初等函数形式的通解。先按奇点分类；级数解统一用 Frobenius 方法，常点与正则奇点各配一例；若仅得一个级数解，则借助 Wronskian 求第二个解。
   \vspace{0.25em}
   \begin{enumerate}
-    \item 奇点
-    \begin{enumerate}
-      \item 标准形式：常点、正则奇点、非正则奇点；
-      \item 勒让德方程与贝塞尔方程；
-      \item 无穷远。
-    \end{enumerate}
-    \item 常点：弗罗贝尼乌斯方法（Frobenius method），谐振子给出正弦和余弦。
-    \item 正则奇点：贝塞尔方程的 $J_n(x)$。
-    \item 第二个解：朗斯基行列式（Wronskian）与对数项。
+    \item 奇点判别：常点 / 正则 / 非正则；无穷远；奇点一览。
+    \item Frobenius 方法（一般步骤）。
+    \item 常点例：谐振子；正则奇点例：贝塞尔方程的 $J_n(x)$。
+    \item 第二个解：Wronskian 及对数项。
   \end{enumerate}
 \end{frame}
 
 % =============================================================
 \section{奇点}
 
-\subsection{标准形式与分类}
+\subsection{判别方法}
 
-\begin{frame}{先写成标准形式}
-  一般的二阶线性齐次方程是
+\begin{frame}{标准形式}
+  一般二阶线性齐次方程为
   \[
     a(x)\,y''+b(x)\,y'+c(x)\,y=0.
   \]
-  在 $a(x)\neq 0$ 处除以 $a(x)$，收成
+  在 $a(x)\neq 0$ 处除以 $a(x)$，化为
   \begin{equation*}
     y''+p(x)\,y'+q(x)\,y=0,
     \qquad
     p=\frac{b}{a},\quad q=\frac{c}{a}.
   \end{equation*}
-  判断奇点，看的就是这一对 $\bigl(p,\,q\bigr)$。
-  \vspace{0.25em}
-  右端换成已知函数 $g(x)$，方程是非齐次的。齐次方程可以叠加。通解含两个任意常数，所以要找两个线性无关的解。
+  点 $x_0$ 的类型完全由 $\bigl(p,\,q\bigr)$ 在该点的性态决定。
 \end{frame}
 
-\begin{frame}{常点}
-  $p(x)$ 和 $q(x)$ 在 $x_0$ 都取有限值时，$x_0$ 叫做\textbf{常点}（ordinary point）。
-  \vspace{0.3em}
-  常点附近两个解都解析，都是普通幂级数
-  \begin{equation*}
-    y(x)=\sum_{k=0}^{\infty}a_k(x-x_0)^k.
-  \end{equation*}
-  收敛半径至少延伸到离 $x_0$ 最近的奇点：系数在那个奇点发散，幂级数过不去。
+\begin{frame}{判别步骤}
+  对给定点 $x_0$，按下列步骤判断：
+  \begin{enumerate}
+    \item 写出 $p=b/a$、$q=c/a$。
+    \item 若 $p(x_0)$、$q(x_0)$ \textbf{均有限}，则 $x_0$ 为\textbf{常点}。
+    \item 若 $p$ 或 $q$ 在 $x_0$ \textbf{发散}，则 $x_0$ 为奇点；再计算
+    \[
+      P(x)=(x-x_0)\,p(x),\qquad
+      Q(x)=(x-x_0)^2 q(x).
+    \]
+    \item 若 $P(x_0)$、$Q(x_0)$ 均有限，则 $x_0$ 为\textbf{正则奇点}；否则为\textbf{非正则奇点}。
+  \end{enumerate}
 \end{frame}
 
-\begin{frame}{奇点：看极点的阶}
-  $p$ 或 $q$ 在 $x_0$ 发散，$x_0$ 就是\textbf{奇点}（singular point）。再看发散有多快。要检查的是两个带括号的量：
+\begin{frame}{三类点的含义}
+  \begin{itemize}
+    \item \textbf{常点}：$p$、$q$ 有限。附近两解解析，可展为普通幂级数。
+    \item \textbf{正则奇点}：$p$ 至多一阶极点、$q$ 至多二阶极点。附近至少有一解形如 $(x-x_0)^s\sum a_j(x-x_0)^j$。
+    \item \textbf{非正则奇点}：奇性强于上述。一般不能用同一套 Frobenius 级数。
+  \end{itemize}
+  \vspace{0.2em}
+  候选奇点通常取自 $a(x)=0$ 的零点（标准化后 $p$、$q$ 可能发散之处）。
+\end{frame}
+
+\subsection{举例}
+
+\begin{frame}{例：常点}
+  谐振子方程
   \[
-    \bigl[(x-x_0)\,p(x)\bigr]
-    \quad\text{和}\quad
-    \bigl[(x-x_0)^2 q(x)\bigr].
+    y''+\omega^2 y=0
+    \quad\Rightarrow\quad
+    p=0,\quad q=\omega^2.
   \]
-  二者在 $x_0$ 都有限：$p$ 最多是一阶极点，$q$ 最多是二阶极点，$x_0$ 是\textbf{正则奇点}（regular singular point）。
+  对任意有限 $x_0$，$p(x_0)$、$q(x_0)$ 均有限，故\textbf{全平面均为常点}（无有限奇点）。
   \vspace{0.25em}
-  其中任何一个仍发散，$x_0$ 是\textbf{非正则奇点}。正则奇点附近至少有一个解是 $(x-x_0)^s$ 乘上幂级数，$s$ 可以不是整数。
+  又如 $y''-2xy'+2\nu y=0$（埃尔米特），$p=-2x$、$q=2\nu$，任意有限点均为常点。
 \end{frame}
 
-\subsection{两个例子}
-
-\begin{frame}{勒让德方程：先写出 $p$ 和 $q$}
+\begin{frame}{例：勒让德方程}
   \[
     (1-x^2)\,y''-2xy'+\ell(\ell+1)\,y=0.
   \]
-  $1-x^2\neq 0$ 时除以它，
+  步骤 1：在 $1-x^2\neq 0$ 处，
   \[
     p(x)=-\frac{2x}{1-x^2},\qquad
     q(x)=\frac{\ell(\ell+1)}{1-x^2}.
   \]
-  分母是 $(1-x)(1+x)$。它在 $x=\pm 1$ 为零，所以 $p$ 和 $q$ 在这两点发散。其余有限的 $x$ 都是常点。
+  步骤 2：$x\neq\pm 1$ 时 $p$、$q$ 有限，均为常点。在 $x=\pm 1$，$p$、$q$ 发散，故为奇点，转入步骤 3--4。
 \end{frame}
 
-\begin{frame}{在 $x=1$ 上逐层约分}
-  先把分母拆开：$1-x^2=-(x-1)(1+x)$。于是
+\begin{frame}{勒让德：$x=1$}
+  $1-x^2=-(x-1)(1+x)$。取 $x_0=1$，
   \begin{align*}
-    (x-1)\,p(x)
-    &=(x-1)\cdot\frac{-2x}{-(x-1)(1+x)}
-     =\frac{-2x}{-(1+x)}
-     =\frac{2x}{1+x},\\[0.35em]
-    (x-1)^2 q(x)
-    &=(x-1)^2\cdot\frac{\ell(\ell+1)}{-(x-1)(1+x)}
-     =(x-1)\cdot\frac{\ell(\ell+1)}{-(1+x)}.
+    P(x)=(x-1)\,p(x)
+    &=\frac{2x}{1+x},\\[0.25em]
+    Q(x)=(x-1)^2 q(x)
+    &=-(x-1)\frac{\ell(\ell+1)}{1+x}.
   \end{align*}
-  第一式在 $x=1$ 等于 $1$。第二式还留着一个 $(x-1)$，在 $x=1$ 等于 $0$。两个都有限。
+  $P(1)=1$，$Q(1)=0$，均有限。故 $x=1$ 为\textbf{正则奇点}。
 \end{frame}
 
-\begin{frame}{$x=-1$ 是同一类零点}
-  把因子换成 $(x+1)$。因为 $1-x^2=(1-x)(1+x)$，
+\begin{frame}{勒让德：$x=-1$}
+  取 $x_0=-1$，
   \begin{align*}
-    (x+1)\,p(x)
-    &=(x+1)\cdot\frac{-2x}{(1-x)(1+x)}
-     =\frac{-2x}{1-x},\\[0.3em]
-    (x+1)^2 q(x)
-    &=(x+1)\cdot\frac{\ell(\ell+1)}{1-x}.
+    P(x)=(x+1)\,p(x)
+    &=\frac{-2x}{1-x},\\[0.25em]
+    Q(x)=(x+1)^2 q(x)
+    &=(x+1)\frac{\ell(\ell+1)}{1-x}.
   \end{align*}
-  $x\to -1$ 时分别趋于 $1$ 和 $0$。
-  \vspace{0.25em}
-  所以 $\pm 1$ 都是正则奇点：分母上的一阶因子 $(x-1)$ 或 $(x+1)$，正好被判据里的 $(x-x_0)$、$(x-x_0)^2$ 消掉。
+  $P(-1)=1$，$Q(-1)=0$，均有限。故 $x=-1$ 亦为正则奇点。
 \end{frame}
 
-\begin{frame}{贝塞尔方程：先除以 $x^2$}
+\begin{frame}{例：贝塞尔方程}
   \[
     x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0.
   \]
-  $x\neq 0$ 时除以 $x^2$，
+  步骤 1：在 $x\neq 0$ 处，
   \[
-    y''+\frac{1}{x}\,y'
-    +\Bigl(1-\frac{n^2}{x^2}\Bigr)y=0.
+    p=\frac{1}{x},\qquad
+    q=1-\frac{n^2}{x^2}.
   \]
-  括号里是 $q$。于是 $p=1/x$。再乘回判据要求的因子，
-  \[
-    \bigl[x\cdot p\bigr]=1,
-    \qquad
-    \bigl[x^2\cdot q\bigr]=x^2-n^2,
-  \]
-  在原点都有限。原点是正则奇点。$x\neq 0$ 的有限点上 $p$、$q$ 有限，都是常点。
+  步骤 2：$x\neq 0$ 时 $p$、$q$ 有限，为常点。在 $x=0$ 发散，为奇点。
+  \vspace{0.2em}
+  步骤 3--4：$P=x\,p=1$，$Q=x^2 q=x^2-n^2$，在原点均有限。故原点为\textbf{正则奇点}。
 \end{frame}
 
-\begin{frame}{几族方程的有限奇点}
-  有限奇点出现在 $y''$ 系数的零点。零点的阶再决定它是正则还是非正则。下表这几族，在有限平面上都是正则奇点。
-  \vspace{0.3em}
-  \begin{center}
-  \renewcommand{\arraystretch}{1.18}
-  {\small
-  \begin{tabular}{lcc}
-    方程 & $y''$ 的系数 & 有限处的正则奇点 \\ \hline
-    超几何 & $x(x-1)$ & $0,\,1$ \\
-    勒让德、切比雪夫 & $1-x^2$ & $-1,\,1$ \\
-    合流超几何、拉盖尔 & $x$ & $0$ \\
-    贝塞尔 & $x^2$ & $0$
-  \end{tabular}}
-  \end{center}
+\begin{frame}{例：非正则奇点}
+  方程
+  \[
+    x^3 y''+y=0
+    \quad\Rightarrow\quad
+    p=0,\quad q=\frac{1}{x^3}.
+  \]
+  在 $x=0$，$q$ 发散。取 $x_0=0$：
+  \[
+    P=x\,p=0,\qquad
+    Q=x^2 q=\frac{1}{x}.
+  \]
+  $Q$ 在原点仍发散，故 $x=0$ 为\textbf{非正则奇点}。
+  \vspace{0.2em}
+  （对比：若为 $x^2 y''+y=0$，则 $Q=1$，原点为正则奇点。）
 \end{frame}
 
 \subsection{无穷远}
 
-\begin{frame}{无穷远：换成 $z=0$}
-  令 $x=1/z$，并写 $w(z)=y(1/z)$。链式法则把导数收进括号：
+\begin{frame}{无穷远点}
+  令 $x=1/z$，并记 $w(z)=y(1/z)$。由链式法则，
   \begin{align*}
     \frac{\mathrm{d}y}{\mathrm{d}x}
     &=-z^2\Bigl(\frac{\mathrm{d}w}{\mathrm{d}z}\Bigr),\\[0.25em]
@@ -158,224 +156,259 @@
     &=z^4\Bigl(\frac{\mathrm{d}^2 w}{\mathrm{d}z^2}\Bigr)
      +2z^3\Bigl(\frac{\mathrm{d}w}{\mathrm{d}z}\Bigr).
   \end{align*}
-  代回原方程，得到 $w$ 的二阶线性方程。再用 $\bigl[z\,p(z)\bigr]$ 和 $\bigl[z^2 q(z)\bigr]$ 判断 $z=0$。这个点的类型，就是原方程在无穷远的类型。
+  代回原方程得关于 $w$ 的二阶线性方程。再以 $\bigl[z\,p(z)\bigr]$ 与 $\bigl[z^2 q(z)\bigr]$ 判断 $z=0$；该点的类型即为原方程在无穷远的类型。
 \end{frame}
 
-\begin{frame}{哪几族在无穷远仍是正则奇点}
-  按 $x=1/z$ 逐个检验：
-  \begin{itemize}
-    \item 超几何、勒让德、切比雪夫：无穷远仍是正则奇点；
-    \item 合流超几何、拉盖尔、贝塞尔：无穷远是非正则奇点。
-  \end{itemize}
-  \vspace{0.3em}
-  后三种在有限平面上只有原点这一个正则奇点，无穷远比正则奇点发散得更快。
+\begin{frame}{例：贝塞尔方程的无穷远}
+  取贝塞尔方程
+  \[
+    x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0.
+  \]
+  令 $x=1/z$、$y(x)=w(z)$，代入链式法则后整理得
+  \[
+    z^2 w''+z w'+\Bigl(\frac{1}{z^2}-n^2\Bigr)w=0.
+  \]
+  再除以 $z^2$（$z\neq 0$），
+  \[
+    w''+\frac{1}{z}\,w'
+    +\Bigl(\frac{1}{z^4}-\frac{n^2}{z^2}\Bigr)w=0.
+  \]
+  故 $p(z)=1/z$，$q(z)=z^{-4}-n^2 z^{-2}$。
 \end{frame}
 
-\begin{frame}{两类可以直接积分}
-  有两类方程不必用级数。
+\begin{frame}{贝塞尔：$\infty$ 为非正则奇点}
+  对 $z=0$ 计算判据：
+  \[
+    z\,p(z)=1,
+    \qquad
+    z^2 q(z)=\frac{1}{z^2}-n^2.
+  \]
+  前者在 $z=0$ 有限；后者仍发散。故 $z=0$ 为非正则奇点，亦即原方程在\textbf{无穷远为非正则奇点}。
+  \vspace{0.25em}
+  对比：原点 $x=0$ 为正则奇点；有限平面上其余点均为常点。
+\end{frame}
+
+\begin{frame}{非正则奇点如何求级数解？}
+  Frobenius 级数一般\textbf{不适用}：最低次平衡往往定不出有限的 $s$，或所得形式级数发散、不代表解析解。
+  \vspace{0.25em}
+  常用做法是\textbf{渐近分析}：设
+  \[
+    y=\mathrm{e}^{S(x)}\,u(x),
+  \]
+  由方程的主导平衡确定 $S$（可含 $x$ 的分数幂或对数），再对缓变因子 $u$ 作渐近级数。所得通常是渐近级数，不必在奇点邻域内收敛。
+  \vspace{0.25em}
+  例：贝塞尔方程在 $\infty$ 非正则，有
+  \[
+    J_n(x)\sim\sqrt{\frac{2}{\pi x}}
+    \cos\Bigl(x-\frac{n\pi}{2}-\frac{\pi}{4}\Bigr),
+    \qquad x\to+\infty.
+  \]
+  本讲级数解法只针对\textbf{常点}与\textbf{正则奇点}。
+\end{frame}
+
+\subsection{奇点一览}
+
+\begin{frame}{奇点一览（一）}
+  有限奇点取自 $a(x)=0$；$\infty$ 按上一节的 $x=1/z$ 判据给出。下列三式在 $\infty$ 仍为正则奇点。
+  \vspace{0.25em}
+  \renewcommand{\arraystretch}{1.35}
+  {\small
+  \begin{tabular}{@{}p{8.2cm}cc@{}}
+    方程 & 有限奇点 & $\infty$ \\ \hline
+    \textbf{超几何}
+    \newline
+    $x(1-x)\,y''+\bigl[c-(a+b+1)x\bigr]y'-ab\,y=0$
+    & $0,\,1$（正则） & 正则 \\[0.4em]
+    \textbf{勒让德}
+    \newline
+    $(1-x^2)\,y''-2x\,y'+\ell(\ell+1)\,y=0$
+    & $\pm 1$（正则） & 正则 \\[0.4em]
+    \textbf{切比雪夫}
+    \newline
+    $(1-x^2)\,y''-x\,y'+n^2\,y=0$
+    & $\pm 1$（正则） & 正则
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{奇点一览（二）}
+  下列三式在有限平面上仅有原点一个正则奇点，$\infty$ 为非正则奇点。
+  \vspace{0.25em}
+  \renewcommand{\arraystretch}{1.35}
+  {\small
+  \begin{tabular}{@{}p{8.2cm}cc@{}}
+    方程 & 有限奇点 & $\infty$ \\ \hline
+    \textbf{合流超几何}
+    \newline
+    $x\,y''+(c-x)\,y'-a\,y=0$
+    & $0$（正则） & 非正则 \\[0.4em]
+    \textbf{拉盖尔}
+    \newline
+    $x\,y''+(1-x)\,y'+n\,y=0$
+    & $0$（正则） & 非正则 \\[0.4em]
+    \textbf{贝塞尔}
+    \newline
+    $x^2 y''+x\,y'+(x^2-n^2)\,y=0$
+    & $0$（正则） & 非正则
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{可直接积分的两类}
+  下列两类方程不必借助级数。
   \begin{enumerate}
-    \item $y''=f(x)$：对 $x$ 积两次，
+    \item $y''=f(x)$：对 $x$ 积分两次，
     \[
       y=\int^{x}\!\Bigl(\int^{t}f(s)\,\mathrm{d}s\Bigr)\mathrm{d}t
       +C_1 x+C_2.
     \]
-    \item 方程不含 $y$、只含 $y'$：令 $u=y'$，降成 $u'=f(x,u)$。解出 $u=\varphi(x,C_1)$ 后再积一次，
+    \item 方程不含 $y$ 而仅含 $y'$：令 $u=y'$，降阶为 $u'=f(x,u)$。解出 $u=\varphi(x,C_1)$ 后再积分一次，
     \[
       y=\int\varphi(x,C_1)\,\mathrm{d}x+C_2.
     \]
   \end{enumerate}
-  系数里一旦出现 $y$ 本身，$u=y'$ 消不掉 $y$。后面的方程都属于这一类。
+  一旦系数中显含 $y$，则 $u=y'$ 无法消去 $y$。后文方程均属此类。
 \end{frame}
 
 % =============================================================
-\section{常点上的级数}
+\section{Frobenius 方法}
 
-\subsection{弗罗贝尼乌斯级数}
+\subsection{一般步骤}
 
-\begin{frame}{先把 $x^s$ 提出来}
-  在原点附近把解写成带括号的形式，再展开成求和：
+\begin{frame}{Frobenius 级数}
+  在 $x_0$ 附近统一设
   \begin{equation*}
     y(x)
-    =x^s\bigl(a_0+a_1 x+a_2 x^2+\cdots\bigr)
-    =\sum_{j=0}^{\infty}a_j x^{s+j},
+    =(x-x_0)^s\bigl(a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots\bigr)
+    =\sum_{j=0}^{\infty}a_j(x-x_0)^{s+j},
     \qquad a_0\neq 0.
   \end{equation*}
-  $a_0\neq 0$ 把括号前的最低幂次固定成 $s$。若 $a_0=0$，最低幂次其实更高，$s$ 就要改写。$s$ 不必是整数。
-  \vspace{0.25em}
-  逐项求导，幂次仍留在括号里：
+  此即\textbf{Frobenius 方法}。$s$ 待定，不必为整数；$a_0\neq 0$ 将最低幂次固定为 $s$。
+  \vspace{0.2em}
+  常点与正则奇点均用同一 ansatz；差别仅在于判别方程的根与递推能否给出两个独立级数解。
+\end{frame}
+
+\begin{frame}{求导公式}
+  取 $x_0=0$ 以简化记号。逐项求导得
   \begin{align*}
     y'&=\sum_{j=0}^{\infty}a_j\,(s+j)\,x^{s+j-1},\\
     y''&=\sum_{j=0}^{\infty}a_j\,(s+j)(s+j-1)\,x^{s+j-2}.
   \end{align*}
+  代回微分方程后，左端为关于 $x$ 的广义幂级数；令每一幂次的系数为零。
 \end{frame}
 
-\begin{frame}{每个幂次的系数都是零}
-  代回微分方程以后，左边是一个幂级数，它恒等于零，所以每一个幂次的系数都是零。
-  \vspace{0.3em}
-  最低次只含 $a_0$ 和 $s$，由此得到 $s$ 的代数方程，叫做\textbf{判别方程}（indicial equation）。根有两个，对应括号前的两支 $x^s$。更高次再把括号里的 $a_j$ 逐个定出来。
+\begin{frame}{判别方程}
+  最低次项仅含 $a_0$ 与 $s$，由此得到关于 $s$ 的二次代数方程，称为\textbf{判别方程}（indicial equation）。
+  \vspace{0.25em}
+  设两根为 $s_1$、$s_2$（不妨 $s_1\geq s_2$）。较大根 $s_1$ 总对应一个形如 $x^{s_1}\sum a_j x^j$ 的级数解。更高次项再由递推确定各 $a_j$。
 \end{frame}
 
-\subsection{谐振子}
+\begin{frame}{两根之差}
+  \begin{itemize}
+    \item 若 $s_1-s_2$ \textbf{不是}非负整数，则 $s_2$ 亦给出第二个级数解，通解为二者的线性组合。
+    \item 若 $s_1-s_2$ 为非负整数（含重根），则较小根往往不能给出独立的纯幂级数解；第二个解一般需含对数项，可用 Wronskian 构造。
+  \end{itemize}
+\end{frame}
 
-\begin{frame}{最低次只来自 $y''$}
+\begin{frame}{常点作为特例}
+  若 $x_0$ 为常点，则两解在该点解析，Frobenius 级数退化为普通幂级数（$s$ 为非负整数，或等价地取 $s=0$ 且保留 $a_0$、$a_1$ 两个任意常数）。
+  \vspace{0.25em}
+  收敛半径至少达到距 $x_0$ 最近的奇点。展开中心可取任意常点：将 $x$ 换成 $(x-x_0)$ 即可。
+\end{frame}
+
+% =============================================================
+\section{常点例：谐振子}
+
+\begin{frame}{例：谐振子}
   \[
     y''+\omega^2 y=0.
   \]
-  这里 $p=0$、$q=\omega^2$，原点是常点。仍保留 $s$，正则奇点用的是同一套级数。代入，
+  此处 $p=0$、$q=\omega^2$，原点为常点。仍用 Frobenius 级数 $y=\sum_{j=0}^{\infty}a_j x^{s+j}$。代入得
   \[
     \sum_{j=0}^{\infty}a_j\,(s+j)(s+j-1)\,x^{s+j-2}
     +\omega^2\sum_{j=0}^{\infty}a_j x^{s+j}=0.
   \]
-  第二组和式最低是 $x^s$，比第一组的 $x^{s-2}$ 高两阶。最低次只来自 $j=0$：
+  第二组和式最低次为 $x^s$，比第一组的 $x^{s-2}$ 高两阶。最低次项仅来自 $j=0$：
   \[
-    a_0\cdot\bigl[s(s-1)\bigr]=0.
+    a_0\cdot s(s-1)=0.
   \]
-  $a_0\neq 0$，所以 $s(s-1)=0$，即 $s=0$ 或 $s=1$。
+  由 $a_0\neq 0$ 得 $s=0$ 或 $s=1$。
 \end{frame}
 
-\begin{frame}{下一次决定括号里的 $a_1$}
-  $x^{s-1}$ 仍只来自二阶导数，对应 $j=1$：
-  \[
-    a_1\cdot\bigl[(s+1)\,s\bigr]=0.
-  \]
+\begin{frame}{谐振子：$a_1$ 与递推}
+  $x^{s-1}$ 对应 $j=1$：$a_1\,s(s+1)=0$。
   \begin{itemize}
-    \item $s=1$：括号是 $(1+1)\cdot 1=2\neq 0$，必须 $a_1=0$。
-    \item $s=0$：括号是 $(0+1)\cdot 0=0$，$a_1$ 可以任取。
+    \item $s=1$：须 $a_1=0$；
+    \item $s=0$：$a_1$ 可任意。
   \end{itemize}
-  \vspace{0.2em}
-  偶次系数只跟着 $a_0$，奇次系数只跟着 $a_1$。$s=0$ 这一支里两个常数都在，通解已经齐了。下面取 $a_1=0$，把正弦和余弦分开来认。
-\end{frame}
-
-\begin{frame}{同一阶配出递推}
-  二阶导数里 $a_{j+2}$ 的幂是
-  \[
-    x^{s+(j+2)-2}=x^{s+j},
-  \]
-  正好和 $\omega^2 y$ 里的 $a_j x^{s+j}$ 同一阶。这一阶的系数是
-  \[
-    a_{j+2}\cdot(s+j+2)(s+j+1)+\omega^2 a_j=0.
-  \]
-  因此
+  更高次给出
   \begin{equation*}
     \boxed{\displaystyle
       a_{j+2}
       =-\frac{\omega^2}{(s+j+2)(s+j+1)}\,a_j,
       \qquad j\geq 0.}
   \end{equation*}
-  分母的两个因子差 $1$。每一步下标增加 $2$：偶次链由 $a_0$ 决定，奇次链由 $a_1$ 决定。
+  偶次链由 $a_0$ 决定，奇次链由 $a_1$ 决定。下文取 $a_1=0$，以分开两支解。
 \end{frame}
 
-\begin{frame}{$s=0$：分母写成相邻整数}
-  递推变成
+\begin{frame}{$s=0$：余弦解}
+  递推化为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+2)(j+1)\bigr]$，故
   \[
-    a_{j+2}=-\frac{\omega^2}{(j+2)(j+1)}\,a_j.
+    a_2=-\frac{\omega^2}{2!}\,a_0,\quad
+    a_4=\frac{\omega^4}{4!}\,a_0,\quad
+    a_6=-\frac{\omega^6}{6!}\,a_0.
   \]
-  从 $a_0$ 出发，分母先留着括号，再收成阶乘：
-  \begin{align*}
-    a_2&=-\frac{\omega^2}{(2)(1)}a_0
-        =-\frac{\omega^2}{2!}\,a_0,\\
-    a_4&=-\frac{\omega^2}{(4)(3)}a_2
-        =\frac{\omega^4}{(4\cdot 3\cdot 2\cdot 1)}\,a_0
-        =\frac{\omega^4}{4!}\,a_0,\\
-    a_6&=-\frac{\omega^2}{(6)(5)}a_4
-        =-\frac{\omega^6}{6!}\,a_0.
-  \end{align*}
-  一般项 $a_{2m}=(-1)^m\,\omega^{2m}a_0/(2m)!$。
-\end{frame}
-
-\begin{frame}{$s=0$ 收成余弦}
-  代回 $y=x^0(a_0+a_2 x^2+a_4 x^4+\cdots)$，把 $\omega$ 收进括号：
   \[
     y=a_0\left[
       1-\frac{(\omega x)^2}{2!}
        +\frac{(\omega x)^4}{4!}
-       -\frac{(\omega x)^6}{6!}
-       +\cdots
+       -\cdots
     \right]
     =a_0\cos(\omega x).
   \]
-  $a_0$ 是这一支的任意常数。
 \end{frame}
 
-\begin{frame}{$s=1$：奇次链断开}
-  这时 $a_1=0$，递推是
+\begin{frame}{$s=1$：正弦解}
+  此时 $a_1=0$，
   \[
     a_{j+2}=-\frac{\omega^2}{(j+3)(j+2)}\,a_j.
   \]
-  奇次系数全部是零。前两步
-  \begin{align*}
-    a_2&=-\frac{\omega^2}{(3)(2)}a_0
-        =-\frac{\omega^2}{3!}\,a_0,\\
-    a_4&=-\frac{\omega^2}{(5)(4)}a_2
-        =\frac{\omega^4}{5!}\,a_0.
-  \end{align*}
-  级数从 $x^1$ 开始：
-  \[
-    y=a_0 x\bigl(1+a_2' x^2+a_4' x^4+\cdots\bigr),
-  \]
-  其中 $a_2'=a_2/a_0$，括号里只剩偶次。
-\end{frame}
-
-\begin{frame}{$s=1$ 收成正弦}
-  把括号写成 $(\omega x)$ 的幂：
   \[
     y=a_0\,x\left[
       1-\frac{(\omega x)^2}{3!}
        +\frac{(\omega x)^4}{5!}
        -\cdots
-    \right].
-  \]
-  用 $x=(\omega x)/\omega$ 把 $\omega$ 配进每一项，
-  \[
-    y=\frac{a_0}{\omega}\left[
-      (\omega x)-\frac{(\omega x)^3}{3!}
-      +\frac{(\omega x)^5}{5!}
-      -\cdots
     \right]
     =\frac{a_0}{\omega}\sin(\omega x).
   \]
-  通解是 $A\cos(\omega x)+B\sin(\omega x)$。$s=0$ 时若保留 $a_1$，奇次部分就是这支正弦。
-\end{frame}
-
-\begin{frame}{展开中心可以挪开}
-  常点若在 $x_0$，括号前的因子改成 $(x-x_0)^s$：
-  \begin{equation*}
-    y(x)
-    =(x-x_0)^s
-    \Bigl(a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots\Bigr),
-  \end{equation*}
-  也就是 $\sum a_j(x-x_0)^{s+j}$，$a_0\neq 0$。
-  \vspace{0.25em}
-  对 $(x-x_0)$ 求导，判别方程和递推的形状不变。谐振子的系数是常数，换原点后宗量改成 $\omega(x-x_0)$。
+  通解为 $A\cos(\omega x)+B\sin(\omega x)$。
 \end{frame}
 
 % =============================================================
-\section{正则奇点：贝塞尔方程}
+\section{正则奇点：例——贝塞尔方程}
 
 \subsection{判别方程}
 
-\begin{frame}{四项各占哪一阶}
+\begin{frame}{贝塞尔方程的代入}
   \[
     x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0,
     \qquad
     y=\sum_{j=0}^{\infty}a_j x^{s+j}.
   \]
-  代入后四组和式是
+  代入后得四组和式：
   \begin{align*}
     x^2 y''&:\ \sum a_j\,(s+j)(s+j-1)\,x^{s+j},\\
     x y'&:\ \sum a_j\,(s+j)\,x^{s+j},\\
     -n^2 y&:\ -n^2\sum a_j x^{s+j},\\
     x^2 y&:\ \sum a_j x^{s+j+2}.
   \end{align*}
-  前三项都是 $x^{s+j}$。最后一项最低是 $x^{s+2}$，不进入最低的两阶。
+  前三项均为 $x^{s+j}$；最后一项最低次为 $x^{s+2}$，不进入最低两阶。
 \end{frame}
 
-\begin{frame}{最低次：括号收成 $(s-n)(s+n)$}
-  $x^s$ 只含 $a_0$。三项加在一起，
+\begin{frame}{贝塞尔方程：判别方程}
+  $x^s$ 仅含 $a_0$。将三项合并，
   \[
     a_0\Bigl[s(s-1)+s-n^2\Bigr]=0.
   \]
-  先把含 $s$ 的两项提出来，再拆平方差：
+  先合并含 $s$ 的项，再分解平方差：
   \begin{align*}
     s(s-1)+s
     &=s\bigl[(s-1)+1\bigr]
@@ -383,15 +416,15 @@
     s^2-n^2
     &=(s-n)(s+n).
   \end{align*}
-  $a_0\neq 0$，判别方程是 $(s-n)(s+n)=0$，根为 $s=\pm n$。下面先取 $s=n$，并设 $n\geq 0$。
+  由 $a_0\neq 0$，判别方程为 $(s-n)(s+n)=0$，根为 $s=\pm n$。下文先取 $s=n$，并设 $n\geq 0$。
 \end{frame}
 
-\begin{frame}{$x^{s+1}$：括号是 $(s+1-n)(s+1+n)$}
-  这一阶仍没有 $x^2 y$ 的贡献：
+\begin{frame}{$x^{s+1}$ 项}
+  该阶仍无 $x^2 y$ 的贡献：
   \[
     a_1\Bigl[(s+1)s+(s+1)-n^2\Bigr]=0.
   \]
-  含 $(s+1)$ 的两项先合并，
+  先合并含 $(s+1)$ 的两项，
   \begin{align*}
     (s+1)\,s+(s+1)
     &=(s+1)\bigl[s+1\bigr]
@@ -400,17 +433,17 @@
     &=\bigl[(s+1)-n\bigr]\bigl[(s+1)+n\bigr]
      =(s+1-n)(s+1+n).
   \end{align*}
-  $s=n$ 时两个因子是 $1$ 和 $2n+1$，都不为零，所以 $a_1=0$。递推每次下标加 $2$，奇次系数全部为零。级数里只剩下 $x^{n+2m}$。
+  当 $s=n$ 时两因子为 $1$ 与 $2n+1$，均不为零，故 $a_1=0$。递推每次下标增加 $2$，奇次系数全为零，级数仅含 $x^{n+2m}$。
 \end{frame}
 
 \subsection{递推}
 
-\begin{frame}{一般项收成 $j(2n+j)$}
-  取 $s=n$。$x^{n+j}$ 的系数是
+\begin{frame}{一般项的系数}
+  取 $s=n$。$x^{n+j}$ 的系数为
   \[
     a_j\Bigl[(n+j)(n+j-1)+(n+j)-n^2\Bigr]+a_{j-2}=0.
   \]
-  括号按同一层化简：
+  括号内化简为：
   \begin{align*}
     (n+j)(n+j-1)+(n+j)
     &=(n+j)\bigl[(n+j-1)+1\bigr]
@@ -419,29 +452,29 @@
     &=\bigl[(n+j)-n\bigr]\bigl[(n+j)+n\bigr]
      =j\,(2n+j).
   \end{align*}
-  所以 $a_j\cdot\bigl[j(2n+j)\bigr]+a_{j-2}=0$。$j=0$ 时第一项自己是零，回到判别方程，不限制 $a_0$。
+  故 $a_j\cdot\bigl[j(2n+j)\bigr]+a_{j-2}=0$。当 $j=0$ 时第一项为零，回到判别方程，对 $a_0$ 不加限制。
 \end{frame}
 
-\begin{frame}{下标移两步}
-  $j\geq 2$ 时解出 $a_j$。把下标改写成 $j+2$，分母仍是两个因子：
+\begin{frame}{递推公式}
+  当 $j\geq 2$ 时解出 $a_j$。将下标改写为 $j+2$，分母仍为两因子：
   \begin{equation*}
     \boxed{\displaystyle
       a_{j+2}
       =-\frac{a_j}{(j+2)\,(2n+j+2)},
       \qquad j\geq 0.}
   \end{equation*}
-  $(j+2)$ 是下标增加的那一截，$(2n+j+2)$ 是 $2n$ 加上新下标。每用一次，系数多一个负号，幂次升高 $2$。
+  $(j+2)$ 对应下标增量，$(2n+j+2)$ 为 $2n$ 与新下标之和。每递推一步引入一负号，幂次升高 $2$。
 \end{frame}
 
-\begin{frame}{$a_2$：把 $2(2n+2)$ 拆开}
-  $j=0$ 代入递推，分母先不合并：
+\begin{frame}{系数 $a_2$}
+  $j=0$ 代入递推，分母暂不合并：
   \begin{align*}
     a_2
     &=-\frac{a_0}{(2)\,(2n+2)}
      =-\frac{a_0}{2\cdot\bigl[2(n+1)\bigr]}
      =-\frac{a_0}{2^2\,(n+1)}.
   \end{align*}
-  再用 $(n+1)!=(n+1)\,n!$，把 $(n+1)$ 写成阶乘，
+  再利用 $(n+1)!=(n+1)\,n!$，将 $(n+1)$ 写成阶乘，
   \[
     \frac{1}{n+1}=\frac{n!}{(n+1)!},
     \qquad
@@ -449,7 +482,7 @@
   \]
 \end{frame}
 
-\begin{frame}{$a_4$：再乘下一对因子}
+\begin{frame}{系数 $a_4$}
   $j=2$：
   \[
     a_4
@@ -457,25 +490,25 @@
     =-\frac{a_2}{4\cdot\bigl[2(n+2)\bigr]}
     =-\frac{a_2}{2^3\,(n+2)}.
   \]
-  把上一页的 $a_2=-a_0/\bigl[2^2(n+1)\bigr]$ 代进来，
+  将上一页的 $a_2=-a_0/\bigl[2^2(n+1)\bigr]$ 代入，
   \[
     a_4
     =\frac{a_0}{2^2(n+1)\cdot 2^3(n+2)}
     =\frac{a_0}{2^5\,(n+1)(n+2)}
     =\frac{a_0\,n!}{2^4\,2!\,(n+2)!}.
   \]
-  这里 $2^2\cdot 2^3=2^5$，而 $2^4\cdot 2!=2^4\cdot 2=2^5$；$(n+2)!=(n+2)(n+1)\,n!$。
+  其中 $2^2\cdot 2^3=2^5$，且 $2^4\cdot 2!=2^4\cdot 2=2^5$；又 $(n+2)!=(n+2)(n+1)\,n!$。
 \end{frame}
 
 \subsection{第一类贝塞尔函数}
 
-\begin{frame}{偶数项，以及括号里的级数}
-  照这个规律，
+\begin{frame}{偶次级数}
+  由此规律，
   \[
     a_{2m}
     =(-1)^m\frac{a_0\,n!}{2^{2m}\,m!\,(n+m)!}.
   \]
-  把 $x^n$ 提出来，括号里是 $x^2$ 的幂级数：
+  提出 $x^n$，括号内为关于 $x^2$ 的幂级数：
   \[
     y=a_0\,x^n\left[
       1
@@ -484,15 +517,15 @@
       -\cdots
     \right].
   \]
-  求和就是
+  求和得
   \[
     y=a_0\sum_{m=0}^{\infty}(-1)^m
       \frac{n!\,x^{n+2m}}{2^{2m}\,m!\,(n+m)!}.
   \]
 \end{frame}
 
-\begin{frame}{把 $(x/2)^{n+2m}$ 配出来}
-  分母上的 $2^{2m}$ 还差一个 $2^n$，才能并进括号：
+\begin{frame}{第一类贝塞尔函数 $J_n$}
+  分母中的 $2^{2m}$ 尚缺因子 $2^n$ 方可并入：
   \[
     \frac{x^{n+2m}}{2^{2m}}
     =2^n\left(\frac{x}{2}\right)^{n+2m}.
@@ -505,7 +538,7 @@
       \frac{1}{m!\,(n+m)!}
       \left(\frac{x}{2}\right)^{n+2m}.
   \]
-  取 $a_0=1/(2^n n!)$，前面的常数变成 $1$。这个级数定义为 $J_n(x)$：
+  取 $a_0=1/(2^n n!)$，前置常数化为 $1$。由此级数定义 $J_n(x)$：
   \begin{equation*}
     \boxed{\displaystyle
       J_n(x)
@@ -515,37 +548,37 @@
   \end{equation*}
 \end{frame}
 
-\begin{frame}{$n$ 不是整数：还有 $J_{-n}$}
-  $n$ 不是非负整数时，阶乘按伽马函数来读：
+\begin{frame}{非整数阶：$J_{-n}$}
+  当 $n$ 非非负整数时，阶乘以伽马函数解释：
   \[
     (n+m)!=\Gamma(n+m+1).
   \]
-  上面的级数仍然有意义。
+  上述级数仍有意义。
   \vspace{0.3em}
-  再取另一根 $s=-n$，括号前的因子换成 $x^{-n}$，同一套递推给出 $J_{-n}(x)$。两根之差是 $2n$，不是整数，所以 $J_n$ 与 $J_{-n}$ 线性无关。通解是
+  再取另一根 $s=-n$，前置因子改为 $x^{-n}$，同一递推给出 $J_{-n}(x)$。两根之差为 $2n$（非整数），故 $J_n$ 与 $J_{-n}$ 线性无关。通解为
   \[
     y=A\,J_n(x)+B\,J_{-n}(x).
   \]
 \end{frame}
 
-\begin{frame}{整数阶：分母里的 $(j+2-2n)$}
-  $n$ 是正整数时改用 $s=-n$。递推里的 $2n$ 换成 $-2n$，分母变成
+\begin{frame}{整数阶的情形}
+  当 $n$ 为正整数时改取 $s=-n$。递推中的 $2n$ 改为 $-2n$，分母成为
   \[
     a_{j+2}
     =-\frac{a_j}{(j+2)\,(j+2-2n)}.
   \]
-  第二因子在 $j+2=2n$，也就是 $j=2(n-1)$ 时为零。从 $a_0\neq 0$ 推到这一步，分子一般不是零，递推停住。不存在以 $x^{-n}$ 开头、且 $a_0\neq 0$ 的级数解。
+  第二因子在 $j+2=2n$（即 $j=2(n-1)$）时为零。由 $a_0\neq 0$ 递推至该步时分子一般不为零，递推中断。故不存在以 $x^{-n}$ 为首项且 $a_0\neq 0$ 的级数解。
   \vspace{0.25em}
-  $n=0$ 时两根合成重根 $s=0$，同样只有一个幂级数解。根的差是整数时，弗罗贝尼乌斯方法常常只给出一个解。
+  当 $n=0$ 时两根重合为重根 $s=0$，同样仅有一个幂级数解。根之差为整数时，Frobenius 方法往往只给出一个解。
 \end{frame}
 
 % =============================================================
 \section{第二个解}
 
-\subsection{朗斯基行列式}
+\subsection{Wronskian}
 
-\begin{frame}{行列式}
-  两个解 $y_1$、$y_2$ 的朗斯基行列式是
+\begin{frame}{Wronskian}
+  两解 $y_1$、$y_2$ 的 Wronskian 定义为
   \begin{equation*}
     \Delta(x)
     =y_1 y_2'-y_2 y_1'
@@ -553,45 +586,45 @@
       y_1 & y_2 \\ y_1' & y_2'
     \end{vmatrix}.
   \end{equation*}
-  $\Delta\not\equiv 0$ 表示两列不成比例，也就是 $y_2$ 不是 $y_1$ 的常数倍，两个解线性无关。
+  $\Delta\not\equiv 0$ 表示两列不成比例，亦即 $y_2$ 非 $y_1$ 的常数倍，两解线性无关。
   \vspace{0.25em}
-  已经有一个解 $y_1$ 时，第二个解可以从 $\Delta$ 的一阶方程积出来。
+  已知一解 $y_1$ 时，第二个解可由 $\Delta$ 所满足的一阶方程积分得到。
 \end{frame}
 
-\begin{frame}{相减以后只剩 $\Delta'+p\Delta$}
-  两个解都满足 $y''+py'+qy=0$。用 $y_1$ 乘 $y_2$ 的方程，用 $y_2$ 乘 $y_1$ 的方程，再相减。含 $q$ 的项是
+\begin{frame}{Abel 方程}
+  两解均满足 $y''+py'+qy=0$。以 $y_1$ 乘 $y_2$ 的方程，以 $y_2$ 乘 $y_1$ 的方程，再相减。含 $q$ 的项为
   \[
     y_1\cdot(q y_2)-y_2\cdot(q y_1)=0,
   \]
-  剩下
+  余下
   \[
     \bigl(y_1 y_2''-y_2 y_1''\bigr)
     +p\,\bigl(y_1 y_2'-y_2 y_1'\bigr)=0.
   \]
-  第二个括号就是 $\Delta$。第一个括号是 $\Delta'$：按乘积法则，
+  第二括号即为 $\Delta$，第一括号为 $\Delta'$：由乘积法则，
   \begin{align*}
     \frac{\mathrm{d}}{\mathrm{d}x}\bigl(y_1 y_2'-y_2 y_1'\bigr)
     &=\bigl(y_1' y_2'+y_1 y_2''\bigr)
      -\bigl(y_2' y_1'+y_2 y_1''\bigr)\\
     &=y_1 y_2''-y_2 y_1''.
   \end{align*}
-  于是 $\Delta'+p\,\Delta=0$。
+  故 $\Delta'+p\,\Delta=0$。
 \end{frame}
 
-\begin{frame}{由一个解写出另一个}
-  分离变量，$\mathrm{d}\Delta/\Delta=-p\,\mathrm{d}x$。积分得到\textbf{阿贝尔公式}（Abel formula）
+\begin{frame}{由 $y_1$ 构造 $y_2$}
+  分离变量得 $\mathrm{d}\Delta/\Delta=-p\,\mathrm{d}x$。积分得\textbf{Abel 公式}
   \begin{equation*}
     \boxed{\displaystyle
       \Delta(x)
       =\Delta_0\exp\Bigl(-\int^{x}p(t)\,\mathrm{d}t\Bigr).}
   \end{equation*}
-  再把 $\Delta$ 除以 $y_1^2$。因为
+  再将 $\Delta$ 除以 $y_1^2$。由于
   \[
     \frac{\mathrm{d}}{\mathrm{d}x}\Bigl(\frac{y_2}{y_1}\Bigr)
     =\frac{y_1 y_2'-y_2 y_1'}{y_1^2}
     =\frac{\Delta}{y_1^2},
   \]
-  两边积分得到
+  两边积分得
   \begin{equation*}
     \boxed{\displaystyle
       y_2(x)
@@ -601,8 +634,8 @@
 
 \subsection{对数什么时候出现}
 
-\begin{frame}{余弦积出正弦}
-  谐振子的 $p=0$，所以 $\Delta$ 是常数。取 $y_1=\cos(\omega x)$，$y_1'=-\omega\sin(\omega x)$。若 $y_2=\sin(\omega x)$，则 $y_2'=\omega\cos(\omega x)$，
+\begin{frame}{例：谐振子}
+  谐振子有 $p=0$，故 $\Delta$ 为常数。取 $y_1=\cos(\omega x)$，$y_1'=-\omega\sin(\omega x)$。若 $y_2=\sin(\omega x)$，则 $y_2'=\omega\cos(\omega x)$，
   \begin{align*}
     \Delta
     &=\cos(\omega x)\cdot\bigl[\omega\cos(\omega x)\bigr]
@@ -610,22 +643,22 @@
     &=\omega\bigl[\cos^2(\omega x)+\sin^2(\omega x)\bigr]
      =\omega.
   \end{align*}
-  取 $\Delta_0=\omega$。积分
+  取 $\Delta_0=\omega$。积分得
   \[
     y_2
     =\cos(\omega x)\int\frac{\omega}{\bigl[\cos(\omega x)\bigr]^2}\,\mathrm{d}x
     =\cos(\omega x)\cdot\tan(\omega x)
     =\sin(\omega x).
   \]
-  $p=0$，被积函数里没有 $1/x$，积分不产生对数。
+  因 $p=0$，被积函数中无 $1/x$，积分不产生对数。
 \end{frame}
 
-\begin{frame}{贝塞尔方程：被积函数的括号}
-  贝塞尔方程 $p=1/x$，所以 $\Delta=\Delta_0/x$，
+\begin{frame}{例：贝塞尔方程}
+  贝塞尔方程中 $p=1/x$，故 $\Delta=\Delta_0/x$，
   \[
     y_2=y_1\int\frac{\mathrm{d}x}{x\,\bigl[y_1(x)\bigr]^2}.
   \]
-  整数 $n\geq 0$ 时，$y_1=J_n(x)=x^n\bigl(c_0+c_2 x^2+\cdots\bigr)$，$c_0\neq 0$。分母是
+  当整数 $n\geq 0$ 时，$y_1=J_n(x)=x^n\bigl(c_0+c_2 x^2+\cdots\bigr)$，$c_0\neq 0$。分母为
   \[
     x\cdot\Bigl[x^n\bigl(c_0+c_2 x^2+\cdots\bigr)\Bigr]^2
     =x^{2n+1}\bigl(c_0+\cdots\bigr)^2,
@@ -635,41 +668,32 @@
     \frac{1}{x\,y_1^2}
     =x^{-2n-1}\bigl(e_0+e_2 x^2+e_4 x^4+\cdots\bigr).
   \]
-  括号里的幂都是偶数。
+  括号内各幂均为偶数。
 \end{frame}
 
-\begin{frame}{哪一项积出对数}
-  把括号逐项乘上 $x^{-2n-1}$。第 $k$ 个偶数幂 $x^{2k}$ 的总指数是
+\begin{frame}{对数项}
+  将括号各项乘以 $x^{-2n-1}$。第 $k$ 个偶次幂 $x^{2k}$ 的总指数为
   \[
     (-2n-1)+2k.
   \]
-  它等于 $-1$ 的条件是 $2k=2n$，即 $k=n$。这一项的系数一般不是零，积分给出 $\ln|x|$，再乘上 $y_1$。
+  该指数等于 $-1$ 当且仅当 $2k=2n$，即 $k=n$。该项系数一般不为零，积分给出 $\ln|x|$，再乘以 $y_1$。
   \vspace{0.3em}
-  根的差为整数时，第二个解的一般形状是
+  当根之差为整数时，第二个解的一般形式为
   \[
     y_2
     =A\,y_1\ln|x-x_0|
     +\sum_{k=0}^{\infty}b_k(x-x_0)^{s_2+k}.
   \]
-  $A=0$ 时对数不出现。谐振子两根相差 $1$，第二个解是正弦，$A=0$。整数阶贝塞尔方程上 $A\neq 0$。
+  当 $A=0$ 时对数项不出现。谐振子两根相差 $1$，第二解为正弦，$A=0$；整数阶贝塞尔方程则有 $A\neq 0$。
 \end{frame}
 
-\begin{frame}{这一讲的公式}
-  正则奇点：$\bigl[(x-x_0)p\bigr]$ 与 $\bigl[(x-x_0)^2 q\bigr]$ 有限。
-  \vspace{0.25em}
-  级数先写成 $x^s\bigl(a_0+a_1 x+\cdots\bigr)$，$a_0\neq 0$，最低次决定 $s$。谐振子给出 $\cos(\omega x)$ 与 $\sin(\omega x)$。贝塞尔方程给出
-  \[
-    J_n(x)
-    =\sum_{m=0}^{\infty}(-1)^m
-      \frac{1}{m!\,(n+m)!}
-      \left(\frac{x}{2}\right)^{n+2m}.
-  \]
-  只得到一个级数解时，
-  \[
-    y_2=y_1\int\frac{\Delta}{y_1^2}\,\mathrm{d}x,
-    \qquad
-    \Delta=\Delta_0\exp\Bigl(-\int p\,\mathrm{d}x\Bigr).
-  \]
+\begin{frame}{本讲小结}
+  \begin{itemize}
+    \item 奇点由 $p$、$q$ 及 $(x-x_0)p$、$(x-x_0)^2 q$ 判别。
+    \item 级数解统一用 Frobenius：$y=(x-x_0)^s\sum a_j(x-x_0)^j$，判别方程定 $s$。常点退化为普通幂级数。
+    \item 例：谐振子 $\to\cos$、$\sin$；贝塞尔 $\to J_n$。
+    \item 仅得一个级数解时，由 Wronskian / Abel 公式构造 $y_2$。
+  \end{itemize}
 \end{frame}
 
 \end{document}
