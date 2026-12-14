@@ -73,56 +73,129 @@
   内部 $\rho<a$ 丢掉 $\ln\rho$ 和 $\rho^{-m}$，只留非负幂，圆心才有限。
 \end{frame}
 
-\section{导体圆柱}
+% =============================================================
+\section{圆形域上的定解问题}
 
-\begin{frame}{均匀电场}
+\begin{frame}{均匀外电场中的接地导体圆柱}
   \begin{columns}[c]
-    \begin{column}{0.50\textwidth}
-      半径 $a$ 的无限长导体圆柱，轴为 $z$，均匀电场 $\mathbf{E}_0$ 沿 $x$。导体以外 $\nabla^2 V=0$，柱面电位取为零，即 $V(a,\phi)=0$。
-      \vspace{0.45em}
-      远处 $V\sim -E_0 x=-E_0\rho\cos\phi$。单位长度电荷 $q_0$ 再贡献一项对数。
+    \begin{column}{0.52\textwidth}
+      半径为 $b$ 的“无限长”接地导体圆柱，置于垂直于柱轴的均匀外电场 $\mathbf{E}_0$ 中，求柱外电势分布。
+      \vspace{0.35em}
+      取柱轴为 $z$ 轴，$x$ 轴沿 $\mathbf{E}_0$ 方向。圆柱无限长，电势与 $z$ 无关，三维问题降为平面极坐标 $(\rho,\phi)$ 上的二维问题 $u(\rho,\phi)$。
+      \vspace{0.35em}
+      导体接地故内部电势为零；柱外无自由电荷，满足拉普拉斯方程。
     \end{column}
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.45\textwidth}
       \centering
-      \scalebox{0.72}{\input{tikz/cylinder_field.tex}}
+      \scalebox{0.78}{\input{tikz/cylinder_field.tex}}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}{柱面把幂次配成对}
-  $V(a,\phi)=0$ 对每个傅里叶系数成立，
-  \[
-    C_0=-D_0\ln a,
-    \qquad
-    C_m=-a^{2m}A_m,
-    \qquad
-    D_m=-a^{2m}B_m.
-  \]
-  远场最高只到 $\rho$ 的一次，所以 $m\geq 2$ 的系数全是零。远场没有 $\sin\phi$，故 $B_1=D_1=0$。
-  \vspace{0.3em}
-  余弦一次项配上 $-E_0\rho\cos\phi$，因此 $A_1=-E_0$，$C_1=E_0 a^2$。对数项 $D_0=-q_0/(2\pi\varepsilon_0)$。
+\begin{frame}{建立定解问题}
+  远处的均匀外场给出势 $-E_0 x=-E_0\rho\cos\phi$，柱面感应电荷在无穷远贡献为零。此外，$(\rho,\phi)$ 与 $(\rho,\phi+2\pi)$ 是同一点，电势单值给出周期性条件：
+  \begin{equation*}
+    \left\{
+    \begin{aligned}
+      u_{\rho\rho}+\frac{1}{\rho}u_\rho+\frac{1}{\rho^2}u_{\phi\phi}&=0,
+        && b<\rho<\infty,\\
+      u(b,\phi)&=0, && \text{（柱面接地）}\\
+      \lim_{\rho\to\infty}u(\rho,\phi)&=-E_0\rho\cos\phi\big|_{\rho\to\infty},
+        && \text{（远场渐近）}\\
+      u(\rho,\phi+2\pi)&=u(\rho,\phi). && \text{（单值周期）}
+    \end{aligned}
+    \right.
+  \end{equation*}
+  下面按分离变量法的六个基本步骤完整求解。
 \end{frame}
 
-\begin{frame}{柱外的势}
+\begin{frame}{步骤 1：分离变量}
+  令 $u(\rho,\phi)=R(\rho)\Phi(\phi)$，代入二维拉普拉斯方程并乘以 $\rho^2/(R\Phi)$：
+  \begin{equation*}
+    \rho^2\frac{R''(\rho)}{R(\rho)}+\rho\frac{R'(\rho)}{R(\rho)}
+    =-\frac{\Phi''(\phi)}{\Phi(\phi)}=\nu^2.
+  \end{equation*}
+  分离出两个常微分方程：
+  \begin{equation*}
+    \Phi''+\nu^2\Phi=0,\qquad
+    \rho^2 R''+\rho R'-\nu^2 R=0.
+  \end{equation*}
+  将乘积解代入周期性条件，略去平庸解 $R\equiv 0$，得
+  \[
+    \Phi(\phi+2\pi)=\Phi(\phi).
+  \]
+  角向方程与周期条件一起构成一个本征值问题。
+\end{frame}
+
+\begin{frame}{步骤 2：求解角向本征值问题}
+  对常数 $\nu^2$ 分三种情况讨论：
+  \begin{enumerate}
+    \item \textbf{$\nu=0$}：通解 $\Phi(\phi)=B_0\phi+A_0$。周期条件迫使 $B_0=0$，留下常数解 $\Phi_0(\phi)=A_0$。
+    \item \textbf{$\nu^2>0$}：通解 $\Phi(\phi)=A_\nu\cos\nu\phi+B_\nu\sin\nu\phi$。由周期为 $2\pi$ 须 $\nu$ 取整数；负整数解线性相关，故取 $\nu=n=1,2,\ldots$。
+    \item \textbf{$\nu^2<0$}：令 $\nu^2=-\sigma^2$，通解 $A e^{\sigma\phi}+B e^{-\sigma\phi}$ 不是周期函数，只有零解。
+  \end{enumerate}
+  \vspace{0.25em}
+  因此本征值与本征函数为
+  \begin{equation*}
+    \nu=n,\qquad
+    \Phi_n(\phi)=A_n\cos n\phi+B_n\sin n\phi,
+    \qquad n=0,1,2,\ldots.
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{步骤 3：径向欧拉方程与内边界配对}
+  柱面条件 $u(b,\phi)=0$ 给出 $R(b)=0$；但在 $\rho\to\infty$ 处不是齐次条件，所以径向不构成本征值问题，直接把 $\nu=n$ 代入欧拉方程：
+  \[
+    \rho^2 R''+\rho R'-n^2 R=0.
+  \]
+  令 $\xi=\ln\rho$、$\mathcal{R}(\xi)=R(\rho)$，化为 $\mathcal{R}''(\xi)-n^2\mathcal{R}(\xi)=0$，通解为
+  \[
+    R_n(\rho)=
+    \begin{cases}
+      C_0+D_0\ln\rho, & n=0,\\
+      C_n\rho^n+D_n\rho^{-n}, & n=1,2,\ldots.
+    \end{cases}
+  \]
+  代入 $R_n(b)=0$ 得 $C_0=-D_0\ln b$ 与 $D_n=-C_n b^{2n}$，于是
+  \[
+    R_0(\rho)=D_0\ln\frac{\rho}{b},\qquad
+    R_n(\rho)=C_n\Bigl(\rho^n-\frac{b^{2n}}{\rho^n}\Bigr)\quad(n\ge 1).
+  \]
+\end{frame}
+
+\begin{frame}{步骤 4--5：线性叠加与远场定系数}
+  将满足方程、接地边界和周期条件的特解线性叠加（合并常数因子）：
+  \begin{equation*}
+    u(\rho,\phi)
+    =D_0\ln\frac{\rho}{b}
+    +\sum_{n=1}^{\infty}(A_n\cos n\phi+B_n\sin n\phi)
+     \Bigl(\rho^n-\frac{b^{2n}}{\rho^n}\Bigr).
+  \end{equation*}
+  令 $\rho\to\infty$，与远场条件 $-E_0\rho\cos\phi$ 比较 $\phi$ 的傅里叶级数系数：
+  \begin{itemize}
+    \item $n\ge 2$ 时 $\rho^n$ 增长比 $\rho$ 快，故 $A_n=B_n=0$；
+    \item 无 $\ln\rho$ 项与 $\sin\phi$ 项，故 $D_0=0$、$B_1=0$；
+    \item 匹配 $\cos\phi$ 项得 $A_1=-E_0$。
+  \end{itemize}
+  代回叠加式，得定解问题的唯一解：
   \begin{equation*}
     \boxed{\displaystyle
-      V(\rho,\phi)
-      =\frac{q_0}{2\pi\varepsilon_0}\ln\frac{a}{\rho}
-       -E_0\Bigl(\rho-\frac{a^2}{\rho}\Bigr)\cos\phi.}
+      u(\rho,\phi)=-E_0\rho\cos\phi+\frac{E_0 b^2}{\rho}\cos\phi.}
   \end{equation*}
-  中性时 $q_0=0$。在 $\rho=a$ 上括号为零，导体保持零势。$\rho\to\infty$ 时修正项消失，势回到均匀场。
 \end{frame}
 
-\begin{frame}{表面场增强到 $2E_0$}
-  中性圆柱，
-  \[
-    E_{\rho}=-\partial_{\rho}V
-    =E_0\Bigl(1+\frac{a^2}{\rho^2}\Bigr)\cos\phi.
-  \]
-  $\rho=a$ 时 $E_{\rho}=2E_0\cos\phi$。$\phi=0$ 和 $\phi=\pi$ 两点，法向场的大小是无穷远电场的两倍，电击穿先从这里开始。
-  \vspace{0.35em}
-  $\phi=\pm\pi/2$ 时 $\cos\phi=0$。中性圆柱在这两条射线上的势等于导体的势。
+\begin{frame}{步骤 6：物理意义与核对}
+  解由两部分叠加而成：
+  \begin{itemize}
+    \item $u_1=-E_0\rho\cos\phi=-E_0 x$：未置入圆柱时的均匀外电场电势；
+    \item $u_2=\dfrac{E_0 b^2}{\rho}\cos\phi$：柱面上感应电荷激发的二维偶极附加电势。
+  \end{itemize}
+  \vspace{0.3em}
+  \textbf{边界核对}：$\rho=b$ 时两项抵消，$u(b,\phi)=0$；$\rho\to\infty$ 时 $u_2\to 0$，回到外场。
+  \vspace{0.3em}
+  \textbf{表面场强}：$E_\rho=-\partial_\rho u=E_0(1+b^2/\rho^2)\cos\phi$，在 $\rho=b,\;\phi=0,\pi$ 处达到 $2E_0$（与数学物理方程一章里的圆柱例子一致；若圆柱另带线电荷 $q_0$，则保留 $D_0$ 项给出对数势）。
 \end{frame}
+
 
 \section{圆内边值}
 

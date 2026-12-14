@@ -13,13 +13,13 @@
 \end{frame}
 
 \begin{frame}{本讲提纲}
-  二阶线性常微分方程往往不具有初等函数形式的通解。先按奇点分类；级数解统一用 Frobenius 方法，常点与正则奇点各配一例；若仅得一个级数解，则借助 Wronskian 求第二个解。
+  二阶线性常微分方程往往没有初等函数形式的通解。先判别奇点，再按同一套四步构造级数解：设级数、代入、判别方程、递推。常点与正则奇点各计算一次；只得到一个级数解时，用 Wronskian 求第二个解。
   \vspace{0.25em}
   \begin{enumerate}
-    \item 奇点判别：常点 / 正则 / 非正则；无穷远；奇点一览。
-    \item Frobenius 方法（一般步骤）。
-    \item 常点例：谐振子；正则奇点例：贝塞尔方程的 $J_n(x)$。
-    \item 第二个解：Wronskian 及对数项。
+    \item 奇点判别：常点、正则奇点、非正则奇点；无穷远点；奇点一览。
+    \item 先按这四步计算谐振子（常点）。
+    \item 再以贝塞尔方程（正则奇点）计算一次；写出通解形式，并说明非正则奇点上级数代入如何失败。
+    \item 第二个解：Wronskian 与对数项。
   \end{enumerate}
 \end{frame}
 
@@ -174,15 +174,38 @@
 \subsection{无穷远}
 
 \begin{frame}{无穷远点}
-  令 $x=1/z$，并记 $w(z)=y(1/z)$。由链式法则，
-  \begin{align*}
+  令 $x=1/z$，并记 $w(z)=y(1/z)$。此时 $x\to\infty$ 对应 $z\to 0$。先求内层导数：
+  \[
+    \frac{\mathrm{d}z}{\mathrm{d}x}
+    =\frac{\mathrm{d}}{\mathrm{d}x}\bigl(x^{-1}\bigr)
+    =-x^{-2}
+    =-z^2.
+  \]
+  对 $y=w(z)$ 用链式法则，
+  \[
     \frac{\mathrm{d}y}{\mathrm{d}x}
-    &=-z^2\Bigl(\frac{\mathrm{d}w}{\mathrm{d}z}\Bigr),\\[0.25em]
+    =\frac{\mathrm{d}w}{\mathrm{d}z}\cdot\frac{\mathrm{d}z}{\mathrm{d}x}
+    =-z^2 w',\qquad
+    w'=\frac{\mathrm{d}w}{\mathrm{d}z}.
+  \]
+\end{frame}
+
+\begin{frame}{无穷远：二阶导数}
+  再对 $y'=-z^2 w'$ 求导。此时 $z$ 与 $w'$ 都随 $x$ 变化，
+  \begin{align*}
     \frac{\mathrm{d}^2 y}{\mathrm{d}x^2}
-    &=z^4\Bigl(\frac{\mathrm{d}^2 w}{\mathrm{d}z^2}\Bigr)
-     +2z^3\Bigl(\frac{\mathrm{d}w}{\mathrm{d}z}\Bigr).
+    &=\frac{\mathrm{d}}{\mathrm{d}x}\bigl(-z^2 w'\bigr)
+     =-\Biggl(
+        2z\frac{\mathrm{d}z}{\mathrm{d}x}\,w'
+        +z^2\frac{\mathrm{d}w'}{\mathrm{d}x}
+      \Biggr)\\[0.25em]
+    &=-\Bigl(
+        2z\cdot(-z^2)\,w'
+        +z^2\cdot(w''\cdot(-z^2))
+      \Bigr)
+     =2z^3 w'+z^4 w''.
   \end{align*}
-  代回原方程得关于 $w$ 的二阶线性方程。再以 $\bigl[z\,p(z)\bigr]$ 与 $\bigl[z^2 q(z)\bigr]$ 判断 $z=0$；该点的类型即为原方程在无穷远的类型。
+  故 $y'=-z^2 w'$，$y''=z^4 w''+2z^3 w'$。代回原方程得关于 $w$ 的二阶线性方程，再以 $\bigl[z\,p(z)\bigr]$ 与 $\bigl[z^2 q(z)\bigr]$ 判断 $z=0$；该点的类型即为原方程在无穷远的类型。
 \end{frame}
 
 \begin{frame}{例：贝塞尔方程的无穷远}
@@ -202,7 +225,7 @@
     (x^2-n^2)y
     &=\bigl(z^{-2}-n^2\bigr)w.
   \end{align*}
-  三者相加并化简（$2z w'-z w'=z w'$），得
+  三者相加，化简得
   \[
     z^2 w''+z w'+\bigl(z^{-2}-n^2\bigr)w=0.
   \]
@@ -232,7 +255,17 @@
   \]
   前者在 $z=0$ 有限；后者仍发散。故 $z=0$ 为非正则奇点，亦即原方程在\textbf{无穷远为非正则奇点}。
   \vspace{0.25em}
-  对比：原点 $x=0$ 为正则奇点；有限平面上其余点均为常点。
+  贝塞尔方程各点类型对比：
+  \vspace{0.2em}
+  \begin{center}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular}{lc}
+    点 & 类型 \\ \hline
+    $x=0$ & 正则奇点 \\
+    $x\neq 0$ 的有限点 & 常点 \\
+    $\infty$ & 非正则奇点
+  \end{tabular}
+  \end{center}
 \end{frame}
 
 \begin{frame}{非正则奇点如何求级数解？}
@@ -250,7 +283,7 @@
     \cos\Bigl(x-\frac{n\pi}{2}-\frac{\pi}{4}\Bigr),
     \qquad x\to+\infty.
   \]
-  本讲级数解法只针对\textbf{常点}与\textbf{正则奇点}。
+  本讲的级数解法只用于\textbf{常点}与\textbf{正则奇点}。非正则奇点上代入如何失败，在两个例子之后用四个方程说明。
 \end{frame}
 
 \subsection{奇点一览}
@@ -302,138 +335,199 @@
 % =============================================================
 \section{Frobenius 方法}
 
-\subsection{一般步骤}
+\subsection{步骤}
 
-\begin{frame}{Frobenius 级数}
-  在 $x_0$ 附近统一设
-  \begin{equation*}
-    y(x)
-    =(x-x_0)^s\bigl(a_0+a_1(x-x_0)+a_2(x-x_0)^2+\cdots\bigr)
-    =\sum_{j=0}^{\infty}a_j(x-x_0)^{s+j},
-    \qquad a_0\neq 0.
-  \end{equation*}
-  此即\textbf{Frobenius 方法}。$s$ 待定，不必为整数；$a_0\neq 0$ 将最低幂次固定为 $s$。
-  \vspace{0.2em}
-  常点与正则奇点均用同一 ansatz；差别仅在于判别方程的根与递推能否给出两个独立级数解。
+\begin{frame}{四步}
+  对齐次方程 $y''+P(x)\,y'+Q(x)\,y=0$，在 $x=0$ 附近求级数解。通解是两个线性无关解的线性组合。下面两个例子都按这四步计算；适用条件在例子之后归纳。
+  \vspace{0.3em}
+  \begin{enumerate}
+    \item 设 $y=\sum_{j=0}^{\infty}a_j x^{s+j}$，$a_0\neq 0$，$s$ 待定。
+    \item 代入方程，令每一个幂次的系数为零。
+    \item 最低幂次给出\textbf{判别方程}，由此确定 $s$。
+    \item 较高的幂次给出递推关系，由 $a_0$ 确定其余系数。对每个根分别递推一次。
+  \end{enumerate}
 \end{frame}
 
-\begin{frame}{求导公式}
-  取 $x_0=0$ 以简化记号。逐项求导得
+\begin{frame}{步骤 1：待定级数}
+  \[
+    y(x)
+    =x^s\bigl(a_0+a_1 x+a_2 x^2+\cdots\bigr)
+    =\sum_{j=0}^{\infty}a_j x^{s+j},
+    \qquad a_0\neq 0.
+  \]
+  $s$ 与各个 $a_j$ 都待定，$s$ 不必是整数。$a_0\neq 0$ 表示 $x^s$ 是级数中幂次最低的非零项。
+\end{frame}
+
+\begin{frame}{逐项求导}
+  对单独一项，
+  \[
+    \frac{\mathrm{d}}{\mathrm{d}x}\bigl(a_j x^{s+j}\bigr)
+    =a_j\,(s+j)\,x^{s+j-1}.
+  \]
+  再求导一次：幂次降低 $1$，并乘以因子 $(s+j-1)$：
+  \[
+    \frac{\mathrm{d}^2}{\mathrm{d}x^2}\bigl(a_j x^{s+j}\bigr)
+    =a_j\,(s+j)(s+j-1)\,x^{s+j-2}.
+  \]
+  对 $j$ 求和，
   \begin{align*}
     y'&=\sum_{j=0}^{\infty}a_j\,(s+j)\,x^{s+j-1},\\
     y''&=\sum_{j=0}^{\infty}a_j\,(s+j)(s+j-1)\,x^{s+j-2}.
   \end{align*}
-  代回微分方程后，左端为关于 $x$ 的广义幂级数；令每一幂次的系数为零。
 \end{frame}
 
-\begin{frame}{判别方程}
-  最低次项仅含 $a_0$ 与 $s$，由此得到关于 $s$ 的二次代数方程，称为\textbf{判别方程}（indicial equation）。
-  \vspace{0.25em}
-  设两根为 $s_1$、$s_2$（不妨 $s_1\geq s_2$）。较大根 $s_1$ 总对应一个形如 $x^{s_1}\sum a_j x^j$ 的级数解。更高次项再由递推确定各 $a_j$。
-\end{frame}
+\subsection{第一例：谐振子}
 
-\begin{frame}{两根之差}
-  \begin{itemize}
-    \item 若 $s_1-s_2$ \textbf{不是}非负整数，则 $s_2$ 亦给出第二个级数解，通解为二者的线性组合。
-    \item 若 $s_1-s_2$ 为非负整数（含重根），则较小根往往不能给出独立的纯幂级数解；第二个解一般需含对数项，可用 Wronskian 构造。
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{常点作为特例}
-  若 $x_0$ 为常点，则两解在该点解析，Frobenius 级数退化为普通幂级数（$s$ 为非负整数，或等价地取 $s=0$ 且保留 $a_0$、$a_1$ 两个任意常数）。
-  \vspace{0.25em}
-  收敛半径至少达到距 $x_0$ 最近的奇点。展开中心可取任意常点：将 $x$ 换成 $(x-x_0)$ 即可。
-\end{frame}
-
-% =============================================================
-\section{常点例：谐振子}
-
-\begin{frame}{例：谐振子}
+\begin{frame}{步骤 2：代入}
+  谐振子
   \[
-    y''+\omega^2 y=0.
+    y''+\omega^2 y=0
   \]
-  此处 $p=0$、$q=\omega^2$，原点为常点。仍用 Frobenius 级数 $y=\sum_{j=0}^{\infty}a_j x^{s+j}$。代入得
+  的原点是常点：$P=0$，$Q=\omega^2$。它的解是 $\sin(\omega x)$ 与 $\cos(\omega x)$。下面按这四步用级数重新推导。代入后得
   \[
     \sum_{j=0}^{\infty}a_j\,(s+j)(s+j-1)\,x^{s+j-2}
     +\omega^2\sum_{j=0}^{\infty}a_j x^{s+j}=0.
   \]
-  第二组和式最低次为 $x^s$，比第一组的 $x^{s-2}$ 高两阶。最低次项仅来自 $j=0$：
-  \[
-    a_0\cdot s(s-1)=0.
-  \]
-  由 $a_0\neq 0$ 得 $s=0$ 或 $s=1$。
+  幂级数恒为零，所以各幂次的系数都是零。
 \end{frame}
 
-\begin{frame}{谐振子：$a_1$ 与递推}
-  $x^{s-1}$ 对应 $j=1$：$a_1\,s(s+1)=0$。
-  \begin{itemize}
-    \item $s=1$：须 $a_1=0$；
-    \item $s=0$：$a_1$ 可任意。
-  \end{itemize}
-  更高次给出
+\begin{frame}{两个级数的最低幂}
+  第一个级数来自 $y''$。$j=0$ 时幂次为 $x^{s+0-2}=x^{s-2}$，$j=1$ 时为 $x^{s-1}$。
+  \vspace{0.25em}
+  第二个级数来自 $\omega^2 y$。$j=0$ 时幂次为 $x^{s}$，比 $x^{s-2}$ 高出 $2$。
+  \vspace{0.25em}
+  因此 $x^{s-2}$ 与 $x^{s-1}$ 只出现在第一个级数中。从 $x^{s}$ 起，两个级数才含有相同的幂次。
+\end{frame}
+
+\begin{frame}{步骤 3：判别方程}
+  最低幂是 $x^{s-2}$。$P$、$Q$ 不含负幂，这一项只来自 $y''$ 中 $j=0$ 的项：
+  \[
+    a_0\,s(s-1)=0.
+  \]
+  由 $a_0\neq 0$ 得
+  \[
+    s(s-1)=0.
+  \]
+  由最低幂得到的方程称为\textbf{判别方程}（indicial equation）。两个根是 $s=0$ 与 $s=1$，对应的级数分别从 $x^0$ 与 $x^1$ 开始。
+\end{frame}
+
+\begin{frame}{步骤 4：递推}
+  比最低幂高一次的 $x^{s-1}$ 仍然只来自 $y''$，对应该级数中 $j=1$ 的项：
+  \[
+    a_1\,(s+1)\,s=0.
+  \]
+  若 $s=1$，则 $(s+1)s=2\neq 0$，必须取 $a_1=0$。若 $s=0$，则因子 $(s+1)s$ 为零，$a_1$ 可以任取。
+\end{frame}
+
+\begin{frame}{幂次 $x^{s+j}$ 的系数}
+  在 $y''$ 的级数中，下标为 $j+2$ 的项，其幂次为
+  \[
+    x^{s+(j+2)-2}=x^{s+j},
+  \]
+  系数为 $a_{j+2}\,(s+j+2)(s+j+1)$。$\omega^2 y$ 中下标为 $j$ 的项是 $\omega^2 a_j x^{s+j}$。两项之和为零：
+  \[
+    a_{j+2}\,(s+j+2)(s+j+1)+\omega^2 a_j=0,
+    \qquad j\geq 0.
+  \]
+  解出
   \begin{equation*}
     \boxed{\displaystyle
       a_{j+2}
-      =-\frac{\omega^2}{(s+j+2)(s+j+1)}\,a_j,
-      \qquad j\geq 0.}
+      =-\frac{\omega^2}{(s+j+2)(s+j+1)}\,a_j.}
   \end{equation*}
-  偶次链由 $a_0$ 决定，奇次链由 $a_1$ 决定。下文取 $a_1=0$，以分开两支解。
+  下标每步增加 $2$。偶数下标的系数由 $a_0$ 确定，奇数下标的系数由 $a_1$ 确定。下面令 $a_1=0$，于是奇数下标的系数都是零。
 \end{frame}
 
-\begin{frame}{$s=0$：余弦解}
-  递推化为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+2)(j+1)\bigr]$，故
-  \[
-    a_2=-\frac{\omega^2}{2!}\,a_0,\quad
-    a_4=\frac{\omega^4}{4!}\,a_0,\quad
-    a_6=-\frac{\omega^6}{6!}\,a_0,
-  \]
-  一般项 $a_{2m}=(-1)^m\omega^{2m}a_0/(2m)!$。代回 $y=\sum a_{2m}x^{2m}$，
+\begin{frame}{$s=0$：偶次，余弦}
+  代入 $s=0$，递推关系为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+2)(j+1)\bigr]$。先计算 $a_2$ 与 $a_4$：
+  \begin{align*}
+    a_2&=-\frac{\omega^2}{2\cdot 1}\,a_0
+        =-\frac{\omega^2}{2!}\,a_0,\\
+    a_4&=-\frac{\omega^2}{4\cdot 3}\,a_2
+        =\frac{\omega^4}{4\cdot 3\cdot 2\cdot 1}\,a_0
+        =\frac{\omega^4}{4!}\,a_0.
+  \end{align*}
+  一般项为 $a_{2m}=(-1)^m\omega^{2m}a_0/(2m)!$。这个解只含偶数次幂：
   \[
     y=a_0\sum_{m=0}^{\infty}(-1)^m\frac{(\omega x)^{2m}}{(2m)!}
     =a_0\cos(\omega x).
   \]
 \end{frame}
 
-\begin{frame}{$s=1$：正弦解}
-  此时 $a_1=0$，递推为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+3)(j+2)\bigr]$。级数自 $x^1$ 起：
+\begin{frame}{$s=1$：奇次，正弦}
+  此时 $a_1=0$，递推关系为 $a_{j+2}=-\omega^2 a_j\big/\bigl[(j+3)(j+2)\bigr]$。与 $s=0$ 相同，先算 $a_2$，再算 $a_4$：
   \[
-    y=a_0\,x\left[
+    a_2=-\frac{\omega^2}{3\cdot 2}\,a_0=-\frac{\omega^2}{3!}\,a_0,\qquad
+    a_4=\frac{\omega^4}{5!}\,a_0.
+  \]
+  级数从 $x^1$ 开始。由 $x\,(\omega x)^{2m}=(\omega x)^{2m+1}/\omega$，
+  \begin{align*}
+    y
+    &=a_0\,x\left[
       1-\frac{(\omega x)^2}{3!}
        +\frac{(\omega x)^4}{5!}
        -\cdots
-    \right].
-  \]
-  提出因子 $a_0/\omega$，括号内化为 $\sin$ 的泰勒级数：
-  \[
-    y=\frac{a_0}{\omega}\sum_{m=0}^{\infty}(-1)^m\frac{(\omega x)^{2m+1}}{(2m+1)!}
+    \right]\\
+    &=\frac{a_0}{\omega}\left[
+      (\omega x)-\frac{(\omega x)^3}{3!}
+       +\frac{(\omega x)^5}{5!}
+       -\cdots
+    \right]
     =\frac{a_0}{\omega}\sin(\omega x).
-  \]
-  通解为 $A\cos(\omega x)+B\sin(\omega x)$。
+  \end{align*}
+  两个根都给出级数解。通解为 $A\cos(\omega x)+B\sin(\omega x)$。
+  \vspace{0.2em}
+  $s=0$ 给出偶函数，$s=1$ 给出奇函数。将 $x$ 换成 $-x$ 后，算符 $\mathrm{d}^2/\mathrm{d}x^2+\omega^2$ 保持不变，因此可以取一个偶解和一个奇解。
+\end{frame}
+
+\begin{frame}{检验与收敛}
+  上面的四步就是 \textbf{Frobenius 方法}。谐振子的两个根都给出了级数解。下面两点对两个例子都适用。
+  \begin{enumerate}
+    \item 把得到的级数代回原方程。若方程成立，则该级数是解。
+    \item 还须检查级数是否收敛。级数可以在形式上满足方程，但在所讨论的区间上不一定收敛。勒让德方程的级数解即是一例。
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{展开中心 $x_0$}
+  以上以原点为展开中心。一般写为
+  \begin{equation*}
+    y(x)=\sum_{j=0}^{\infty}a_j(x-x_0)^{s+j},\qquad a_0\neq 0.
+  \end{equation*}
+  勒让德方程、切比雪夫方程和超几何方程有时把展开中心取在 $x_0=1$。
+  \vspace{0.25em}
+  展开中心应取在常点或正则奇点。若取在非正则奇点，通常得不到级数解。收敛半径等于 $x_0$ 到最近奇点的距离：设 $z_1$ 是复平面上离 $x_0$ 最近的奇点，则 $|x-x_0|<|z_1-x_0|$ 时级数收敛，在 $|x-x_0|=|z_1-x_0|$ 上一般发散。
+\end{frame}
+
+\begin{frame}{从常点到正则奇点}
+  谐振子的原点是常点。在步骤 3 中，最低幂只来自 $y''$，两个根 $s=0$ 与 $s=1$ 都给出解。
+  \vspace{0.3em}
+  贝塞尔方程的原点是正则奇点，仍用步骤 1--4。差别在步骤 3：最低幂中还含有 $P$、$Q$ 的奇性项，这些项与 $s(s-1)$ 一起构成判别方程。
 \end{frame}
 
 % =============================================================
-\section{正则奇点：例——贝塞尔方程}
+\section{第二例：贝塞尔方程}
 
 \subsection{判别方程}
 
-\begin{frame}{贝塞尔方程的代入}
+\begin{frame}{步骤 2：代入}
+  步骤 1 仍取 $y=\sum_{j=0}^{\infty}a_j x^{s+j}$。方程为
   \[
-    x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0,
-    \qquad
-    y=\sum_{j=0}^{\infty}a_j x^{s+j}.
+    x^2 y''+x y'+\bigl(x^2-n^2\bigr)y=0.
   \]
-  代入后得四组和式：
+  用逐项求导得到的 $y'$、$y''$。各项的幂次与系数为
   \begin{align*}
-    x^2 y''&:\ \sum a_j\,(s+j)(s+j-1)\,x^{s+j},\\
-    x y'&:\ \sum a_j\,(s+j)\,x^{s+j},\\
-    -n^2 y&:\ -n^2\sum a_j x^{s+j},\\
-    x^2 y&:\ \sum a_j x^{s+j+2}.
+    x^2 y''&:\ x^2\cdot x^{s+j-2}=x^{s+j},
+      &&\text{系数 }(s+j)(s+j-1)\,a_j,\\
+    x y'&:\ x\cdot x^{s+j-1}=x^{s+j},
+      &&\text{系数 }(s+j)\,a_j,\\
+    -n^2 y&:\ -n^2 a_j x^{s+j},\\
+    x^2 y&:\ a_j x^{s+j+2}.
   \end{align*}
-  前三项均为 $x^{s+j}$；最后一项最低次为 $x^{s+2}$，不进入最低两阶。
+  前三项的幂次都是 $x^{s+j}$。最后一项在 $j=0$ 时为 $x^{s+2}$，这是它的最低幂，因此它不出现在 $x^{s}$ 与 $x^{s+1}$ 中。
 \end{frame}
 
-\begin{frame}{贝塞尔方程：判别方程}
-  $x^s$ 仅含 $a_0$。将三项合并，
+\begin{frame}{步骤 3：判别方程}
+  最低幂 $x^s$ 只含 $a_0$，因为 $x^2 y$ 的最低幂是 $x^{s+2}$。把前三项合并，
   \[
     a_0\Bigl[s(s-1)+s-n^2\Bigr]=0.
   \]
@@ -445,11 +539,11 @@
     s^2-n^2
     &=(s-n)(s+n).
   \end{align*}
-  由 $a_0\neq 0$，判别方程为 $(s-n)(s+n)=0$，根为 $s=\pm n$。下文先取 $s=n$，并设 $n\geq 0$。
+  由 $a_0\neq 0$，判别方程为 $(s-n)(s+n)=0$，根为 $s=\pm n$。下面先取较大的根 $s=n$，并设 $n\geq 0$。
 \end{frame}
 
 \begin{frame}{$x^{s+1}$ 项}
-  该阶仍无 $x^2 y$ 的贡献：
+  这一幂次中仍然没有 $x^2 y$：
   \[
     a_1\Bigl[(s+1)s+(s+1)-n^2\Bigr]=0.
   \]
@@ -462,13 +556,19 @@
     &=\bigl[(s+1)-n\bigr]\bigl[(s+1)+n\bigr]
      =(s+1-n)(s+1+n).
   \end{align*}
-  当 $s=n$ 时两因子为 $1$ 与 $2n+1$，均不为零，故 $a_1=0$。递推每次下标增加 $2$，奇次系数全为零，级数仅含 $x^{n+2m}$。
+  取 $s=n$，把 $s$ 代入两个因子：
+  \[
+    (s+1-n)(s+1+n)\big|_{s=n}
+    =(n+1-n)\,(n+1+n)
+    =1\cdot(2n+1).
+  \]
+  $n\geq 0$ 时 $2n+1\geq 1$，两个因子都不为零，所以 $a_1=0$。
 \end{frame}
 
 \subsection{递推}
 
-\begin{frame}{一般项的系数}
-  取 $s=n$。$x^{n+j}$ 的系数为
+\begin{frame}{步骤 4：一般项}
+  取较大根 $s=n$（$n\geq 0$）。$x^{n+j}$ 的系数为
   \[
     a_j\Bigl[(n+j)(n+j-1)+(n+j)-n^2\Bigr]+a_{j-2}=0.
   \]
@@ -481,29 +581,38 @@
     &=\bigl[(n+j)-n\bigr]\bigl[(n+j)+n\bigr]
      =j\,(2n+j).
   \end{align*}
-  故 $a_j\cdot\bigl[j(2n+j)\bigr]+a_{j-2}=0$。当 $j=0$ 时第一项为零，回到判别方程，对 $a_0$ 不加限制。
+  故 $j\geq 2$ 时
+  \[
+    a_j\cdot\bigl[j(2n+j)\bigr]+a_{j-2}=0.
+  \]
+  $j=0$ 对应最低幂 $x^n$。级数中没有 $a_{-2}$，所以上式不适用于这一幂次。这一幂次的系数就是步骤 3 中的 $a_0(s-n)(s+n)$。取 $s=n$ 后该因子为零，所以 $a_0$ 可以任取。
 \end{frame}
 
 \begin{frame}{递推公式}
-  当 $j\geq 2$ 时解出 $a_j$。将下标改写为 $j+2$，分母仍为两因子：
-  \begin{equation*}
-    \boxed{\displaystyle
-      a_{j+2}
-      =-\frac{a_j}{(j+2)\,(2n+j+2)},
-      \qquad j\geq 0.}
-  \end{equation*}
-  $(j+2)$ 对应下标增量，$(2n+j+2)$ 为 $2n$ 与新下标之和。每递推一步引入一负号，幂次升高 $2$。
+  由 $a_j\cdot\bigl[j(2n+j)\bigr]=-a_{j-2}$，当 $j\geq 2$ 时
+  \[
+    a_j=-\frac{a_{j-2}}{j\,(2n+j)}.
+  \]
+  把式中的 $j$ 改写为 $j+2$。原式要求 $j\geq 2$，改写后这个条件成为 $j\geq 0$：
+  \[
+    a_{j+2}
+    =-\frac{a_j}{(j+2)\,(2n+(j+2))}
+    =-\frac{a_j}{(j+2)\,(2n+j+2)}.
+  \]
+  分母中的 $j+2$ 是新的下标，$2n+j+2$ 等于 $2n$ 加上这个下标。每递推一次，系数改变一次符号，幂次增加 $2$。
+  \vspace{0.3em}
+  前面已经得到 $a_1=0$。递推每次使下标增加 $2$，所以 $a_3=a_5=\cdots=0$。偶数下标记作 $j=2m$（$m=0,1,2,\ldots$），对应的幂是 $x^{n+2m}$。
 \end{frame}
 
 \begin{frame}{系数 $a_2$}
-  $j=0$ 代入递推，分母暂不合并：
+  把 $j=0$ 代入递推关系，分母先保持为两个因子的乘积：
   \begin{align*}
     a_2
     &=-\frac{a_0}{(2)\,(2n+2)}
      =-\frac{a_0}{2\cdot\bigl[2(n+1)\bigr]}
      =-\frac{a_0}{2^2\,(n+1)}.
   \end{align*}
-  再利用 $(n+1)!=(n+1)\,n!$，将 $(n+1)$ 写成阶乘，
+  再用 $(n+1)!=(n+1)\,n!$，把 $n+1$ 写成阶乘，
   \[
     \frac{1}{n+1}=\frac{n!}{(n+1)!},
     \qquad
@@ -519,31 +628,53 @@
     =-\frac{a_2}{4\cdot\bigl[2(n+2)\bigr]}
     =-\frac{a_2}{2^3\,(n+2)}.
   \]
-  将上一页的 $a_2=-a_0/\bigl[2^2(n+1)\bigr]$ 代入，
+  把上一页的 $a_2=-a_0/\bigl[2^2(n+1)\bigr]$ 代入，
   \[
     a_4
     =\frac{a_0}{2^2(n+1)\cdot 2^3(n+2)}
     =\frac{a_0}{2^5\,(n+1)(n+2)}
     =\frac{a_0\,n!}{2^4\,2!\,(n+2)!}.
   \]
-  其中 $2^2\cdot 2^3=2^5$，且 $2^4\cdot 2!=2^4\cdot 2=2^5$；又 $(n+2)!=(n+2)(n+1)\,n!$。
+  % 其中 $2^2\cdot 2^3=2^5$，且 $2^4\cdot 2!=2^4\cdot 2=2^5$；又 $(n+2)!=(n+2)(n+1)\,n!$。
+\end{frame}
+
+\begin{frame}{系数 $a_6$}
+  $j=4$：
+  \[
+    a_6
+    =-\frac{a_4}{(6)\,(2n+6)}
+    =-\frac{a_4}{6\cdot\bigl[2(n+3)\bigr]}
+    =-\frac{a_4}{2^2\cdot 3\,(n+3)}.
+  \]
+  把上一页的 $a_4=a_0/\bigl[2^5(n+1)(n+2)\bigr]$ 代入，
+  \[
+    a_6
+    =-\frac{a_0}{2^5(n+1)(n+2)\cdot 2^2\cdot 3\,(n+3)}
+    =-\frac{a_0}{2^7\cdot 3\,(n+1)(n+2)(n+3)}.
+  \]
+  % 其中 $2^5\cdot 2^2=2^7$。又 $3!=2\cdot 3$，故 $2^6\cdot 3!=2^7\cdot 3$；且 $(n+3)!=(n+3)(n+2)(n+1)\,n!$。
+  于是
+  \[
+    a_6=-\frac{a_0\,n!}{2^6\,3!\,(n+3)!}.
+  \]
 \end{frame}
 
 \subsection{第一类贝塞尔函数}
 
 \begin{frame}{偶次级数}
-  由此规律，
+  由 $a_2$、$a_4$、$a_6$ 可见，一般项为
   \[
     a_{2m}
     =(-1)^m\frac{a_0\,n!}{2^{2m}\,m!\,(n+m)!}.
   \]
-  提出 $x^n$，括号内为关于 $x^2$ 的幂级数：
+  提出公因子 $x^n$ 后，括号内是 $x^2$ 的幂级数：
   \[
     y=a_0\,x^n\left[
       1
       -\frac{n!\,x^2}{2^2\,1!\,(n+1)!}
       +\frac{n!\,x^4}{2^4\,2!\,(n+2)!}
-      -\cdots
+      -\frac{n!\,x^6}{2^6\,3!\,(n+3)!}
+      +\cdots
     \right].
   \]
   求和得
@@ -554,9 +685,10 @@
 \end{frame}
 
 \begin{frame}{第一类贝塞尔函数 $J_n$}
-  分母中的 $2^{2m}$ 尚缺因子 $2^n$ 方可并入：
+  为了写成 $\bigl(x/2\bigr)^{n+2m}$，比较分母中 $2$ 的指数：
   \[
     \frac{x^{n+2m}}{2^{2m}}
+    =\frac{2^{n+2m}}{2^{2m}}\cdot\frac{x^{n+2m}}{2^{n+2m}}
     =2^n\left(\frac{x}{2}\right)^{n+2m}.
   \]
   于是
@@ -567,7 +699,7 @@
       \frac{1}{m!\,(n+m)!}
       \left(\frac{x}{2}\right)^{n+2m}.
   \]
-  取 $a_0=1/(2^n n!)$，前置常数化为 $1$。由此级数定义 $J_n(x)$：
+  取 $a_0=1/(2^n n!)$，求和号前的常数变为 $1$。由此用级数定义 $J_n(x)$：
   \begin{equation*}
     \boxed{\displaystyle
       J_n(x)
@@ -578,28 +710,152 @@
 \end{frame}
 
 \begin{frame}{非整数阶：$J_{-n}$}
-  当 $n$ 非非负整数时，阶乘以伽马函数解释：
+  $n$ 不是整数时，阶乘用伽马函数表示：
   \[
+    n!=\Gamma(n+1),\qquad
     (n+m)!=\Gamma(n+m+1).
   \]
-  上述级数仍有意义。
+  $\Gamma$ 的极点是 $0,-1,-2,\ldots$。$m=0,1,2,\ldots$ 时，$n+m+1$ 不是这些极点，所以上一页 $J_n(x)$ 的每一项都有定义。
   \vspace{0.3em}
-  再取另一根 $s=-n$，前置因子改为 $x^{-n}$，同一递推给出 $J_{-n}(x)$。两根之差为 $2n$（非整数），故 $J_n$ 与 $J_{-n}$ 线性无关。通解为
+  再取另一个根 $s=-n$，级数的最低幂改为 $x^{-n}$，同一递推得到 $J_{-n}(x)$。两根之差 $2n$ 不是整数，所以 $J_n$ 与 $J_{-n}$ 线性无关。通解为
   \[
     y=A\,J_n(x)+B\,J_{-n}(x).
   \]
 \end{frame}
 
 \begin{frame}{整数阶的情形}
-  当 $n$ 为正整数时改取 $s=-n$。递推中的 $2n$ 改为 $-2n$，分母成为
+  当 $n$ 为正整数时，改取较小的根 $s=-n$。递推公式分母中的 $2n$ 是 $2s$ 在 $s=n$ 时的值。现在 $s=-n$，故 $2s=-2n$：
+  \[
+    (j+2)\,(2s+j+2)\big|_{s=-n}
+    =(j+2)\,(j+2-2n),
+  \]
   \[
     a_{j+2}
     =-\frac{a_j}{(j+2)\,(j+2-2n)}.
   \]
-  第二因子在 $j+2=2n$（即 $j=2(n-1)$）时为零。由 $a_0\neq 0$ 递推至该步时分子一般不为零，递推中断。故不存在以 $x^{-n}$ 为首项且 $a_0\neq 0$ 的级数解。
+  第二个因子在 $j+2=2n$（即 $j=2(n-1)$）时为零。由于 $a_0\neq 0$，递推到这一步时分子一般不为零，分母为零而无法解出下一个系数。因此不存在以 $x^{-n}$ 为首项、且 $a_0\neq 0$ 的级数解。
   \vspace{0.25em}
-  当 $n=0$ 时两根重合为重根 $s=0$，同样仅有一个幂级数解。根之差为整数时，Frobenius 方法往往只给出一个解。
+  $n=0$ 时两个根重合，$s=0$ 为重根，同样只有一个幂级数解。两根之差为整数时，较小的根不一定再给出一个级数解。
 \end{frame}
+
+% \subsection{非正则奇点上的代入}
+
+% \begin{frame}{$y''-6y/x^{2}=0$}
+%   标准形式中 $p=0$，$q=-6/x^{2}$。$x\,p=0$，$x^{2}q=-6$，均有限，故原点是正则奇点。
+%   \vspace{0.25em}
+%   设 $y=a_0 x^{s}$（$a_0\neq 0$）。两项的幂次都是 $x^{s-2}$：
+%   \[
+%     y''=a_0\,s(s-1)\,x^{s-2},
+%     \qquad
+%     -\frac{6}{x^{2}}y=-6a_0\,x^{s-2}.
+%   \]
+%   系数之和为零：
+%   \[
+%     s(s-1)-6=s^{2}-s-6=(s-3)(s+2)=0.
+%   \]
+%   根为 $s=3$ 与 $s=-2$。各项幂次相同，不同幂次的系数彼此无关，解就是单项 $x^{3}$ 与 $x^{-2}$。
+% \end{frame}
+
+% \begin{frame}{$y''-6y/x^{3}=0$}
+%   与上一方程只差一个幂次：$q=-6/x^{3}$，$x^{2}q=-6/x$ 在原点发散，故原点是非正则奇点。
+%   \vspace{0.25em}
+%   仍设 $y=\sum_{j=0}^{\infty}a_j x^{s+j}$。$y''$ 的最低幂是 $x^{s-2}$，而
+%   \[
+%     -\frac{6}{x^{3}}y
+%     =-6\sum_{j=0}^{\infty}a_j x^{s+j-3},
+%   \]
+%   最低幂为 $j=0$ 的 $x^{s-3}$，比 $x^{s-2}$ 更低。该幂只含 $-6a_0$，于是 $-6a_0=0$。这与 $a_0\neq 0$ 矛盾，判别方程没有根，Frobenius 级数不存在。
+% \end{frame}
+
+% \begin{frame}{$y''+y'/x-b^{2}y/x^{2}=0$}
+%   这里 $p=1/x$，$q=-b^{2}/x^{2}$。$xp=1$，$x^{2}q=-b^{2}$，原点是正则奇点。
+%   \vspace{0.25em}
+%   设 $y=a_0 x^{s}$。三项的幂次都是 $x^{s-2}$：
+%   \begin{align*}
+%     y''&=a_0\,s(s-1)\,x^{s-2},\\
+%     \frac{1}{x}y'&=a_0\,s\,x^{s-2},\\
+%     -\frac{b^{2}}{x^{2}}y&=-b^{2}a_0\,x^{s-2}.
+%   \end{align*}
+%   合并系数：
+%   \[
+%     s(s-1)+s-b^{2}=s^{2}-b^{2}=(s-b)(s+b)=0.
+%   \]
+%   根为 $s=\pm b$。与 $y''-6y/x^{2}=0$ 相同，不同幂次的系数彼此无关，解为单项 $x^{b}$ 与 $x^{-b}$。
+% \end{frame}
+
+% \begin{frame}{$y''+y'/x^{2}-b^{2}y/x^{2}=0$}
+%   把 $y'$ 的系数从 $x^{-1}$ 改为 $x^{-2}$。此时 $p=1/x^{2}$，$xp=1/x$ 发散，原点是非正则奇点。
+%   \vspace{0.2em}
+%   首项 $a_0 x^{s}$ 代入 $y'/x^{2}$：
+%   \[
+%     \frac{1}{x^{2}}\frac{\mathrm{d}}{\mathrm{d}x}\bigl(a_0 x^{s}\bigr)
+%     =a_0 s\,x^{s-3}.
+%   \]
+%   这是全式的最低幂，低于 $y''$ 与 $y/x^{2}$ 的 $x^{s-2}$。系数 $a_0 s=0$，故 $s=0$。
+%   \vspace{0.2em}
+%   取 $s=0$，$y=\sum a_j x^{j}$。幂 $x^{j-2}$ 接收三项：$y''$ 给出 $j(j-1)a_j$，$y'/x^{2}$ 中下标 $j+1$ 的项给出 $(j+1)a_{j+1}$，$-b^{2}y/x^{2}$ 给出 $-b^{2}a_j$。三者之和为零：
+%   \[
+%     (j+1)\,a_{j+1}+\bigl[j(j-1)-b^{2}\bigr]a_j=0,
+%   \]
+%   \[
+%     a_{j+1}=\frac{b^{2}-j(j-1)}{j+1}\,a_j.
+%   \]
+%   当 $j\to\infty$ 时 $\bigl|a_{j+1}/a_j\bigr|\to\infty$。只要 $x\neq 0$，相邻项之比趋于无穷，级数发散。仅当某个整数 $m$ 使 $b^{2}=m(m-1)$ 时，递推在 $a_{m+1}$ 处截断，得到多项式解。
+% \end{frame}
+
+\begin{frame}{两例对照}
+  两个例子都完成了这四步。级数解的个数由判别方程两根之差决定，与展开点是常点还是正则奇点无关。
+  \vspace{0.35em}
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{@{}lcc@{}}
+    & 两根之差 & 级数解 \\ \hline
+    谐振子 & $1$（整数） & 两个：$\cos$、$\sin$ \\
+    贝塞尔，$n\notin\mathbb{Z}$ & $2n$（非整数） & 两个：$J_n$、$J_{-n}$ \\
+    贝塞尔，$n\in\mathbb{Z}$ & 整数或 $0$ & 仅 $J_n$
+  \end{tabular}
+  \vspace{0.35em}
+
+  一般结论如下。两根相等时只有一个级数解；两根之差不是整数时有两个；两根之差是整数时，较大的根一定给出一个解，较小的根是否再给出一个解，取决于递推中的系数。以上只适用于常点与正则奇点。若缺少第二个解，下一节用 Wronskian 构造。
+\end{frame}
+
+% \subsection{一般解的形式}
+
+% \begin{frame}{通解}
+%   二阶线性齐次方程至多有两个线性无关的解。通解为
+%   \[
+%     y=A\,y_1+B\,y_2.
+%   \]
+%   在常点或正则奇点展开时，$y_1$、$y_2$ 的形式由判别方程的两个根决定。记较大根为 $\alpha$。若两根之差为非负整数，把它记作 $n$；$n=0$ 表示重根。
+% \end{frame}
+
+% \begin{frame}{两根之差不是整数}
+%   设两根为 $s_1$、$s_2$，且 $s_1-s_2$ 不是整数。两个根各自给出一个 Frobenius 级数，通解为
+%   \[
+%     y
+%     =A\,x^{s_1}\sum_{j=0}^{\infty}a_j x^{j}
+%     +B\,x^{s_2}\sum_{j=0}^{\infty}b_j x^{j},
+%   \]
+%   其中 $a_0\neq 0$、$b_0\neq 0$。
+%   \vspace{0.3em}
+%   非整数阶贝塞尔方程属于这一类：$s_1=n$，$s_2=-n$，两解为 $J_n$ 与 $J_{-n}$。
+% \end{frame}
+
+% \begin{frame}{两根之差为整数}
+%   设较大根为 $\alpha$，两根之差 $n=0,1,2,\ldots$。较大根给出
+%   \[
+%     y_1=x^{\alpha}\sum_{\lambda=0}^{\infty}a_{\lambda}x^{\lambda},\qquad a_0\neq 0.
+%   \]
+%   第二个解的形式为
+%   \begin{equation*}
+%     \boxed{\displaystyle
+%       y_2
+%       =y_1\ln|x|
+%       +\sum_{j=-n}^{\infty}d_j x^{j+\alpha}.}
+%   \end{equation*}
+%   求和的最低幂是 $j=-n$ 的 $x^{\alpha-n}$，即较小根对应的幂。对数项的系数可能为零；为零时 $y_2$ 化为从 $x^{\alpha-n}$ 起的幂级数。
+%   \vspace{0.25em}
+%   谐振子的 $\alpha=1$、$n=1$，该系数为零，得到 $\sin$ 与 $\cos$。整数阶贝塞尔方程中该系数不为零。$n=0$ 时求和从 $j=0$ 开始。
+% \end{frame}
 
 % =============================================================
 \section{第二个解}
@@ -661,67 +917,22 @@
   \end{equation*}
 \end{frame}
 
-\subsection{对数什么时候出现}
-
-\begin{frame}{例：谐振子}
-  谐振子有 $p=0$，故 $\Delta$ 为常数。取 $y_1=\cos(\omega x)$，$y_1'=-\omega\sin(\omega x)$。若 $y_2=\sin(\omega x)$，则 $y_2'=\omega\cos(\omega x)$，
-  \begin{align*}
-    \Delta
-    &=\cos(\omega x)\cdot\bigl[\omega\cos(\omega x)\bigr]
-     -\sin(\omega x)\cdot\bigl[-\omega\sin(\omega x)\bigr]\\
-    &=\omega\bigl[\cos^2(\omega x)+\sin^2(\omega x)\bigr]
-     =\omega.
-  \end{align*}
-  取 $\Delta_0=\omega$。积分得
-  \[
-    y_2
-    =\cos(\omega x)\int\frac{\omega}{\bigl[\cos(\omega x)\bigr]^2}\,\mathrm{d}x
-    =\cos(\omega x)\cdot\tan(\omega x)
-    =\sin(\omega x).
-  \]
-  因 $p=0$，被积函数中无 $1/x$，积分不产生对数。
-\end{frame}
-
-\begin{frame}{例：贝塞尔方程}
-  贝塞尔方程中 $p=1/x$，故 $\Delta=\Delta_0/x$，
-  \[
-    y_2=y_1\int\frac{\mathrm{d}x}{x\,\bigl[y_1(x)\bigr]^2}.
-  \]
-  当整数 $n\geq 0$ 时，$y_1=J_n(x)=x^n\bigl(c_0+c_2 x^2+\cdots\bigr)$，$c_0\neq 0$。分母为
-  \[
-    x\cdot\Bigl[x^n\bigl(c_0+c_2 x^2+\cdots\bigr)\Bigr]^2
-    =x^{2n+1}\bigl(c_0+\cdots\bigr)^2,
-  \]
-  因此
-  \[
-    \frac{1}{x\,y_1^2}
-    =x^{-2n-1}\bigl(e_0+e_2 x^2+e_4 x^4+\cdots\bigr).
-  \]
-  括号内各幂均为偶数。
-\end{frame}
-
 \begin{frame}{对数项}
-  将括号各项乘以 $x^{-2n-1}$。第 $k$ 个偶次幂 $x^{2k}$ 的总指数为
-  \[
-    (-2n-1)+2k.
-  \]
-  该指数等于 $-1$ 当且仅当 $2k=2n$，即 $k=n$。该项系数一般不为零，积分给出 $\ln|x|$，再乘以 $y_1$。
-  \vspace{0.3em}
-  当根之差为整数时，第二个解的一般形式为
-  \[
-    y_2
-    =A\,y_1\ln|x-x_0|
-    +\sum_{k=0}^{\infty}b_k(x-x_0)^{s_2+k}.
-  \]
-  当 $A=0$ 时对数项不出现。谐振子两根相差 $1$，第二解为正弦，$A=0$；整数阶贝塞尔方程则有 $A\neq 0$。
+  只得到一个级数解时，把它记为 $y_1$。另一个解含有 $y_1\ln|x|$：
+  \begin{equation*}
+    \boxed{\displaystyle
+      y_2=y_1\ln|x|+\sum_{j=0}^{\infty}d_j x^{s+j}.}
+  \end{equation*}
+  对数来自上一页积分中的 $\displaystyle\int x^{-1}\,\mathrm{d}x$。该项的系数可以为零，此时 $y_2$ 仍是幂级数。
 \end{frame}
 
 \begin{frame}{本讲小结}
   \begin{itemize}
     \item 奇点由 $p$、$q$ 及 $(x-x_0)p$、$(x-x_0)^2 q$ 判别。
-    \item 级数解统一用 Frobenius：$y=(x-x_0)^s\sum a_j(x-x_0)^j$，判别方程定 $s$。常点退化为普通幂级数。
-    \item 例：谐振子 $\to\cos$、$\sin$；贝塞尔 $\to J_n$。
-    \item 仅得一个级数解时，由 Wronskian / Abel 公式构造 $y_2$。
+    \item 级数解都用 Frobenius 方法：$y=(x-x_0)^s\sum a_j(x-x_0)^j$，由判别方程确定 $s$。在常点上，这个级数就是普通幂级数。
+    \item 谐振子得到 $\cos$ 与 $\sin$，贝塞尔方程得到 $J_n$。
+    \item 非正则奇点上，判别方程可能没有根，或所得级数对一切 $x\neq 0$ 发散。
+    \item 只得到一个级数解 $y_1$ 时，由 Wronskian 与 Abel 公式构造 $y_2$，其中含有 $y_1\ln|x|$。
   \end{itemize}
 \end{frame}
 
