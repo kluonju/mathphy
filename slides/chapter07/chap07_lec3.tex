@@ -1,10 +1,10 @@
 % !TEX program = xelatex
-% 第三讲：柱坐标系中的分离变量法
+% 第三讲：连带勒让德函数与球函数
 \documentclass[fontset=windows, chinese, 10pt, xcolor=dvipsnames]{beamer}
 \input{preamble}
 
 \title{球坐标、柱坐标的分离变量法}
-\subtitle{第三讲：柱坐标系中的分离变量法}
+\subtitle{第三讲：连带勒让德函数与球函数}
 
 \begin{document}
 
@@ -13,525 +13,180 @@
 \end{frame}
 
 \begin{frame}{本讲提纲}
-  第一讲给出了施图姆--刘维尔本征值问题的一般结论，第二讲完成了球坐标分离。本讲讨论柱坐标系中的分离变量法：
+  第二讲在轴对称情形下得到勒让德多项式 $P_l$。势若依赖方位角 $\phi$，极角方程改为连带勒让德方程，其有界解与 $e^{\mathrm{i}m\phi}$ 合成为球函数。
   \vspace{0.3em}
   \begin{enumerate}
-    \item 将波动、热传导、拉普拉斯三类方程统一归结为亥姆霍兹方程，并在柱坐标 $(\rho,\phi,z)$ 中分离出三组常微分方程；
-    \item 补充贝塞尔函数的基本性质：第二类解、虚宗量、递推，以及带权正交与傅里叶--贝塞尔展开；
-    \item 柱形域定解问题：有限长圆柱体的稳态温度分布及拓展应用。
-  \end{enumerate}
-  \vspace{0.25em}
-  圆形域上的外场问题满足欧拉方程，在圆边界一讲中讨论。
-\end{frame}
-
-% =============================================================
-\section{三类方程的柱坐标分离}
-
-\begin{frame}{采用柱坐标的原因}
-  \begin{columns}[c]
-    \begin{column}{0.52\textwidth}
-      分离变量法将偏微分方程化为常微分方程，其前提是\textbf{边界与坐标面重合}。
-      \vspace{0.4em}
-      圆形、圆环、扇形或圆柱体的边界在直角坐标中不能按单个自变量分开。改用柱坐标 $(\rho,\phi,z)$ 后，侧面为 $\rho=b$，底面为 $z=0$ 与 $z=h$，边界条件即可分别施加于各个因子。
-      \vspace{0.35em}
-      柱坐标的尺度因子为 $h_\rho=1$，$h_\phi=\rho$，$h_z=1$。
-    \end{column}
-    \begin{column}{0.45\textwidth}
-      \centering
-      \scalebox{0.82}{\input{tikz/cylindrical_def.tex}}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{时空变量的分离：波动与热传导方程}
-  先对含时方程作时空分离，令 $w(\mathbf{r},t)=u(\mathbf{r})\,T(t)$：
-  \vspace{0.25em}
-  \begin{itemize}
-    \item \textbf{波动方程} $w_{tt}-a^2\nabla^2 w=0$：代入并除以 $a^2 u T$，
-      \[
-        \frac{\nabla^2 u}{u}=\frac{T''}{a^2 T}=-\beta
-        \;\Longrightarrow\;
-        T''+a^2\beta T=0,\quad \nabla^2 u+\beta u=0.
-      \]
-    \item \textbf{热传导方程} $w_t-a^2\nabla^2 w=0$：同样作时空分离，
-      \[
-        \frac{\nabla^2 u}{u}=\frac{T'}{a^2 T}=-\beta
-        \;\Longrightarrow\;
-        T'+a^2\beta T=0,\quad \nabla^2 u+\beta u=0.
-      \]
-  \end{itemize}
-  时间因子分别是二阶或一阶常微分方程；空间因子 $u(\mathbf{r})$ 遵守同一条\textbf{亥姆霍兹方程}（Helmholtz equation）。
-\end{frame}
-
-\begin{frame}{三类典型方程的统一空间形式}
-  稳定场满足的\textbf{拉普拉斯方程} $\nabla^2 u=0$，正是亥姆霍兹方程在 $\beta=0$ 时的特例。
-  \begin{equation*}
-    \boxed{\displaystyle
-      \nabla^2 u + \beta u = 0.}
-  \end{equation*}
-  \vspace{0.2em}
-  \begin{center}
-    \renewcommand{\arraystretch}{1.25}
-    {\small
-    \begin{tabular}{lcc}
-      方程类型 & 时间因子方程 & 空间方程 \\ \hline
-      波动方程 & $T''+a^2\beta T=0$ & $\nabla^2 u+\beta u=0$ \\
-      热传导方程 & $T'+a^2\beta T=0$ & $\nabla^2 u+\beta u=0$ \\
-      拉普拉斯方程 & 无时间变量 & $\nabla^2 u=0\;(\beta=0)$
-    \end{tabular}}
-  \end{center}
-  \vspace{0.25em}
-  因此，三类方程在柱坐标中的进一步分离，全都归结为对亥姆霍兹方程的分离。
-\end{frame}
-
-\begin{frame}{柱坐标系中的亥姆霍兹方程}
-  将 $h_\rho=1$、$h_\phi=\rho$、$h_z=1$ 代入正交曲线坐标的拉普拉斯算子，得
-  \begin{equation*}
-    u_{\rho\rho}+\frac{1}{\rho}u_\rho
-    +\frac{1}{\rho^2}u_{\phi\phi}+u_{zz}+\beta u=0.
-  \end{equation*}
-  设乘积解
-  \begin{equation*}
-    u(\rho,\phi,z)=R(\rho)\,\Phi(\phi)\,Z(z).
-  \end{equation*}
-  代入方程，在 $R\Phi Z\neq 0$ 处除以 $R\Phi Z$ 并移项：
-  \begin{equation*}
-    \frac{R''(\rho)}{R(\rho)}
-    +\frac{R'(\rho)}{\rho R(\rho)}
-    +\frac{\Phi''(\phi)}{\rho^2\Phi(\phi)}
-    +\beta
-    =-\frac{Z''(z)}{Z(z)}.
-  \end{equation*}
-\end{frame}
-
-\begin{frame}{第一步：分离轴向变量 $z$}
-  上式左端与 $z$ 无关，右端与 $(\rho,\phi)$ 无关，而三个坐标互相独立，故两边只能等于同一常数，设为 $\mu$：
-  \begin{equation*}
-    Z''(z)+\mu Z(z)=0,
-  \end{equation*}
-  同时径向与角向仍耦合在
-  \begin{equation*}
-    \frac{R''(\rho)}{R(\rho)}
-    +\frac{R'(\rho)}{\rho R(\rho)}
-    +\frac{\Phi''(\phi)}{\rho^2\Phi(\phi)}
-    +\beta-\mu=0.
-  \end{equation*}
-  $\mu$ 的符号由轴向或径向的边界条件决定：$\mu>0$ 时 $Z(z)$ 是三角函数，$\mu<0$ 时 $Z(z)$ 是指数或双曲函数。
-\end{frame}
-
-\begin{frame}{第二步：分离角向 $\phi$ 与径向 $\rho$}
-  把剩余方程两边同乘 $\rho^2$ 并移项，得
-  \begin{equation*}
-    \rho^2\frac{R''(\rho)}{R(\rho)}
-    +\rho\frac{R'(\rho)}{R(\rho)}
-    +\rho^2(\beta-\mu)
-    =-\frac{\Phi''(\phi)}{\Phi(\phi)}.
-  \end{equation*}
-  左端只依赖 $\rho$，右端只依赖 $\phi$，令两者同等于常数 $\nu^2$：
-  \begin{align*}
-    \Phi''(\phi)+\nu^2\Phi(\phi)&=0,\\[4pt]
-    \rho^2 R''(\rho)+\rho R'(\rho)
-      +\bigl[(\beta-\mu)\rho^2-\nu^2\bigr]R(\rho)&=0.
-  \end{align*}
-  角向常微分方程与圆边界上的周期问题相同；径向方程的形式取决于 $\beta-\mu$ 的符号。
-\end{frame}
-
-\begin{frame}{径向方程的三种情形}
-  令 $x=\lambda\rho$、$y(x)=R(x/\lambda)$，按 $\beta-\mu$ 的符号分为三类：
-  \begin{itemize}
-    \item \textbf{$\beta-\mu=\lambda^2>0$（$\nu$ 阶贝塞尔方程）}：
-      \[
-        \rho^2 R''+\rho R'+(\lambda^2\rho^2-\nu^2)R=0
-        \;\longrightarrow\;
-        x^2 y''+x y'+(x^2-\nu^2)y=0.
-      \]
-    \item \textbf{$\beta-\mu=-\lambda^2<0$（$\nu$ 阶虚宗量贝塞尔方程）}：
-      \[
-        \rho^2 R''+\rho R'-(\lambda^2\rho^2+\nu^2)R=0
-        \;\longrightarrow\;
-        x^2 y''+x y'-(x^2+\nu^2)y=0.
-      \]
-    \item \textbf{$\beta-\mu=0$（欧拉方程）}：例如二维稳定场（$\beta=0$ 且与 $z$ 无关，故 $\mu=0$），
-      \[
-        \rho^2 R''+\rho R'-\nu^2 R=0.
-      \]
-  \end{itemize}
-\end{frame}
-
-\begin{frame}{柱坐标分离变量的结果汇总}
-  综上，柱坐标系中的亥姆霍兹方程分离为三组常微分方程：
-  \begin{equation*}
-    \boxed{\displaystyle
-    \begin{cases}
-      Z''(z)+\mu Z(z)=0,\\[3pt]
-      \Phi''(\phi)+\nu^2\Phi(\phi)=0,\\[3pt]
-      \rho^2 R''(\rho)+\rho R'(\rho)
-        +\bigl(\pm\lambda^2\rho^2-\nu^2\bigr)R(\rho)=0.
-    \end{cases}}
-  \end{equation*}
-  \vspace{0.25em}
-  其中 $\mu$、$\nu^2$、$\lambda^2$ 都是在分离变量时引入的常数；它们各自配合相应的齐次边界条件、周期性条件或自然有界条件，决定本征值与本征函数。
-\end{frame}
-
-% =============================================================
-\section{贝塞尔函数}
-
-\begin{frame}{第一类贝塞尔函数}
-  第六章用 Frobenius 方法得到非负整数阶的级数。$\nu\ge 0$ 阶方程
-  \[
-    x^2 y''+x y'+(x^2-\nu^2)y=0
-  \]
-  的第一类解把阶乘换成伽马函数：
-  \begin{equation*}
-    \boxed{\displaystyle
-      J_\nu(x)
-      =\sum_{k=0}^{\infty}
-        \frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}
-        \Bigl(\frac{x}{2}\Bigr)^{2k+\nu}.}
-  \end{equation*}
-  $\nu=n$ 为非负整数时 $\Gamma(k+n+1)=(n+k)!$，回到第六章的 $J_n$。$x\to 0$ 时首项是 $(x/2)^\nu/\Gamma(\nu+1)$，故 $J_\nu$ 在原点有限，且 $J_0(0)=1$。
-\end{frame}
-
-\begin{frame}{微分关系}
-  把 $x^\nu J_\nu(x)$ 写成级数，
-  \[
-    x^\nu J_\nu(x)
-    =\sum_{k=0}^{\infty}
-      \frac{(-1)^k}{k!\,\Gamma(k+\nu+1)}
-      \frac{x^{2k+2\nu}}{2^{2k+\nu}}.
-  \]
-  对 $x$ 求导：幂次 $2k+2\nu$ 降低 $1$，并乘以 $2(k+\nu)$。再用 $\Gamma(k+\nu+1)=(k+\nu)\Gamma(k+\nu)$ 消去 $k+\nu$，
-  \[
-    \frac{\mathrm{d}}{\mathrm{d}x}\bigl[x^\nu J_\nu(x)\bigr]
-    =\sum_{k=0}^{\infty}
-      \frac{(-1)^k}{k!\,\Gamma(k+\nu)}
-      \frac{x^{2k+2\nu-1}}{2^{2k+\nu-1}}
-    =x^\nu J_{\nu-1}(x).
-  \]
-  对 $x^{-\nu}J_\nu$ 作同样的逐项求导，
-  \[
-    \frac{\mathrm{d}}{\mathrm{d}x}\bigl[x^{-\nu}J_\nu(x)\bigr]
-    =-x^{-\nu}J_{\nu+1}(x).
-  \]
-\end{frame}
-
-\begin{frame}{递推关系}
-  把上一页两式展开：
-  \begin{align*}
-    \nu x^{\nu-1}J_\nu+x^\nu J_\nu'
-    &=x^\nu J_{\nu-1},\\
-    -\nu x^{-\nu-1}J_\nu+x^{-\nu}J_\nu'
-    &=-x^{-\nu}J_{\nu+1}.
-  \end{align*}
-  第一式除以 $x^{\nu-1}$，第二式除以 $x^{-\nu-1}$：
-  \[
-    \nu J_\nu+x J_\nu'=x J_{\nu-1},
-    \qquad
-    -\nu J_\nu+x J_\nu'=-x J_{\nu+1}.
-  \]
-  两式相加、相减，
-  \begin{align*}
-    J_{\nu-1}(x)+J_{\nu+1}(x)&=\frac{2\nu}{x}J_\nu(x),\\
-    J_{\nu-1}(x)-J_{\nu+1}(x)&=2J_\nu'(x).
-  \end{align*}
-  $\nu=1,2$ 的微分关系是 $\mathrm{d}[x J_1]/\mathrm{d}x=x J_0$、$\mathrm{d}[x^2 J_2]/\mathrm{d}x=x^2 J_1$。$\nu=0$ 的第二式给出 $J_0'=-J_1$。$\nu=1$ 的加法公式给出 $J_2=(2/x)J_1-J_0$；在 $J_0(\mu)=0$ 处，$J_2(\mu)=(2/\mu)J_1(\mu)$。
-\end{frame}
-
-\begin{frame}{第二类解}
-  $\nu$ 不是整数时，$J_\nu$ 与 $J_{-\nu}$ 线性无关。$\nu=n$ 为整数时负阶与正阶线性相关，$J_{-n}=(-1)^n J_n$。第六章已经指出，这时另一个解含有 $J_n\ln|x|$。
-  \vspace{0.3em}
-  该解称为第二类贝塞尔函数（诺伊曼函数）$N_\nu$。无论 $\nu$ 是否为整数，$N_\nu(x)$ 在 $x\to 0$ 时都发散：非整数阶含 $x^{-\nu}$，整数阶含 $\ln|x|$。
-  \vspace{0.3em}
-  因此普通贝塞尔方程的通解是 $C_1 J_\nu(x)+C_2 N_\nu(x)$。区域包含原点时，有界性要求 $C_2=0$。
-\end{frame}
-
-\begin{frame}{虚宗量贝塞尔函数}
-  令 $x=\mathrm{i}t$，$y(x)=u(t)$。则 $\mathrm{d}y/\mathrm{d}x=u'/\mathrm{i}$，$\mathrm{d}^2 y/\mathrm{d}x^2=-u''$。代入普通贝塞尔方程，
-  \begin{align*}
-    &(\mathrm{i}t)^2(-u'')+(\mathrm{i}t)\frac{u'}{\mathrm{i}}+\bigl((\mathrm{i}t)^2-\nu^2\bigr)u\\
-    &\qquad=t^2 u''+t u'-(t^2+\nu^2)u.
-  \end{align*}
-  故 $J_\nu(\mathrm{i}t)$ 满足虚宗量方程 $t^2 u''+t u'-(t^2+\nu^2)u=0$。定义
-  \[
-    I_\nu(t)=\mathrm{i}^{-\nu}J_\nu(\mathrm{i}t),
-  \]
-  使实变量上的解取实值。$I_\nu$ 在原点有限，$t\to+\infty$ 时指数增长。另一个解 $K_\nu$ 在原点发散，$t\to+\infty$ 时指数衰减。
-  \vspace{0.25em}
-  径向通解为 $C_1 I_\nu(\lambda\rho)+C_2 K_\nu(\lambda\rho)$。区域包含柱轴时舍去 $K_\nu$；要求无穷远衰减时舍去 $I_\nu$。
-\end{frame}
-
-\begin{frame}{贝塞尔方程的本征值与本征函数}
-  在 $0\le\rho\le b$ 上考虑本征值问题
-  \[
-    \rho^2 R''+\rho R'+(\lambda^2\rho^2-\nu^2)R=0,
-    \qquad R(0)\text{ 有界}.
-  \]
-  由 $R(0)$ 有界得 $R(\rho)=C_1 J_\nu(\lambda\rho)$，再由 $\rho=b$ 处边界定出 $\lambda$：
-  \begin{enumerate}
-    \item \textbf{第一类齐次边界 $R(b)=0$}：即 $J_\nu(\lambda b)=0$。设 $\mu_n^{(\nu)}$ 为 $J_\nu(x)$ 的第 $n$ 个正零点，则
-      \[
-        \lambda_n=\frac{\mu_n^{(\nu)}}{b},\qquad
-        R_n(\rho)=J_\nu\!\left(\frac{\mu_n^{(\nu)}}{b}\rho\right),\qquad
-        n=1,2,\ldots.
-      \]
-    \item \textbf{第二类齐次边界 $R'(b)=0$}：即 $J'_\nu(\lambda b)=0$，设正零点为 $\tilde{\mu}_n^{(\nu)}$，得 $\lambda_n=\tilde{\mu}_n^{(\nu)}/b$。特别地，$\nu=0$ 时还包含常数本征函数 $R_0(\rho)=J_0(0)=1$（对应 $\lambda_0=0$）。
+    \item 方位角分离与连带勒让德方程；
+    \item 由 $P_l$ 定义连带勒让德函数，并给出正交关系；
+    \item 球函数的归一化、正交展开与拉普拉斯方程的一般解。
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{权 $\rho$ 下的正交}
-  径向方程除以 $\rho$，写成
+\section{方位角分离}
+
+\begin{frame}{恢复方位角}
+  一般情形 $u=u(r,\theta,\phi)$。令 $u=F(r)\,Y(\theta,\phi)$，径向与角向仍以 $l(l+1)$ 分离，角向方程为
   \[
-    \frac{\mathrm{d}}{\mathrm{d}\rho}(\rho R')+\Bigl(\lambda^2\rho-\frac{\nu^2}{\rho}\Bigr)R=0.
+    \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}
+      \Bigl(\sin\theta\frac{\partial Y}{\partial\theta}\Bigr)
+    +\frac{1}{\sin^2\theta}\frac{\partial^2 Y}{\partial\phi^2}
+    +l(l+1)Y=0.
   \]
-  设 $\alpha\neq\beta$，$u=J_\nu(\alpha\rho)$，$v=J_\nu(\beta\rho)$，且 $u(b)=v(b)=0$。两式相减，
+  再令 $Y=\Theta(\theta)\Phi(\phi)$，遍乘 $\sin^2\theta/(\Theta\Phi)$ 后，
   \[
-    v\frac{\mathrm{d}}{\mathrm{d}\rho}(\rho u')-u\frac{\mathrm{d}}{\mathrm{d}\rho}(\rho v')
-    =(\beta^2-\alpha^2)\,\rho\,uv,
+    \frac{\sin\theta}{\Theta}\frac{\mathrm{d}}{\mathrm{d}\theta}
+      \Bigl(\sin\theta\frac{\mathrm{d}\Theta}{\mathrm{d}\theta}\Bigr)
+    +l(l+1)\sin^2\theta
+    =-\frac{1}{\Phi}\frac{\mathrm{d}^2\Phi}{\mathrm{d}\phi^2}.
   \]
-  左端是 $\displaystyle\frac{\mathrm{d}}{\mathrm{d}\rho}\bigl[\rho(vu'-uv')\bigr]$。从 $0$ 积到 $b$：$\rho=b$ 处 $u=v=0$；$\rho\to 0$ 时 $J_\nu(\alpha\rho)\sim\rho^\nu$，边界项被 $\rho$ 压成零。故
-  \[
-    \int_0^b \rho\,J_\nu(\alpha\rho)\,J_\nu(\beta\rho)\,\mathrm{d}\rho=0.
-  \]
-  在零点 $J_\nu(\mu)=0$ 处，由递推得 $J_\nu'(\mu)=-J_{\nu+1}(\mu)$。令 $\beta\to\alpha$，模为
-  \[
-    \int_0^b \rho\,J_\nu^2(\alpha\rho)\,\mathrm{d}\rho
-    =\frac{b^2}{2}J_{\nu+1}^2(\alpha b).
-  \]
+  两边等于同一常数 $m^2$。
 \end{frame}
 
-\begin{frame}{带权 $\rho$ 的正交归一与傅里叶--贝塞尔级数}
-  对第一类边界条件 $J_\nu(\mu_n^{(\nu)})=0$，上一页的正交关系写成
-  \begin{equation*}
-    \boxed{\displaystyle
-      \int_0^b \rho\,J_\nu\!\left(\frac{\mu_m^{(\nu)}}{b}\rho\right)
-      J_\nu\!\left(\frac{\mu_n^{(\nu)}}{b}\rho\right)\mathrm{d}\rho
-      =\frac{b^2}{2}\,J_{\nu+1}^2\!\left(\mu_n^{(\nu)}\right)\delta_{mn}.}
-  \end{equation*}
-  特别地，$\nu=0$ 时模平方为 $\frac{b^2}{2}J_1^2(\mu_n^{(0)})$。满足条件的函数 $f(\rho)$ 在 $[0,b]$ 上可展开为傅里叶--贝塞尔级数：
-  \begin{align*}
-    f(\rho)&=\sum_{n=1}^{\infty}C_n J_\nu\!\left(\frac{\mu_n^{(\nu)}}{b}\rho\right),\\[3pt]
-    C_n&=\frac{2}{b^2 J_{\nu+1}^2(\mu_n^{(\nu)})}
-        \int_0^b \rho\,f(\rho)\,J_\nu\!\left(\frac{\mu_n^{(\nu)}}{b}\rho\right)\mathrm{d}\rho.
-  \end{align*}
-\end{frame}
-
-% =============================================================
-\section{柱形域上的定解问题}
-
-\begin{frame}{有限长圆柱体的稳态温度分布}
-  \begin{columns}[c]
-    \begin{column}{0.51\textwidth}
-      半径为 $b$、高为 $h$ 的均匀圆柱体，下底面与侧面保持零度，上底面温度分布为 $f(\rho)=\rho^2$，求柱内稳态温度分布。
-      \vspace{0.35em}
-      取下底中心为原点，$z$ 轴沿柱轴。边界条件与 $\phi$ 无关，系统具有轴对称性，温度写成 $u(\rho,z)$。
-      \vspace{0.35em}
-      柱内无热源且处于稳态，满足轴对称拉普拉斯方程：
-      \[
-        u_{\rho\rho}+\frac{1}{\rho}u_\rho+u_{zz}=0.
-      \]
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \centering
-      \scalebox{0.78}{\input{tikz/finite_cylinder.tex}}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{建立定解问题并分离变量}
-  定解问题写全为
-  \begin{equation*}
-    \left\{
-    \begin{aligned}
-      u_{\rho\rho}+\frac{1}{\rho}u_\rho+u_{zz}&=0,
-        && 0\le\rho<b,\; 0<z<h,\\
-      u(0,z)\text{ 有界},\qquad u(b,z)&=0, && \text{（柱轴与侧面）}\\
-      u(\rho,0)=0,\qquad u(\rho,h)&=\rho^2. && \text{（下底与上底）}
-    \end{aligned}
-    \right.
-  \end{equation*}
-  令 $u(\rho,z)=R(\rho)Z(z)$ 代入方程，移项得
-  \[
-    \frac{R''}{R}+\frac{R'}{\rho R}=-\frac{Z''}{Z}=-\lambda^2.
-  \]
-  分离常数取 $-\lambda^2$。径向在 $0$ 与 $b$ 两端均为齐次条件（有界或取零值），需要振荡的贝塞尔函数才能满足 $R(b)=0$。若分离常数取 $+\lambda^2$，则解为虚宗量贝塞尔函数 $I_0(\lambda\rho)$，它严格递增，不能在 $\rho=b$ 处为零。
-\end{frame}
-
-\begin{frame}{步骤 1--2：径向零阶贝塞尔本征值问题}
-  分离得到两个常微分方程：
-  \[
-    Z''(z)-\lambda^2 Z(z)=0,\qquad
-    \rho^2 R''(\rho)+\rho R'(\rho)+\lambda^2\rho^2 R(\rho)=0.
-  \]
-  代入径向边界条件 $u(0,z)$ 有界、$u(b,z)=0$，构成零阶贝塞尔方程的第一类本征值问题：
-  \begin{equation*}
-    \left\{
-    \begin{aligned}
-      &\rho^2 R''(\rho)+\rho R'(\rho)+\lambda^2\rho^2 R(\rho)=0,\\
-      &R(0)\text{ 有界},\qquad R(b)=0.
-    \end{aligned}
-    \right.
-  \end{equation*}
-  由贝塞尔本征值结论，直接写出本征值与本征函数：
-  \begin{equation*}
-    \boxed{\displaystyle
-      \lambda_n=\frac{\mu_n^{(0)}}{b},\qquad
-      R_n(\rho)=J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right),\qquad
-      n=1,2,\ldots,}
-  \end{equation*}
-  其中 $\mu_n^{(0)}$ 是 $J_0(x)$ 的第 $n$ 个正零点。
-\end{frame}
-
-\begin{frame}{步骤 3--4：轴向通解与特解叠加}
-  对 $Z(z)$ 而言，$z=0$ 给出 $Z(0)=0$，但上底 $z=h$ 是非齐次边界，故 $Z(z)$ 不构成本征值问题。将 $\lambda_n=\mu_n^{(0)}/b$ 代入 $Z''-\lambda_n^2 Z=0$，得
-  \[
-    Z_n(z)=A_n e^{\frac{\mu_n^{(0)}}{b}z}+B_n e^{-\frac{\mu_n^{(0)}}{b}z}.
-  \]
-  将满足泛定方程与侧面条件的特解 $u_n(\rho,z)=R_n(\rho)Z_n(z)$ 线性叠加：
-  \begin{equation*}
-    u(\rho,z)
-    =\sum_{n=1}^{\infty}
-      \left(
-        A_n e^{\frac{\mu_n^{(0)}}{b}z}
-        +B_n e^{-\frac{\mu_n^{(0)}}{b}z}
-      \right)
-      J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right).
-  \end{equation*}
-\end{frame}
-
-\begin{frame}{步骤 5：由上下底面边界条件化简}
-  代入下底条件 $u(\rho,0)=0$：
-  \[
-    \sum_{n=1}^{\infty}(A_n+B_n)J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)=0.
-  \]
-  由零阶贝塞尔函数系的正交性，每一项系数为零，得 $B_n=-A_n$。于是 $e^{\lambda_n z}-e^{-\lambda_n z}=2\sinh(\lambda_n z)$，温度化为
-  \[
-    u(\rho,z)
-    =\sum_{n=1}^{\infty}
-      2 A_n \sinh\!\left(\frac{\mu_n^{(0)}}{b}z\right)
-      J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right).
-  \]
-  再代入上底条件 $u(\rho,h)=\rho^2$：
-  \begin{equation*}
-    \sum_{n=1}^{\infty}
-      2 A_n \sinh\!\left(\frac{\mu_n^{(0)}}{b}h\right)
-      J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)
-    =\rho^2.
-  \end{equation*}
-\end{frame}
-
-\begin{frame}{用正交性抽出展开系数 $A_n$}
-  利用 $\nu=0$ 的正交归一关系
-  \[
-    \int_0^b \rho\,J_0\!\left(\frac{\mu_m^{(0)}}{b}\rho\right)
-      J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)\mathrm{d}\rho
-    =\frac{b^2}{2}\,J_1^2\!\left(\mu_n^{(0)}\right)\delta_{mn}.
-  \]
-  两边同乘 $\rho J_0\!\left(\frac{\mu_m^{(0)}}{b}\rho\right)$ 并从 $0$ 积到 $b$，改记指标 $m$ 为 $n$：
-  \[
-    A_n\,b^2 \sinh\!\left(\frac{\mu_n^{(0)}}{b}h\right)
-      J_1^2\!\left(\mu_n^{(0)}\right)
-    =\int_0^b \rho^3 J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)\mathrm{d}\rho.
-  \]
-  于是求解归结为计算积分 $I=\displaystyle\int_0^b \rho^3 J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)\mathrm{d}\rho$。
-\end{frame}
-
-\begin{frame}{关键积分的计算}
-  作无量纲代换 $t=\frac{\mu_n^{(0)}}{b}\rho$，记 $\mu=\mu_n^{(0)}$，则
-  \[
-    I=\left(\frac{b}{\mu}\right)^4 \int_0^{\mu} t^3 J_0(t)\,\mathrm{d}t.
-  \]
-  用前面的递推 $\frac{\mathrm{d}}{\mathrm{d}t}[t J_1(t)]=t J_0(t)$ 与 $\frac{\mathrm{d}}{\mathrm{d}t}[t^2 J_2(t)]=t^2 J_1(t)$ 分部积分：
-  \begin{align*}
-    \int_0^\mu t^2\cdot t J_0(t)\,\mathrm{d}t
-    &=\bigl[t^3 J_1(t)\bigr]_0^\mu - 2\int_0^\mu t^2 J_1(t)\,\mathrm{d}t\\
-    &=\mu^3 J_1(\mu) - 2\mu^2 J_2(\mu).
-  \end{align*}
-  又因 $J_2(\mu)=\frac{2}{\mu}J_1(\mu)-J_0(\mu)$ 且 $J_0(\mu)=0$，故 $J_2(\mu)=\frac{2}{\mu}J_1(\mu)$，从而
-  \begin{equation*}
-    \boxed{\displaystyle
-      I=\frac{b^4}{\mu_n^{(0)}}
-        \left[1-\frac{4}{\bigl(\mu_n^{(0)}\bigr)^2}\right]
-        J_1\!\left(\mu_n^{(0)}\right).}
-  \end{equation*}
-\end{frame}
-
-\begin{frame}{最终温度分布与核对}
-  将积分 $I$ 代回 $A_n$ 的表达式：
-  \[
-    A_n=\frac{b^2}{\mu_n^{(0)} J_1(\mu_n^{(0)})\sinh\!\left(\frac{\mu_n^{(0)}}{b}h\right)}
-        \left[1-\frac{4}{\bigl(\mu_n^{(0)}\bigr)^2}\right].
-  \]
-  代回叠加式即得圆柱体内的稳态温度分布：
-  \begin{equation*}
-    \boxed{\displaystyle
-      u(\rho,z)=2 b^2\sum_{n=1}^{\infty}
-      \frac{J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)
-            \sinh\!\left(\frac{\mu_n^{(0)}}{b}z\right)}
-           {\mu_n^{(0)} J_1\!\left(\mu_n^{(0)}\right)
-            \sinh\!\left(\frac{\mu_n^{(0)}}{b}h\right)}
-      \left[1-\frac{4}{\bigl(\mu_n^{(0)}\bigr)^2}\right].}
-  \end{equation*}
-  \textbf{核对}：$z=0$ 时 $\sinh 0=0$；$\rho=b$ 时 $J_0(\mu_n^{(0)})=0$；$z=h$ 时两个 $\sinh$ 约去，精确回到 $\rho^2$ 的傅里叶--贝塞尔展开。
-\end{frame}
-
-% =============================================================
-\section{拓展应用与小结}
-
-\begin{frame}{拓展：圆膜自由振动（二维亥姆霍兹方程）}
-  半径为 $b$、边缘固定的圆膜振动满足 $w_{tt}-a^2\nabla^2 w=0$，令 $w=R(\rho)\Phi(\phi)T(t)$：
-  \begin{itemize}
-    \item 时间因子：$T''+a^2 k^2 T=0$，角频率 $\omega=a k$；
-    \item 角向周期性：$\Phi_m(\phi)=A_m\cos m\phi+B_m\sin m\phi$，$m=0,1,2,\ldots$；
-    \item 径向有界解：$R(\rho)=J_m(k\rho)$，由边缘固定 $J_m(kb)=0$ 定出波数
-      \[
-        k_{m,n}=\frac{\mu_n^{(m)}}{b},\qquad
-        \omega_{m,n}=\frac{a\,\mu_n^{(m)}}{b}.
-      \]
-  \end{itemize}
-  \vspace{0.25em}
-  与弦振动不同，$J_m$ 的零点不成整数倍（例如 $\mu_1^{(0)}\approx 2.4048$，$\mu_2^{(0)}\approx 5.5201$），故圆膜的泛音频率不是基频的整数倍。
-\end{frame}
-
-\begin{frame}{拓展：有限圆柱内的亥姆霍兹方程}
-  若在有限圆柱 $0\le\rho\le b,\; 0\le z\le h$ 内求解含时波动或谐振腔问题，空间部分满足 $\nabla^2 u + k^2 u = 0$。
+\begin{frame}{方位角的本征值}
+  $\Phi''+m^2\Phi=0$。同一空间点的物理量单值，故 $\Phi(\phi+2\pi)=\Phi(\phi)$，从而 $m=0,\pm 1,\pm 2,\ldots$。
   \vspace{0.3em}
-  设问题轴对称，侧面与上下底面均为零值边界。分离常数记为 $\mu=\gamma^2>0$ 与 $k^2-\mu=\lambda^2>0$，波数分解为
-  \[
-    k^2=\lambda^2+\gamma^2.
-  \]
   \begin{itemize}
-    \item 轴向：$Z(0)=Z(h)=0 \implies Z_p(z)=\sin\!\left(\frac{p\pi z}{h}\right)$，$\gamma_p=\frac{p\pi}{h}$；
-    \item 径向：$J_0(\lambda b)=0 \implies R_n(\rho)=J_0\!\left(\frac{\mu_n^{(0)}}{b}\rho\right)$，$\lambda_n=\frac{\mu_n^{(0)}}{b}$。
+    \item 实值场使用 $\Phi_m=A_m\cos m\phi+B_m\sin m\phi$，$m=0,1,2,\ldots$；
+    \item 球函数使用 $\Phi_m=e^{\mathrm{i}m\phi}$，$m=0,\pm 1,\pm 2,\ldots$。
   \end{itemize}
-  本征频率由两个离散指标联合确定：$\omega_{np}=a\sqrt{\lambda_n^2+\gamma_p^2}$。
+  \vspace{0.3em}
+  $m=0$ 即第二讲的轴对称情形。极角方程为
+  \[
+    \frac{1}{\sin\theta}\frac{\mathrm{d}}{\mathrm{d}\theta}
+      \Bigl(\sin\theta\frac{\mathrm{d}\Theta}{\mathrm{d}\theta}\Bigr)
+    +\Biggl[l(l+1)-\frac{m^2}{\sin^2\theta}\Biggr]\Theta=0.
+  \]
 \end{frame}
 
-\begin{frame}{不同柱形域问题的分离策略}
-  遇到新的柱坐标定解问题，先判断\textbf{哪个方向两端都是齐次条件}，该方向就构成本征值问题：
-  \vspace{0.2em}
-  \begin{center}
-    \renewcommand{\arraystretch}{1.3}
-    {\footnotesize
-    \begin{tabular}{@{}l@{\hspace{0.8em}}l@{\hspace{0.8em}}l@{}}
-      典型问题 & 本征值方向 & 径向/轴向形态 \\ \hline
-      扇形域 $0<\phi<\alpha$ & $\phi$：$\sin\frac{n\pi\phi}{\alpha}$ & $\rho$：$\rho^{n\pi/\alpha}$ \\
-      无限长圆柱冷却 & $\rho$：$J_0(\frac{\mu_n^{(0)}}{b}\rho)$ & $t$：$e^{-a^2\lambda_n^2 t}$ \\
-      侧面绝热圆柱 & $\rho$：$J_0(\frac{\tilde{\mu}_n^{(0)}}{b}\rho)$（含 $n=0$） & $z$：$z$ 与 $\sinh(\lambda_n z)$ \\
-      上下底热流圆柱 & $\rho$：$J_0(\frac{\mu_n^{(0)}}{b}\rho)$ & $z$：$\sinh/\cosh$ 配 $\partial_z u$
-    \end{tabular}}
-  \end{center}
-  \vspace{0.25em}
-  若反过来上下底面为零、仅侧面温度非零，则 $z$ 方向给出 $\sin(p\pi z/h)$（$\mu>0$），径向变为虚宗量贝塞尔函数 $I_0\!\left(\frac{p\pi}{h}\rho\right)$！
+\begin{frame}{连带勒让德方程}
+  令 $x=\cos\theta$，$y(x)=\Theta(\theta)$。与第二讲相同的代换给出
+  \[
+    (1-x^2)y''-2xy'
+    +\Biggl[l(l+1)-\frac{m^2}{1-x^2}\Biggr]y=0,
+    \qquad -1\le x\le 1.
+  \]
+  这是\textbf{连带勒让德方程}。$m=0$ 时回到勒让德方程。
+  \vspace{0.3em}
+  在 $x=\pm 1$ 要求 $y$ 有界。有界解只在 $l=0,1,2,\ldots$ 且 $|m|\le l$ 时存在，记为 $P_l^{|m|}(x)$。
 \end{frame}
 
-\begin{frame}{本讲小结：柱坐标分离变量核心脉络}
-  \begin{enumerate}
-    \item 三类方程时空分离后统一化为亥姆霍兹方程 $\nabla^2 u+\beta u=0$（稳定场取 $\beta=0$）。
-    \item 柱坐标中按 $\beta-\mu$ 的符号，径向依次为\textbf{贝塞尔方程}（$>0$）、\textbf{虚宗量贝塞尔方程}（$<0$）或\textbf{欧拉方程}（$=0$）。$\beta-\mu=0$ 时解为 $\rho^{\pm n}$ 与 $\ln\rho$。圆形域上的定解在圆边界一讲中讨论。
-    \item 柱形域以 $J_\nu(\frac{\mu_n^{(\nu)}}{b}\rho)$ 为带权 $\rho$ 的正交基，轴向取 $\sinh/\cosh$ 匹配非齐次端面。
-  \end{enumerate}
-  \vspace{0.25em}
-  球坐标分离已在第二讲完成：角向为勒让德多项式与球谐函数，径向为幂函数或球贝塞尔函数。
+\section{连带勒让德函数}
+
+\begin{frame}{由 $P_l$ 定义}
+  设 $l$ 为非负整数，$m$ 为整数且 $0\le m\le l$。定义
+  \begin{equation*}
+    \boxed{\displaystyle
+      P_l^{m}(x)=(1-x^2)^{m/2}\frac{\mathrm{d}^{m}}{\mathrm{d}x^{m}}P_l(x).}
+  \end{equation*}
+  $P_l$ 是 $l$ 次多项式，$m>l$ 时其 $m$ 阶导数为零，故 $|m|\le l$。$m=0$ 时 $P_l^{0}=P_l$。这里不乘 Condon--Shortley 因子 $(-1)^m$。
+  \vspace{0.3em}
+  因子 $(1-x^2)^{m/2}$ 在 $x=\pm 1$ 为零（$m>0$），故 $P_l^{m}(\pm 1)=0$。
+\end{frame}
+
+\begin{frame}{例：$P_1^{1}$ 与 $P_2^{1}$}
+  $P_1(x)=x$，故
+  \[
+    P_1^{1}(x)=(1-x^2)^{1/2}=\sin\theta.
+  \]
+  $P_2(x)=\dfrac{1}{2}(3x^2-1)$，$P_2'(x)=3x$，故
+  \[
+    P_2^{1}(x)=(1-x^2)^{1/2}\cdot 3x=3\cos\theta\sin\theta.
+  \]
+  $P_2''(x)=3$，故
+  \[
+    P_2^{2}(x)=(1-x^2)\cdot 3=3\sin^2\theta.
+  \]
+\end{frame}
+
+\begin{frame}{固定 $m$ 时的正交关系}
+  对固定的 $m$，不同 $l$ 的 $P_l^{m}$ 在 $[-1,1]$ 上正交。模方为
+  \begin{equation*}
+    \boxed{\displaystyle
+      \int_{-1}^{1}P_l^{m}(x)P_{l'}^{m}(x)\,\mathrm{d}x
+      =\frac{2}{2l+1}\frac{(l+m)!}{(l-m)!}\,\delta_{ll'}.}
+  \end{equation*}
+  $m=0$ 时 $(l)!/(l)!=1$，回到第二讲的 $\displaystyle\int_{-1}^{1}P_l^2\,\mathrm{d}x=\dfrac{2}{2l+1}$。
+\end{frame}
+
+\section{球函数}
+
+\begin{frame}{定义与归一化}
+  \[
+    Y_l^m(\theta,\phi)
+    =C_{lm}\,P_l^{|m|}(\cos\theta)\,e^{\mathrm{i}m\phi},
+  \]
+  其中 $l=0,1,2,\ldots$，$m=0,\pm 1,\ldots,\pm l$。同一 $l$ 有 $2l+1$ 个函数。归一化要求
+  \[
+    \int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+      \bigl|Y_l^m\bigr|^2\sin\theta\,\mathrm{d}\theta=1.
+  \]
+  方位角积分给出 $2\pi$。再用 $x=\cos\theta$ 与上一页的模方，
+  \begin{equation*}
+    \boxed{\displaystyle
+      Y_l^m(\theta,\phi)
+      =\sqrt{\frac{2l+1}{4\pi}\frac{(l-|m|)!}{(l+|m|)!}}\,
+       P_l^{|m|}(\cos\theta)\,e^{\mathrm{i}m\phi}.}
+  \end{equation*}
+\end{frame}
+
+\begin{frame}{$l=0,1$ 的球函数}
+  \begin{align*}
+    Y_0^0&=\sqrt{\frac{1}{4\pi}},\\
+    Y_1^0&=\sqrt{\frac{3}{4\pi}}\cos\theta,\\
+    Y_1^{\pm 1}&=\sqrt{\frac{3}{8\pi}}\sin\theta\,e^{\pm\mathrm{i}\phi}.
+  \end{align*}
+  检验 $Y_1^0$：方位角积出 $2\pi$，
+  \[
+    \int |Y_1^0|^2\,\mathrm{d}\Omega
+    =\frac{3}{4\pi}\cdot 2\pi\int_{-1}^{1}x^2\,\mathrm{d}x
+    =\frac{3}{2}\cdot\frac{2}{3}=1.
+  \]
+\end{frame}
+
+\begin{frame}{正交关系与球面展开}
+  \begin{equation*}
+    \boxed{\displaystyle
+      \int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+        Y_{l'}^{m'*}\,Y_l^m\,\sin\theta\,\mathrm{d}\theta
+      =\delta_{ll'}\delta_{mm'}.}
+  \end{equation*}
+  单位球面上满足完备性条件的函数可展开为
+  \begin{align*}
+    f(\theta,\phi)&=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}c_{lm}\,Y_l^m(\theta,\phi),\\
+    c_{lm}&=\int_0^{2\pi}\mathrm{d}\phi\int_0^{\pi}
+      Y_l^{m*}\,f\,\sin\theta\,\mathrm{d}\theta.
+  \end{align*}
+  轴对称时 $m=0$，$Y_l^0$ 与 $P_l(\cos\theta)$ 只差常数因子，展开回到第二讲的勒让德级数。
+\end{frame}
+
+\begin{frame}{拉普拉斯方程的一般解}
+  径向通解仍是 $A r^l+B r^{-l-1}$。与角向解叠加，
+  \begin{align*}
+    u(r,\theta,\phi)
+    &=\sum_{l=0}^{\infty}\sum_{m=0}^{l}
+      (A_{lm}r^l+B_{lm}r^{-l-1})P_l^{m}(\cos\theta)\cos m\phi\\
+    &\quad+\sum_{l=1}^{\infty}\sum_{m=1}^{l}
+      (C_{lm}r^l+D_{lm}r^{-l-1})P_l^{m}(\cos\theta)\sin m\phi.
+  \end{align*}
+  等价形式为 $\sum_{l,m}(a_{lm}r^l+b_{lm}r^{-l-1})Y_l^m(\theta,\phi)$。$m=0$ 时只剩第二讲的轴对称级数；$l=m=0$ 时 $u=A+B/r$。
+\end{frame}
+
+\begin{frame}{例：$u(R_0,\theta,\phi)=\sin\theta\cos\phi$}
+  球内有界，故只保留 $r^l$。边界值
+  \[
+    \sin\theta\cos\phi=P_1^{1}(\cos\theta)\cos\phi
+  \]
+  只含 $l=1$、$m=1$ 的一项。因此
+  \[
+    u(r,\theta,\phi)=\frac{r}{R_0}\sin\theta\cos\phi,
+    \qquad r\le R_0.
+  \]
+\end{frame}
+
+\begin{frame}{本讲内容}
+  方位角的周期性使 $m$ 为整数。极角有界解是连带勒让德函数 $P_l^{|m|}$，由 $P_l$ 求导得到，且 $|m|\le l$。它们与 $e^{\mathrm{i}m\phi}$ 组成球函数 $Y_l^m$，在球面上正交归一，用来展开一般边界值。
+  \vspace{0.4em}
+  柱坐标中的分离变量在此之后讨论。
 \end{frame}
 
 \end{document}
